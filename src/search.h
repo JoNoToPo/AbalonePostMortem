@@ -11,6 +11,7 @@
 
 #include "board.h"
 #include "eval.h"
+#include "nnue.h"
 
 namespace abalone {
 
@@ -36,7 +37,8 @@ struct SearchResult {
 
 class Searcher {
 public:
-    Searcher(const Weights& w, int hash_mb = 64);
+    // With a network, it evaluates with the NNUE instead of the hand-written heuristic.
+    Searcher(const Weights& w, int hash_mb = 64, const Network* net = nullptr);
 
     // history: hashes of every position played so far in the game, including root.
     SearchResult search(const Position& root, int turn, const SearchLimits& limits,
@@ -54,7 +56,11 @@ private:
 
     int negamax(const Position& p, int depth, int alpha, int beta, int ply, int turn);
     int quiesce(const Position& p, int alpha, int beta, int ply, int turn);
-    int evaluate(const Position& p, int turn) const;
+    int evaluate(const Position& p, int turn, int ply);
+    void enter(const Position& p, int ply) {
+        pos_[ply] = &p;
+        acc_ok_[ply] = false;
+    }
     bool terminal(const Position& p, int ply, int turn, int& score) const;
     bool is_repetition(const Position& p, int ply) const;
     void order(const Position& p, Move* moves, int* scores, int n, std::uint32_t tt_move, int ply) const;
@@ -65,6 +71,11 @@ private:
     static int from_tt(int score, int ply);
 
     const Weights& weights_;
+    const Network* net_ = nullptr;
+    // NNUE accumulators along the current search path, filled in lazily when a node is evaluated.
+    std::vector<Accumulator> acc_;
+    const Position* pos_[MAX_PLY + 1] = {};
+    bool acc_ok_[MAX_PLY + 1] = {};
     std::vector<TTEntry> tt_;
     u64 tt_mask_ = 0;
     Move killers_[MAX_PLY][2];

@@ -14,7 +14,7 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
   vs AI; AI time per move; move limit; undo.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
 - **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
-  machine the WebAssembly build searched about 1.5 million positions/s, roughly 75–100% of the native build
+  machine the WebAssembly build searched about 1.5 million positions/s, roughly 75â€“100% of the native build
   (whose timings were noisy at the time).
 
 **Run it locally.** Browsers won't load WebAssembly from a `file://` page, so serve the folder:
@@ -23,7 +23,7 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 python -m http.server 8000 --directory docs     # then open http://localhost:8000
 ```
 
-**Host it.** On GitHub: Settings → Pages → Deploy from a branch → `main`, folder `/docs`.
+**Host it.** On GitHub: Settings â†’ Pages â†’ Deploy from a branch â†’ `main`, folder `/docs`.
 
 **Rebuild the engine** (`docs/engine.js` and `docs/engine.wasm`) after changing `src/`. Needs
 [Emscripten](https://emscripten.org/docs/getting_started/downloads.html):
@@ -43,7 +43,7 @@ All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
 |---|---|---|
 | Search speed | ~6,000 positions/s | ~3.7 million positions/s |
 | Depth reached in 5 s, standard opening | 4 | 9 |
-| Move generation (perft, standard, depth 5) | — | 283 million leaf positions in 1.0 s |
+| Move generation (perft, standard, depth 5) | â€” | 283 million leaf positions in 1.0 s |
 
 **C++ against Python, same weights, 1 second per move, 80-move limit:**
 
@@ -53,7 +53,7 @@ All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
 | Belgian Daisy | 2 | 0 | six pushed off (60 and 65 moves) |
 | German Daisy | 2 | 0 | six pushed off (53 and 56 moves) |
 
-The C++ engine averaged depth 6.5–7.2 per move in those games. Six games is a small sample, but every one
+The C++ engine averaged depth 6.5â€“7.2 per move in those games. Six games is a small sample, but every one
 was decided by pushing off six marbles rather than on the move limit.
 
 ## Correctness
@@ -92,7 +92,8 @@ echo "b I5w,I6w,..." | build/abalone go --weights weights/standard_heuristic.jso
 
 build/abalone perft standard 5
 build/abalone bench --weights weights/standard_heuristic.json --time 5
-build/abalone selfplay --weights weights/belgian_heuristic.json --layout belgian --time 1 --games 4
+build/abalone selfplay --weights weights/belgian_heuristic.json --layout belgian --time 1 --games 4 --threads 4
+build/abalone gendata --weights weights/standard_heuristic.json --depth 4 --games 100 --out data/test.bin
 echo "b I5w,..." | build/abalone moves                                  # legal moves
 echo "b I5w,..." | build/abalone eval --weights weights/german_heuristic.json --turn 20
 ```
@@ -115,9 +116,9 @@ it has seen to the engine, so the 3-fold repetition rule works.
 
 ## How it works
 
-**Board.** The 61 cells sit inside a padded 11×11 grid with one ring of off-board cells, one 128-bit integer
+**Board.** The 61 cells sit inside a padded 11Ã—11 grid with one ring of off-board cells, one 128-bit integer
 per colour. Row and column are the Python project's axial coordinates, so square = `(r+1)*11 + (c+1)`. Every
-hex direction is a fixed shift (±1, ±10, ±11), and a marble pushed into the padding ring is off the board.
+hex direction is a fixed shift (Â±1, Â±10, Â±11), and a marble pushed into the padding ring is off the board.
 
 **Move generation** works on whole bitboards at once. For each direction, `own & shift(own, d)` marks the
 front of every 2-marble line, and one more AND gives 3-marble lines. Shifting those fronts one step and
@@ -133,40 +134,30 @@ scores a 3rd repetition as a draw, so it avoids repeating when ahead and seeks a
 **Evaluation** is a line-for-line port of `jonathan_heuristic.py`: material, captures, centre distance,
 cohesion, push threats and edge marbles, with start, mid and end-game weights.
 
-## Would an NNUE evaluation be better?
+## NNUE evaluation
 
-Probably much better, but most of the work is in training, not inference.
+The engine can evaluate with a small neural network (NNUE, as in Stockfish) instead of the hand-written
+heuristic. The engine generates its own training data by self-play, a PyTorch script trains the network, and
+any engine command takes `--nnue net.bin`. **[nnue/README.md](nnue/README.md) has the step-by-step
+instructions.**
 
-The current evaluation is a weighted sum of 8 hand-made features. Even well tuned, it can't express things
-like "this group is about to be pushed off in two moves" unless someone writes a feature for it. An NNUE
-(efficiently updatable neural network, as in Stockfish) learns those patterns from data.
+- **Network:** 122 inputs (61 cells × my marble / opponent marble) → 128 → 32 → 1. The first layer is updated
+  incrementally as moves are made: a move changes at most 5 cells.
+- **Speed:** about two-thirds of the heuristic's positions per second (1.0–1.5M vs 2.0M).
+- **First result:** a quick test network trained on 138,000 depth-3 positions (about 3 minutes of data
+  generation and 10 seconds of training) beat the heuristic 55–23 with 6 draws on the standard layout at
+  0.2 s per move: +139 Elo, 95% interval +67 to +225.
+- **Checks:** the C++ output matches PyTorch to within 0.001, and `abalone nnuecheck` confirms the incremental
+  updates match full recomputation.
 
-Abalone suits NNUE well:
-
-- **Small input.** 61 cells × 2 colours = 122 on/off inputs (or 244 with one set per side to move).
-  Chess NNUE uses about 40,000.
-- **Cheap updates.** A move changes at most 5 cells, so the first layer can be updated by adding or
-  subtracting a few weight columns instead of being recomputed. That's the "efficiently updatable" part.
-- **Speed.** A 122→256→32→1 network costs roughly the same as the current evaluation per position once
-  updates are incremental, so search depth would stay about the same.
-
-What it would take:
-
-1. **Data.** Several million positions, each labelled with this engine's search score at a fixed depth, the
-   final game result, or a blend. Self-play with this engine can produce that overnight.
-2. **Training.** A small PyTorch script, then export the weights quantized to 16-bit integers.
-3. **Inference.** An accumulator kept per search ply, updated in `make_move`, plus a forward pass in the
-   evaluation.
-4. **Testing.** A few hundred games against the current engine at equal time to measure the gain.
-
-The engine is set up for this: the evaluation is one function, and `selfplay` already plays engine-vs-engine
-games.
+The browser game and the Python bridge still use the heuristic.
 
 ## Layout
 
 ```
 src/board.*     bitboards, move generation, notation, positions
 src/eval.*      Jonathan heuristic port and weight loading
+src/nnue.*      NNUE network: loading, incremental updates, forward pass
 src/search.*    alpha-beta search
 src/main.cpp    command-line interface
 src/wasm.cpp    WebAssembly entry points for the browser game
@@ -174,5 +165,6 @@ docs/           the browser game (index.html, app.js, worker.js, built engine.js
 python/cpp_ai.py           drop-in AI for the Python game
 tools/compare_python.py    correctness checks against the Python project
 tools/match_vs_python.py   C++ vs Python games
+nnue/train.py  PyTorch trainer for the NNUE (instructions in nnue/README.md)
 weights/        the three per-map weight files from the term project
 ```

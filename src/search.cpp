@@ -7,7 +7,8 @@
 
 namespace abalone {
 
-Searcher::Searcher(const Weights& w, int hash_mb) : weights_(w) {
+Searcher::Searcher(const Weights& w, int hash_mb, const Network* net) : weights_(w), net_(net) {
+    if (net_) acc_.resize(MAX_PLY + 1);
     size_t entries = 1;
     const size_t want = static_cast<size_t>(std::max(1, hash_mb)) * 1024 * 1024 / sizeof(TTEntry);
     while (entries * 2 <= want) entries *= 2;
@@ -27,7 +28,20 @@ int Searcher::from_tt(int score, int ply) {
     return score;
 }
 
-int Searcher::evaluate(const Position& p, int turn) const {
+int Searcher::evaluate(const Position& p, int turn, int ply) {
+    if (net_) {
+        // Bring the accumulators up to date from the nearest valid ancestor on the path.
+        int k = ply;
+        while (k > 0 && !acc_ok_[k]) --k;
+        if (!acc_ok_[k]) net_->refresh(*pos_[k], acc_[k]);
+        acc_ok_[k] = true;
+        for (int i = k + 1; i <= ply; ++i) {
+            net_->update(acc_[i - 1], *pos_[i - 1], *pos_[i], acc_[i]);
+            acc_ok_[i] = true;
+        }
+        const float v = std::clamp(net_->forward(acc_[ply], p.side), -LIMIT_WIN / 2.0f, LIMIT_WIN / 2.0f);
+        return static_cast<int>(std::lround(v));
+    }
     const int white = static_cast<int>(std::lround(evaluate_white(p, turn, weights_) * EVAL_SCALE));
     return p.side == WHITE ? white : -white;
 }
@@ -97,10 +111,11 @@ inline void pick(Move* moves, int* scores, int n, int i) {
 
 int Searcher::quiesce(const Position& p, int alpha, int beta, int ply, int turn) {
     ++nodes_;
+    enter(p, ply);
     if ((nodes_ & 1023) == 0 && check_time()) return 0;
     int score;
     if (terminal(p, ply, turn, score)) return score;
-    const int stand_pat = evaluate(p, turn);
+    const int stand_pat = evaluate(p, turn, ply);
     if (stand_pat >= beta || ply >= MAX_PLY - 1) return stand_pat;
     alpha = std::max(alpha, stand_pat);
 
@@ -120,6 +135,7 @@ int Searcher::quiesce(const Position& p, int alpha, int beta, int ply, int turn)
 
 int Searcher::negamax(const Position& p, int depth, int alpha, int beta, int ply, int turn) {
     ++nodes_;
+    enter(p, ply);
     if ((nodes_ & 1023) == 0 && check_time()) return 0;
 
     int score;
@@ -127,7 +143,7 @@ int Searcher::negamax(const Position& p, int depth, int alpha, int beta, int ply
     path_[ply] = p.hash;
     if (ply > 0 && is_repetition(p, ply)) return 0;  // checked before the table: table scores don't know the path
     if (depth <= 0) return quiesce(p, alpha, beta, ply, turn);
-    if (ply >= MAX_PLY - 1) return evaluate(p, turn);
+    if (ply >= MAX_PLY - 1) return evaluate(p, turn, ply);
 
     // The turn number is part of the table key: the evaluation and the move limit depend on it.
     const u64 key = p.hash ^ T.turn_key[std::min(turn, 255)];
@@ -205,6 +221,7 @@ SearchResult Searcher::search(const Position& root, int turn, const SearchLimits
     std::memset(killers_, 0, sizeof(killers_));
     std::memset(history_, 0, sizeof(history_));
     path_[0] = root.hash;
+    enter(root, 0);
 
     SearchResult result;
     Move moves[MAX_MOVES];

@@ -1,0 +1,156 @@
+# Training the NNUE
+
+This trains a small neural network to replace the hand-written evaluation (Jonathan's heuristic) in the
+C++ engine. The engine generates the training data by playing itself, PyTorch trains the network, and the
+engine loads the result with `--nnue`. Then you play the new engine against the old one to see whether it's
+stronger, and repeat.
+
+```
+   gendata (engine plays itself, scores positions)  ──►  data/*.bin
+   train.py (PyTorch)                                ──►  nets/roundN.bin
+   selfplay --nnue nets/roundN.bin  (vs heuristic)   ──►  is it stronger?
+   gendata --nnue nets/roundN.bin  (better data)     ──►  next round
+```
+
+## The network
+
+```
+inputs (per side's point of view)   122  = 61 cells × {my marble, opponent marble}
+first layer (shared)                122 → H (default 128), clipped ReLU
+   ...computed for both sides, then joined: [side to move, other side] = 2H
+second layer                         2H → 32, clipped ReLU
+output                               32 → 1  = score for the side to move
+```
+
+White's point of view rotates the board 180°, so "my marbles at the bottom" looks the same for both
+colours. The first layer is the expensive one, but a move changes at most 5 cells, so the engine updates it
+by adding and subtracting a few weight rows instead of recomputing it (the "efficiently updatable" part).
+
+The output is in the same units as the search scores (the heuristic × 1000), so the rest of the search
+doesn't change.
+
+## 1. Setup (once)
+
+Build the engine (see the main README) and create a Python environment with PyTorch. A CPU build is
+enough: the network is tiny.
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install torch numpy --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+```
+
+## 2. Generate data
+
+```powershell
+mkdir data
+build\abalone gendata --weights weights/standard_heuristic.json --depth 4 --games 20000 --out data/round1.bin
+```
+
+- **What it does:** plays games of the engine against itself on all three layouts. Each game starts with
+  0–8 random moves so the games differ. Every position it searches is written with the search score and,
+  once the game ends, the result (win, draw or loss for the side to move).
+- **What it skips:** positions where the best move pushes a marble off (the network should learn quiet
+  positions; the quiescence search handles captures) and forced wins or losses.
+- **Size:** about 100 positions per game, 24 bytes each. 20,000 games ≈ 2 million positions ≈ 50 MB.
+- **Speed** on a 16-core laptop with 14 threads: depth 3 ≈ 900 positions/s, depth 4 ≈ 400/s, depth 5 ≈ 110/s.
+  So 2 million positions at depth 4 take about 1.5 hours. Deeper is better data but slower; depth 4 is a good
+  first round.
+- **Stopping and resuming:** it appends to `--out`, so you can stop it (Ctrl+C) and start it again with a
+  different `--seed`. A record cut off by Ctrl+C is ignored by the trainer.
+
+Options: `--threads T` (default: cores − 2), `--depth D`, `--games N`, `--random-plies N`,
+`--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--seed S`.
+
+## 3. Train
+
+```powershell
+.venv\Scripts\python nnue/train.py data/round1.bin --out nets/round1.bin
+```
+
+It prints the loss per epoch and saves the best network (lowest validation loss) as `nets/round1.bin` for
+the engine and `nets/round1.pt` for PyTorch. On CPU it's fast: about 1 second per epoch per 140,000
+positions, so roughly 15 seconds per epoch for 2 million.
+
+What to look for in the output:
+
+- **`fitted score scale K`**: how search scores map to winning chances. The cross-entropy next to it should
+  be clearly below 0.693; if it isn't, the scores don't predict the results and the data is bad.
+- **Validation loss** should fall for the first few epochs and then flatten. If it rises while the training
+  loss keeps falling, the network is memorising: generate more data or use fewer `--epochs`.
+- **`correlation with search score`** at the end: 0.9 or more means the network learned the evaluation well.
+
+Options: `--hidden H` (default 128, max 512), `--epochs` (12), `--lr` (0.002), `--batch` (8192),
+`--lam` (0.75: how much to trust the search score versus the game result), `--init nets/x.pt` to continue
+training an existing network.
+
+Check that the engine loads it and that its incremental updates are right:
+
+```powershell
+build\abalone nnuecheck --nnue nets/round1.bin
+```
+
+## 4. Test it against the heuristic
+
+```powershell
+build\abalone selfplay --nnue nets/round1.bin --weights weights/standard_heuristic.json --layout standard --time 0.2 --games 200 --threads 14
+```
+
+Engine 1 uses the network; engine 2 uses the heuristic with the `--weights` file. Each layout has its own
+tuned weights, so test one layout at a time with its matching weight file (`belgian_heuristic.json` with
+`--layout belgian`, and so on); with `--layout all` the heuristic would play every layout with one file. Games come in pairs with the same random opening
+and the colours swapped, and it prints the score and an Elo estimate with a 95% interval, e.g.
+`engine1 score 61.5%  Elo +81  (95% interval +35 to +130)`. With 200 games the interval is roughly ±50 Elo,
+so only clear differences show up; play more games to measure small ones.
+
+`--depth N` instead of `--time` compares at equal depth, which is quicker but ignores that one evaluation
+may be slower. `--nnue2` and `--weights2` set engine 2, so you can also play one network against another.
+
+**First result.** A quick test network (138,000 positions at depth 3, about 2.5 minutes of data generation,
+6 epochs) already beat the heuristic on the standard layout: 55 wins, 23 losses, 6 draws in 84 games at
+0.2 s per move, a 69% score, about +140 Elo (95% interval +67 to +225). That's a small sample, but it suggests
+a full round with more and deeper data is worth running. The network searches about two-thirds as many
+positions per second as the heuristic (1.0–1.5M vs 2.0M per second), and still wins.
+
+## 5. Next rounds
+
+Generate new data with the network, then train on old and new data together, starting from the last network:
+
+```powershell
+build\abalone gendata --nnue nets/round1.bin --depth 4 --games 20000 --out data/round2.bin
+.venv\Scripts\python nnue/train.py data/round1.bin data/round2.bin --out nets/round2.bin --init nets/round1.pt
+build\abalone selfplay --nnue nets/round2.bin --nnue2 nets/round1.bin --layout all --time 0.2 --games 200 --threads 14
+```
+
+Keep a round only if it beats the previous one. Two or three rounds is typical; after that, more data and
+deeper data (depth 5) matter more than more rounds.
+
+## 6. Use the network
+
+Any engine command takes `--nnue`:
+
+```powershell
+build\abalone go --nnue nets/round2.bin --time 5 < position.txt
+build\abalone bench --nnue nets/round2.bin
+```
+
+The browser game and the Python bridge (`python/cpp_ai.py`) still use the heuristic.
+
+## Formats
+
+**Training record** (`gendata` output), 24 bytes, little-endian:
+
+| field | type | meaning |
+|---|---|---|
+| black | u64 | bit i = black marble on cell i |
+| white | u64 | bit i = white marble on cell i |
+| score | i32 | search score for the side to move (heuristic × 1000) |
+| turn | u16 | turn number, 1 = first move |
+| stm | u8 | side to move: 0 black, 1 white |
+| result | i8 | game result for the side to move: 1 win, 0 draw, −1 loss |
+
+Cells are numbered 0–60 row by row from row I (top) to row A, left to right, the same order as the board
+squares in `src/board.h`.
+
+**Network file** (`train.py` output), little-endian: `"ABNN"`, then u32 version (1), inputs (122), H,
+second layer size (32), then float32 arrays `W1[122][H]`, `b1[H]`, `W2[32][2H]`, `b2[32]`, `w3[32]`, `b3`.
+The output layer is already multiplied by K, so the engine's output is in search units.
