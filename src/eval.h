@@ -18,6 +18,8 @@ struct Weights {
 
 // Reads start_game_weights / mid_game_weights / end_game_weights from a JSON weight file.
 bool load_weights(const std::string& path, Weights& out, std::string& error);
+// Same, from the JSON text itself.
+bool parse_weights(const std::string& text, Weights& out, std::string& error);
 
 // The eight features from JonathanHeuristic.get_features, white minus black.
 std::array<double, NUM_FEATURES> features(const Position& p);

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abalone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="board-wrap">
+    <svg id="board" viewBox="0 0 640 580" role="img" aria-label="Abalone board"></svg>
+    <p class="hint" id="hint">Click your marbles (1 to 3 in a line), then click an arrow to move.</p>
+  </section>
+
+  <aside class="panel">
+    <h1>Abalone</h1>
+
+    <div class="status" id="status">Loading engine…</div>
+
+    <div class="score">
+      <div class="side black"><span class="dot"></span><span>Black</span><strong id="black-count">14</strong><span class="off" id="black-off"></span></div>
+      <div class="side white"><span class="dot"></span><span>White</span><strong id="white-count">14</strong><span class="off" id="white-off"></span></div>
+    </div>
+    <div class="meta" id="turn-info"></div>
+    <div class="meta" id="ai-info"></div>
+
+    <div class="buttons">
+      <button id="undo" disabled>Undo</button>
+      <button id="new-game" class="primary">New game</button>
+    </div>
+
+    <form class="settings" id="settings">
+      <label>Layout
+        <select name="layout">
+          <option value="standard">Standard</option>
+          <option value="belgian">Belgian Daisy</option>
+          <option value="german">German Daisy</option>
+        </select>
+      </label>
+      <label>You play
+        <select name="human">
+          <option value="b">Black (moves first)</option>
+          <option value="w">White</option>
+          <option value="both">Both sides</option>
+          <option value="none">Neither (AI vs AI)</option>
+        </select>
+      </label>
+      <label>AI time per move
+        <select name="time">
+          <option value="0.5">0.5 s</option>
+          <option value="1" selected>1 s</option>
+          <option value="2">2 s</option>
+          <option value="5">5 s</option>
+          <option value="10">10 s</option>
+        </select>
+      </label>
+      <label>Move limit
+        <select name="moveLimit">
+          <option value="80" selected>80 moves</option>
+          <option value="150">150 moves</option>
+          <option value="-1">None</option>
+        </select>
+      </label>
+      <p class="note">Settings apply when you start a new game.</p>
+    </form>
+
+    <h2>Moves</h2>
+    <ol class="history" id="history"></ol>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

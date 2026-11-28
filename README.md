@@ -4,6 +4,37 @@ A C++ rewrite of the AI from the [Abalone term project](https://github.com/JoNoT
 It uses the same rules, the same move notation and the same heuristic (Jonathan's, with the per-map weight
 files), but stores the board as bitboards and searches about 600 times faster.
 
+## Play in the browser
+
+`docs/` is a static web page that runs the engine in the browser, compiled to WebAssembly. Nothing runs on a
+server. Click 1 to 3 of your marbles in a line, then click one of the arrows that appear around them. Hovering
+an arrow previews the move. Right-click or press Escape to clear the selection.
+
+- **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white, both sides or watch AI
+  vs AI; AI time per move; move limit; undo.
+- **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
+- **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
+  machine the WebAssembly build searched about 1.5 million positions/s, roughly 75–100% of the native build
+  (whose timings were noisy at the time).
+
+**Run it locally.** Browsers won't load WebAssembly from a `file://` page, so serve the folder:
+
+```sh
+python -m http.server 8000 --directory docs     # then open http://localhost:8000
+```
+
+**Host it.** On GitHub: Settings → Pages → Deploy from a branch → `main`, folder `/docs`.
+
+**Rebuild the engine** (`docs/engine.js` and `docs/engine.wasm`) after changing `src/`. Needs
+[Emscripten](https://emscripten.org/docs/getting_started/downloads.html):
+
+```sh
+source /path/to/emsdk/emsdk_env.sh   # PowerShell: /path/to/emsdk/emsdk_env.ps1
+make web                             # Windows: mingw32-make web
+```
+
+`docs/weights/` holds copies of the weight files; copy them again if `weights/` changes.
+
 ## Results
 
 All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
@@ -138,6 +169,8 @@ src/board.*     bitboards, move generation, notation, positions
 src/eval.*      Jonathan heuristic port and weight loading
 src/search.*    alpha-beta search
 src/main.cpp    command-line interface
+src/wasm.cpp    WebAssembly entry points for the browser game
+docs/           the browser game (index.html, app.js, worker.js, built engine.js/.wasm)
 python/cpp_ai.py           drop-in AI for the Python game
 tools/compare_python.py    correctness checks against the Python project
 tools/match_vs_python.py   C++ vs Python games

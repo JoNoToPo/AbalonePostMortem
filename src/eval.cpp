@@ -107,7 +107,10 @@ bool load_weights(const std::string& path, Weights& out, std::string& error) {
     }
     std::stringstream ss;
     ss << f.rdbuf();
-    const std::string text = ss.str();
+    return parse_weights(ss.str(), out, error);
+}
+
+bool parse_weights(const std::string& text, Weights& out, std::string& error) {
     return read_array(text, "start_game_weights", out.w[START], error) &&
            read_array(text, "mid_game_weights", out.w[MID], error) &&
            read_array(text, "end_game_weights", out.w[END], error);
