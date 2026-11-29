@@ -44,7 +44,7 @@ int Searcher::evaluate(const Position& p, int turn, int ply) {
         const float v = std::clamp(net_->forward(acc_[ply], p.side), -LIMIT_WIN / 2.0f, LIMIT_WIN / 2.0f);
         return static_cast<int>(std::lround(v));
     }
-    const double w = weights_.gus ? evaluate_gus_white(p) : evaluate_white(p, turn, weights_);
+    const double w = weights_.gus ? evaluate_gus_white(p, weights_.gus_web) : evaluate_white(p, turn, weights_);
     const int white = static_cast<int>(std::lround(w * EVAL_SCALE));
     return p.side == WHITE ? white : -white;
 }
@@ -119,6 +119,7 @@ int Searcher::quiesce(const Position& p, int alpha, int beta, int ply, int turn)
     int score;
     if (terminal(p, ply, turn, score)) return score;
     const int stand_pat = evaluate(p, turn, ply);
+    if (limits_.plain) return stand_pat;
     if (stand_pat >= beta || ply >= MAX_PLY - 1) return stand_pat;
     alpha = std::max(alpha, stand_pat);
 
@@ -181,7 +182,7 @@ int Searcher::negamax(const Position& p, int depth, int alpha, int beta, int ply
             v = -negamax(child, depth - 1, -beta, -alpha, ply + 1, turn + 1);
         } else {
             // Late-move reduction for quiet moves far down the ordered list.
-            int r = (depth >= 3 && i >= 4 && quiet) ? 1 + (i >= 16 && depth >= 5) : 0;
+            int r = (!limits_.plain && depth >= 3 && i >= 4 && quiet) ? 1 + (i >= 16 && depth >= 5) : 0;
             v = -negamax(child, depth - 1 - r, -alpha - 1, -alpha, ply + 1, turn + 1);
             if (v > alpha && r > 0) v = -negamax(child, depth - 1, -alpha - 1, -alpha, ply + 1, turn + 1);
             if (v > alpha && v < beta) v = -negamax(child, depth - 1, -beta, -alpha, ply + 1, turn + 1);

@@ -9,6 +9,8 @@ namespace abalone {
 
 // Score from white's point of view, in the same units as GusHeuristic.calculate.
 // Won and lost positions are left to the search.
-double evaluate_gus_white(const Position& p);
+// website_rule: shift the weights by the centre advantage of the side to move, as the
+// playabalone.com JS does, instead of always black's (as grandMaster.py does).
+double evaluate_gus_white(const Position& p, bool website_rule = false);
 
 }  // namespace abalone

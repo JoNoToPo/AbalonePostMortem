@@ -25,6 +25,7 @@ struct SearchLimits {
     int max_depth = 64;
     double time_sec = 0;   // 0 = no time limit
     int move_limit = -1;   // game ends once the turn number passes this; -1 = none
+    bool plain = false;    // full-width fixed-depth alpha-beta: no quiescence search, no reductions
 };
 
 struct SearchResult {

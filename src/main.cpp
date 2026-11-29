@@ -13,6 +13,7 @@
 // Engine options: --weights F (heuristic weight file) and/or --nnue NET (network from
 // nnue/train.py). With --nnue the network is used for evaluation. --eval gus evaluates with
 // the Grandmaster Gus heuristic (grandMaster.py) instead; for engine 2 in selfplay, --eval2 gus.
+// --eval gus-web uses the website's weight rule; go --plain --depth 3 then searches like the website.
 //
 // Positions use the Python project's format: "b I5w,I6w,..." (side to move, then marbles),
 // or the two-line .input format.
@@ -125,11 +126,12 @@ bool load_engine(const Args& a, EngineConfig& e, const std::string& wkey = "weig
                  const std::string& nkey = "nnue", const std::string& ekey = "eval") {
     std::string err;
     if (a.has(ekey)) {
-        if (a.get(ekey) != "gus") {
-            std::fprintf(stderr, "error: --%s must be gus\n", ekey.c_str());
+        if (a.get(ekey) != "gus" && a.get(ekey) != "gus-web") {
+            std::fprintf(stderr, "error: --%s must be gus or gus-web\n", ekey.c_str());
             return false;
         }
         e.weights.gus = true;
+        e.weights.gus_web = a.get(ekey) == "gus-web";
         return true;
     }
     if (a.has(nkey)) {
@@ -208,7 +210,7 @@ int cmd_eval(const Args& a) {
             for (double v : f) std::printf(" %.12f", v);
             std::printf("\nscore %.12f\n", evaluate_white(p, turn, e.weights));
         }
-        if (e.weights.gus) std::printf("gus %.12f\n", evaluate_gus_white(p));
+        if (e.weights.gus) std::printf("gus %.12f\n", evaluate_gus_white(p, e.weights.gus_web));
         if (e.use_net) std::printf("nnue %.3f  (side to move, search units)\n", e.net.evaluate(p));
     }
     return 0;
@@ -233,6 +235,7 @@ int cmd_go(const Args& a) {
     lim.max_depth = a.get_int("depth", 64);
     lim.time_sec = a.get_double("time", 0);
     lim.move_limit = a.get_int("move-limit", -1);
+    lim.plain = a.has("plain");
     int turn = a.get_int("turn", 1);
 
     Searcher searcher(e.weights, a.get_int("hash", 64), e.net_ptr());

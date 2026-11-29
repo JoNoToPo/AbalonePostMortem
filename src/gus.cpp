@@ -108,16 +108,19 @@ constexpr double EDGE_ATTACK_MIN = 0.0, EDGE_ATTACK_MAX = 0.5, PUSH_DIR_MIN = 0.
 
 }  // namespace
 
-double evaluate_gus_white(const Position& p) {
+double evaluate_gus_white(const Position& p, bool website_rule) {
     const Marbles black = marbles_of(p.bb[BLACK]), white = marbles_of(p.bb[WHITE]);
     const double b_center = center_score(black), w_center = center_score(white);
 
-    // GusHeuristic._adjust_weights: only black's centre advantage is checked (as in the Python port).
+    // GusHeuristic._adjust_weights: grandMaster.py checks black's centre advantage; the website
+    // checks the side to move's.
+    const bool white_view = website_rule && p.side == WHITE;
+    const double my_center = white_view ? w_center : b_center, opp_center = white_view ? b_center : w_center;
     double center_w = CENTER_W, edge_w = EDGE_ATTACK_MIN, push_w = PUSH_DIR_MIN;
-    const double advantage = std::max(0.0, b_center - w_center);
-    if (b_center > 0.4 && advantage > 0.1) {
+    const double advantage = std::max(0.0, my_center - opp_center);
+    if (my_center > 0.4 && advantage > 0.1) {
         const double advantage_factor = std::min(1.0, advantage / 0.3);
-        const double center_factor = std::min(1.0, (b_center - 0.4) / 0.4);
+        const double center_factor = std::min(1.0, (my_center - 0.4) / 0.4);
         const double scaling = 0.7 * center_factor + 0.3 * advantage_factor;
         center_w = CENTER_W * (1.0 - 0.5 * scaling);
         edge_w = EDGE_ATTACK_MIN + (EDGE_ATTACK_MAX - EDGE_ATTACK_MIN) * scaling;

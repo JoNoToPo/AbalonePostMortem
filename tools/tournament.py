@@ -9,6 +9,8 @@ Engines:
     cpp-jon   C++ engine with weights/standard_heuristic.json
     cpp-gus   C++ engine with --eval gus
     cpp-nnue  C++ engine with nets/round1.bin
+    web-gus   Gus as playabalone.com plays it: the website's weight rule, full-width depth 3
+              (no quiescence search, no reductions, no time limit)
 
 The Python AIs search with max depth 5 and the time limit, as in game.py. Games come in
 pairs with the same random opening (4 random moves) and the colours swapped, and end on
@@ -76,8 +78,9 @@ def make_player(name, time_limit, move_limit):
         return PyPlayer(GusHeuristic(), time_limit, move_limit)
     args = {"cpp-jon": ["--weights", os.path.join(ROOT, "weights", "standard_heuristic.json")],
             "cpp-gus": ["--eval", "gus"],
-            "cpp-nnue": ["--nnue", os.path.join(ROOT, "nets", "round1.bin")]}[name]
-    return CppPlayer(args, time_limit, move_limit)
+            "cpp-nnue": ["--nnue", os.path.join(ROOT, "nets", "round1.bin")],
+            "web-gus": ["--eval", "gus-web", "--plain", "--depth", "3"]}[name]
+    return CppPlayer(args, 600 if name == "web-gus" else time_limit, move_limit)
 
 
 def play(task):
