@@ -71,9 +71,12 @@ function readSettings() {
   };
 }
 
-const ENGINE_NAMES = { nnue: "Neural network", heuristic: "Heuristic" };
-// The engine a side actually uses (the heuristic if the network didn't load).
-const engineOf = (side) => (settings.ai[side] === "nnue" && state && state.hasNet === false ? "heuristic" : settings.ai[side]);
+const ENGINE_NAMES = { round2: "Neural network round 2", round1: "Neural network round 1", heuristic: "Heuristic" };
+// The engine a side actually uses (the heuristic if its network didn't load).
+const engineOf = (side) => {
+  const e = settings.ai[side];
+  return e !== "heuristic" && state && state.nets && state.nets[e] === false ? "heuristic" : e;
+};
 const exhibition = () => settings && settings.human === "none";
 
 // Shows the AI choices only for the sides the AI plays.
@@ -126,7 +129,7 @@ async function aiMove() {
   const side = state.side;
   thinking = true;
   render();
-  const s = await call("aiMove", { seconds: settings.time, nnue: settings.ai[side] === "nnue" });
+  const s = await call("aiMove", { seconds: settings.time, engine: settings.ai[side] });
   if (id !== gameId) return;
   thinking = false;
   update(s, side);

@@ -155,8 +155,10 @@ build\abalone go --nnue nets/round2.bin --time 5 < position.txt
 build\abalone bench --nnue nets/round2.bin
 ```
 
-The browser game loads `docs/nets/round2.bin`. To put a newer network in it, copy it there and change
-`NET_URL` in `docs/worker.js`. The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
+The browser game loads `docs/nets/round1.bin` and `docs/nets/round2.bin`, and each AI side can use either.
+To add a newer network, copy it there, add it to `NETS` in `docs/worker.js` with a free slot (raise
+`NET_SLOTS` in `src/wasm.cpp` and rebuild with `make web` if none is free), and add an option to the AI
+menus in `docs/index.html` and to `ENGINE_NAMES` in `docs/app.js`. The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
 
 ## Formats
 

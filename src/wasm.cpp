@@ -24,10 +24,11 @@ namespace {
 constexpr int REPETITION_LIMIT = 3;
 
 Weights g_weights;
-Network g_net;
-bool g_net_ok = false;
-std::unique_ptr<Searcher> g_heuristic;  // searches with the hand-written evaluation
-std::unique_ptr<Searcher> g_nnue;       // searches with the network (once one is loaded)
+constexpr int NET_SLOTS = 2;  // networks the page can load (e.g. round 1 and round 2)
+Network g_nets[NET_SLOTS];
+bool g_net_ok[NET_SLOTS] = {};
+std::unique_ptr<Searcher> g_heuristic;         // searches with the hand-written evaluation
+std::unique_ptr<Searcher> g_nnue[NET_SLOTS];   // one per loaded network, each with its own hash table
 std::vector<Position> g_positions;  // g_positions.back() is the current position
 int g_move_limit = -1;
 std::string g_last_move;
@@ -161,21 +162,27 @@ EMSCRIPTEN_KEEPALIVE const char* ab_play(int index) {
     return state_json();
 }
 
-// Loads an NNUE network file's bytes (see nnue/README.md). Returns "" on success, otherwise an error.
-EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size) {
+// Loads an NNUE network file's bytes (see nnue/README.md) into slot 0 or 1.
+// Returns "" on success, otherwise an error.
+EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size, int slot) {
+    if (slot < 0 || slot >= NET_SLOTS) {
+        g_out = "bad network slot";
+        return g_out.c_str();
+    }
     std::istringstream in(std::string(data, static_cast<size_t>(size)), std::ios::binary);
     std::string err;
-    g_net_ok = g_net.load(in, "network", err);
-    if (g_net_ok && !g_nnue) g_nnue = std::make_unique<Searcher>(g_weights, 32, &g_net);
-    g_out = g_net_ok ? "" : err;
+    g_net_ok[slot] = g_nets[slot].load(in, "network", err);
+    if (g_net_ok[slot] && !g_nnue[slot]) g_nnue[slot] = std::make_unique<Searcher>(g_weights, 32, &g_nets[slot]);
+    g_out = g_net_ok[slot] ? "" : err;
     return g_out.c_str();
 }
 
-// Lets the engine move for the side to move: with the network if use_nnue and one is loaded,
-// otherwise with the heuristic. Returns the new state.
-EMSCRIPTEN_KEEPALIVE const char* ab_ai_move(double seconds, int max_depth, int use_nnue) {
+// Lets the engine move for the side to move: with the network in slot `net` if it is loaded,
+// otherwise (or with net = -1) with the heuristic. Returns the new state.
+EMSCRIPTEN_KEEPALIVE const char* ab_ai_move(double seconds, int max_depth, int net) {
     if (game_over().empty()) {
-        Searcher& searcher = use_nnue && g_net_ok ? *g_nnue : *g_heuristic;
+        const bool use_net = net >= 0 && net < NET_SLOTS && g_net_ok[net];
+        Searcher& searcher = use_net ? *g_nnue[net] : *g_heuristic;
         std::vector<u64> history;
         for (const auto& p : g_positions) history.push_back(p.hash);
         SearchLimits lim;

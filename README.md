@@ -12,10 +12,11 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
-- **AI:** each AI side uses either the trained neural network (`docs/nets/round2.bin`, the default) or the
-  hand-written heuristic. If the network file can't be loaded, the page falls back to the heuristic.
-- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. neural network
-  against heuristic, then watch them play. Pause and Resume stop and restart the match between moves.
+- **AI:** each AI side uses the round-2 neural network (`docs/nets/round2.bin`, the default), the round-1
+  network (`docs/nets/round1.bin`) or the hand-written heuristic. If a network file can't be loaded, that
+  choice falls back to the heuristic.
+- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 2
+  against round 1, then watch them play. Pause and Resume stop and restart the match between moves.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
 - **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
   machine the WebAssembly build searched about 1.5 million positions/s, roughly 75â€“100% of the native build
