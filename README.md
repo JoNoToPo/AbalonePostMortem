@@ -12,7 +12,7 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
-- **AI:** each AI side uses either the trained neural network (`docs/nets/round1.bin`, the default) or the
+- **AI:** each AI side uses either the trained neural network (`docs/nets/round2.bin`, the default) or the
   hand-written heuristic. If the network file can't be loaded, the page falls back to the heuristic.
 - **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. neural network
   against heuristic, then watch them play. Pause and Resume stop and restart the match between moves.

@@ -60,7 +60,8 @@ build\abalone gendata --weights weights/standard_heuristic.json --depth 4 --game
 
 Options: `--threads T` (default: cores − 2), `--depth D`, `--games N`, `--random-plies N`,
 `--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--seed S`, `--minutes M` (stop
-starting new games after M minutes, instead of a fixed `--games`).
+starting new games after M minutes). `--games` still applies with `--minutes` and defaults to 1000, so for
+a time limit alone give a large `--games` too, e.g. `--minutes 95 --games 1000000`.
 
 ## 3. Train
 
@@ -132,6 +133,19 @@ build\abalone selfplay --nnue nets/round2.bin --nnue2 nets/round1.bin --layout a
 Keep a round only if it beats the previous one. Two or three rounds is typical; after that, more data and
 deeper data (depth 5) matter more than more rounds.
 
+**Round 2 result.** 95 minutes of data at depth 4 with `--nnue nets/round1.bin` (14,550 games, 1.57 million
+positions), then 12 epochs on round 1's and round 2's data together (3.2 million positions), starting from
+`nets/round1.pt` (correlation with the search score 0.971). Against round 1, 140 games per layout at 0.2 s
+per move:
+
+| layout | round 2 wins | round 1 wins | draws | score | Elo (95% interval) |
+|---|---|---|---|---|---|
+| standard | 127 | 3 | 10 | 94.3% | +487 (+405 to +631) |
+| belgian | 126 | 10 | 4 | 91.4% | +411 (+330 to +545) |
+| german | 121 | 17 | 2 | 87.1% | +332 (+260 to +439) |
+
+Round 2 is the network the browser game uses.
+
 ## 6. Use the network
 
 Any engine command takes `--nnue`:
@@ -141,7 +155,7 @@ build\abalone go --nnue nets/round2.bin --time 5 < position.txt
 build\abalone bench --nnue nets/round2.bin
 ```
 
-The browser game loads `docs/nets/round1.bin`. To put a newer network in it, copy it there and change
+The browser game loads `docs/nets/round2.bin`. To put a newer network in it, copy it there and change
 `NET_URL` in `docs/worker.js`. The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
 
 ## Formats

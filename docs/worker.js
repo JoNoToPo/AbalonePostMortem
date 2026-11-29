@@ -15,7 +15,7 @@ const ready = createEngine().then((m) => {
 });
 
 // The neural network (NNUE) evaluation, trained by nnue/train.py. Without it the AI uses the heuristic.
-const NET_URL = "nets/round1.bin";
+const NET_URL = "nets/round2.bin";
 const netReady = ready.then(async () => {
   try {
     const res = await fetch(NET_URL);
