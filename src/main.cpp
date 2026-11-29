@@ -404,6 +404,7 @@ static_assert(sizeof(Record) == 24, "Record must be 24 bytes");
 
 // abalone gendata (--weights F | --nnue NET) [--out data.bin] [--games N] [--threads T] [--depth D]
 //                 [--random-plies N] [--move-limit L] [--layout L|all] [--seed S] [--score-cap C]
+//                 [--minutes M]  (stop starting new games after M minutes)
 // Plays self-play games at a fixed search depth and appends one record per searched position
 // to --out. Each game starts with 0..random-plies random moves (not recorded). Positions whose
 // best move pushes a marble off, or whose score is a forced result or beyond --score-cap, are
@@ -413,6 +414,7 @@ int cmd_gendata(const Args& a) {
     if (!load_engine(a, e)) return 1;
     const std::string out_path = a.get("out", "data.bin");
     const int games = a.get_int("games", 1000);
+    const double minutes = a.get_double("minutes", 0);  // stop starting new games after this long (0 = no limit)
     const int threads = std::max(1, std::min(games, a.get_int("threads", default_threads())));
     const int random_plies = a.get_int("random-plies", 8);
     const int score_cap = a.get_int("score-cap", 100000);
@@ -442,6 +444,9 @@ int cmd_gendata(const Args& a) {
         Searcher s(e.weights, 16, e.net_ptr());
         std::vector<Record> recs;
         for (int g; (g = next++) < games;) {
+            if (minutes > 0 &&
+                std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() > minutes * 60)
+                break;
             std::mt19937_64 rng(mix_seed(seed, g));
             const int nrandom = static_cast<int>(rng() % (random_plies + 1));
             recs.clear();
@@ -459,7 +464,7 @@ int cmd_gendata(const Args& a) {
             ++done;
             ++results[o.winner < 0 ? 2 : o.winner];
             const auto now = std::chrono::steady_clock::now();
-            if (std::chrono::duration<double>(now - last_report).count() >= 10 || done == games) {
+            if (std::chrono::duration<double>(now - last_report).count() >= 60 || done == games) {
                 last_report = now;
                 std::fflush(out);
                 const double secs = std::chrono::duration<double>(now - t0).count();
@@ -474,6 +479,9 @@ int cmd_gendata(const Args& a) {
     for (int t = 0; t < threads; ++t) pool.emplace_back(worker);
     for (auto& t : pool) t.join();
     std::fclose(out);
+    const double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    std::printf("done: %d games, %lld positions in %.0f minutes (black %d white %d draws %d)\n", done,
+                total_positions, secs / 60, results[0], results[1], results[2]);
     return 0;
 }
 

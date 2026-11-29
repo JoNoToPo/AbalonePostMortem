@@ -59,7 +59,8 @@ build\abalone gendata --weights weights/standard_heuristic.json --depth 4 --game
   different `--seed`. A record cut off by Ctrl+C is ignored by the trainer.
 
 Options: `--threads T` (default: cores − 2), `--depth D`, `--games N`, `--random-plies N`,
-`--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--seed S`.
+`--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--seed S`, `--minutes M` (stop
+starting new games after M minutes, instead of a fixed `--games`).
 
 ## 3. Train
 
@@ -105,11 +106,18 @@ so only clear differences show up; play more games to measure small ones.
 `--depth N` instead of `--time` compares at equal depth, which is quicker but ignores that one evaluation
 may be slower. `--nnue2` and `--weights2` set engine 2, so you can also play one network against another.
 
-**First result.** A quick test network (138,000 positions at depth 3, about 2.5 minutes of data generation,
-6 epochs) already beat the heuristic on the standard layout: 55 wins, 23 losses, 6 draws in 84 games at
-0.2 s per move, a 69% score, about +140 Elo (95% interval +67 to +225). That's a small sample, but it suggests
-a full round with more and deeper data is worth running. The network searches about two-thirds as many
-positions per second as the heuristic (1.0–1.5M vs 2.0M per second), and still wins.
+**Round 1 result.** 95 minutes of data at depth 4 (`--minutes 95`, 15,946 games, 1.66 million positions),
+then 12 epochs of training (about 2.5 minutes; fitted K = 596, correlation with the search score 0.965).
+Against the heuristic with each layout's own weights, 140 games per layout at 0.2 s per move:
+
+| layout | network wins | heuristic wins | draws | score | Elo (95% interval) |
+|---|---|---|---|---|---|
+| standard | 125 | 8 | 7 | 91.8% | +419 (+340 to +549) |
+| belgian | 125 | 14 | 1 | 89.6% | +375 (+297 to +499) |
+| german | 126 | 12 | 2 | 90.7% | +396 (+315 to +527) |
+
+The network searches about two-thirds as many positions per second as the heuristic (1.0–1.5M vs 2.0M per
+second), and still wins by a wide margin.
 
 ## 5. Next rounds
 
