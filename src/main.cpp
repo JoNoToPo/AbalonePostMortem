@@ -11,7 +11,8 @@
 //   abalone nnuecheck --nnue NET          checks incremental NNUE updates against full refreshes
 //
 // Engine options: --weights F (heuristic weight file) and/or --nnue NET (network from
-// nnue/train.py). With --nnue the network is used for evaluation.
+// nnue/train.py). With --nnue the network is used for evaluation. --eval gus evaluates with
+// the Grandmaster Gus heuristic (grandMaster.py) instead; for engine 2 in selfplay, --eval2 gus.
 //
 // Positions use the Python project's format: "b I5w,I6w,..." (side to move, then marbles),
 // or the two-line .input format.
@@ -35,6 +36,7 @@
 
 #include "board.h"
 #include "eval.h"
+#include "gus.h"
 #include "nnue.h"
 #include "search.h"
 
@@ -120,8 +122,16 @@ struct EngineConfig {
 
 // Reads --<wkey> and --<nkey>. At least one must be given.
 bool load_engine(const Args& a, EngineConfig& e, const std::string& wkey = "weights",
-                 const std::string& nkey = "nnue") {
+                 const std::string& nkey = "nnue", const std::string& ekey = "eval") {
     std::string err;
+    if (a.has(ekey)) {
+        if (a.get(ekey) != "gus") {
+            std::fprintf(stderr, "error: --%s must be gus\n", ekey.c_str());
+            return false;
+        }
+        e.weights.gus = true;
+        return true;
+    }
     if (a.has(nkey)) {
         if (!e.net.load(a.get(nkey), err)) {
             std::fprintf(stderr, "error: %s\n", err.c_str());
@@ -198,6 +208,7 @@ int cmd_eval(const Args& a) {
             for (double v : f) std::printf(" %.12f", v);
             std::printf("\nscore %.12f\n", evaluate_white(p, turn, e.weights));
         }
+        if (e.weights.gus) std::printf("gus %.12f\n", evaluate_gus_white(p));
         if (e.use_net) std::printf("nnue %.3f  (side to move, search units)\n", e.net.evaluate(p));
     }
     return 0;
@@ -332,12 +343,13 @@ u64 mix_seed(u64 seed, u64 n) {  // splitmix64
 int cmd_selfplay(const Args& a) {
     EngineConfig e1, e2;
     if (!load_engine(a, e1)) return 1;
-    if (a.has("weights2") || a.has("nnue2")) {
-        if (!load_engine(a, e2, "weights2", "nnue2")) return 1;
+    if (a.has("weights2") || a.has("nnue2") || a.has("eval2")) {
+        if (!load_engine(a, e2, "weights2", "nnue2", "eval2")) return 1;
     } else {
         e2.weights = e1.weights;
+        e2.weights.gus = false;
+        if (!a.has("weights")) return die("engine 2 needs --weights, --weights2, --nnue2 or --eval2");
     }
-    if (!e2.use_net && !a.has("weights2") && !a.has("weights")) return die("engine 2 needs --weights or --weights2");
 
     const auto layouts = layouts_arg(a.get("layout", "standard"));
     SearchLimits lim;

@@ -97,6 +97,8 @@ echo "b I5w,I6w,..." | build/abalone go --weights weights/standard_heuristic.jso
 build/abalone perft standard 5
 build/abalone bench --weights weights/standard_heuristic.json --time 5
 build/abalone selfplay --weights weights/belgian_heuristic.json --layout belgian --time 1 --games 4 --threads 4
+# Grandmaster Gus (grandMaster.py, ported to C++) as engine 2, against the neural network
+build/abalone selfplay --nnue nets/round1.bin --eval2 gus --layout standard --time 1 --games 2 --threads 2
 build/abalone gendata --weights weights/standard_heuristic.json --depth 4 --games 100 --out data/test.bin
 echo "b I5w,..." | build/abalone moves                                  # legal moves
 echo "b I5w,..." | build/abalone eval --weights weights/german_heuristic.json --turn 20
@@ -161,6 +163,7 @@ The browser game uses the network from `docs/nets/`; the Python bridge still use
 ```
 src/board.*     bitboards, move generation, notation, positions
 src/eval.*      Jonathan heuristic port and weight loading
+src/gus.*       Grandmaster Gus heuristic port (--eval gus)
 src/nnue.*      NNUE network: loading, incremental updates, forward pass
 src/search.*    alpha-beta search
 src/main.cpp    command-line interface

@@ -1,5 +1,7 @@
 #include "search.h"
 
+#include "gus.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -42,7 +44,8 @@ int Searcher::evaluate(const Position& p, int turn, int ply) {
         const float v = std::clamp(net_->forward(acc_[ply], p.side), -LIMIT_WIN / 2.0f, LIMIT_WIN / 2.0f);
         return static_cast<int>(std::lround(v));
     }
-    const int white = static_cast<int>(std::lround(evaluate_white(p, turn, weights_) * EVAL_SCALE));
+    const double w = weights_.gus ? evaluate_gus_white(p) : evaluate_white(p, turn, weights_);
+    const int white = static_cast<int>(std::lround(w * EVAL_SCALE));
     return p.side == WHITE ? white : -white;
 }
 

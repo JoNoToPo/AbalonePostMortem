@@ -14,6 +14,7 @@ enum Phase { START = 0, MID = 1, END = 2 };
 
 struct Weights {
     std::array<std::array<double, NUM_FEATURES>, 3> w{};  // [phase][feature]
+    bool gus = false;  // evaluate with Grandmaster Gus (gus.h) instead of these weights
 };
 
 // Reads start_game_weights / mid_game_weights / end_game_weights from a JSON weight file.

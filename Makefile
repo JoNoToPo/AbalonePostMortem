@@ -8,19 +8,19 @@ ifeq ($(OS),Windows_NT)
   EXE := .exe
 endif
 
-SRC := src/board.cpp src/eval.cpp src/nnue.cpp src/search.cpp src/main.cpp
+SRC := src/board.cpp src/eval.cpp src/gus.cpp src/nnue.cpp src/search.cpp src/main.cpp
 BIN := build/abalone$(EXE)
 
 all: $(BIN)
 
-$(BIN): $(SRC) src/board.h src/eval.h src/nnue.h src/search.h
+$(BIN): $(SRC) src/board.h src/eval.h src/gus.h src/nnue.h src/search.h
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) $(SRC) -o $@ $(LDFLAGS)
 
 # Browser build: compiles the engine to WebAssembly for the game in docs/.
 # Needs Emscripten (em++ on PATH, e.g. after running emsdk_env).
 EMCC     ?= em++
-WEB_SRC  := src/board.cpp src/eval.cpp src/nnue.cpp src/search.cpp src/wasm.cpp
+WEB_SRC  := src/board.cpp src/eval.cpp src/gus.cpp src/nnue.cpp src/search.cpp src/wasm.cpp
 WEB_OUT  := docs/engine.js
 
 web: $(WEB_OUT)
