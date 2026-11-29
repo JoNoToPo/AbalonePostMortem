@@ -13,6 +13,7 @@
 #pragma once
 
 #include <array>
+#include <istream>
 #include <string>
 #include <vector>
 
@@ -37,6 +38,8 @@ struct Accumulator {
 class Network {
 public:
     bool load(const std::string& path, std::string& error);
+    // Same, from a stream (path is only used in error messages).
+    bool load(std::istream& in, const std::string& path, std::string& error);
     int hidden() const { return h_; }
 
     void refresh(const Position& p, Accumulator& acc) const;

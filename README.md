@@ -10,8 +10,12 @@ files), but stores the board as bitboards and searches about 600 times faster.
 server. Click 1 to 3 of your marbles in a line, then click one of the arrows that appear around them. Hovering
 an arrow previews the move. Right-click or press Escape to clear the selection.
 
-- **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white, both sides or watch AI
-  vs AI; AI time per move; move limit; undo.
+- **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
+  per move; move limit; undo.
+- **AI:** each AI side uses either the trained neural network (`docs/nets/round1.bin`, the default) or the
+  hand-written heuristic. If the network file can't be loaded, the page falls back to the heuristic.
+- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. neural network
+  against heuristic, then watch them play. Pause and Resume stop and restart the match between moves.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
 - **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
   machine the WebAssembly build searched about 1.5 million positions/s, roughly 75â€“100% of the native build
@@ -150,7 +154,7 @@ instructions.**
 - **Checks:** the C++ output matches PyTorch to within 0.001, and `abalone nnuecheck` confirms the incremental
   updates match full recomputation.
 
-The browser game and the Python bridge still use the heuristic.
+The browser game uses the network from `docs/nets/`; the Python bridge still uses the heuristic.
 
 ## Layout
 

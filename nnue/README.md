@@ -141,7 +141,8 @@ build\abalone go --nnue nets/round2.bin --time 5 < position.txt
 build\abalone bench --nnue nets/round2.bin
 ```
 
-The browser game and the Python bridge (`python/cpp_ai.py`) still use the heuristic.
+The browser game loads `docs/nets/round1.bin`. To put a newer network in it, copy it there and change
+`NET_URL` in `docs/worker.js`. The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
 
 ## Formats
 

@@ -109,3 +109,6 @@ button.primary { background: var(--ink); color: #fff; border-color: var(--ink); 
   .app { grid-template-columns: 1fr; padding: 12px; }
   #board { max-height: none; }
 }
+
+.engine { font-style: normal; font-size: 0.8em; opacity: 0.7; font-weight: normal; }
+.settings label[hidden] { display: none; }

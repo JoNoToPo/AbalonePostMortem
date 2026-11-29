@@ -19,14 +19,15 @@
     <div class="status" id="status">Loading engine…</div>
 
     <div class="score">
-      <div class="side black"><span class="dot"></span><span>Black</span><strong id="black-count">14</strong><span class="off" id="black-off"></span></div>
-      <div class="side white"><span class="dot"></span><span>White</span><strong id="white-count">14</strong><span class="off" id="white-off"></span></div>
+      <div class="side black"><span class="dot"></span><span>Black <em class="engine" id="black-engine"></em></span><strong id="black-count">14</strong><span class="off" id="black-off"></span></div>
+      <div class="side white"><span class="dot"></span><span>White <em class="engine" id="white-engine"></em></span><strong id="white-count">14</strong><span class="off" id="white-off"></span></div>
     </div>
     <div class="meta" id="turn-info"></div>
     <div class="meta" id="ai-info"></div>
 
     <div class="buttons">
       <button id="undo" disabled>Undo</button>
+      <button id="pause" hidden>Pause</button>
       <button id="new-game" class="primary">New game</button>
     </div>
 
@@ -43,7 +44,19 @@
           <option value="b">Black (moves first)</option>
           <option value="w">White</option>
           <option value="both">Both sides</option>
-          <option value="none">Neither (AI vs AI)</option>
+          <option value="none">Neither (exhibition match)</option>
+        </select>
+      </label>
+      <label class="ai-choice" data-side="b">Black AI
+        <select name="aiB">
+          <option value="nnue" selected>Neural network</option>
+          <option value="heuristic">Heuristic</option>
+        </select>
+      </label>
+      <label class="ai-choice" data-side="w">White AI
+        <select name="aiW">
+          <option value="nnue">Neural network</option>
+          <option value="heuristic">Heuristic</option>
         </select>
       </label>
       <label>AI time per move

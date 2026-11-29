@@ -55,6 +55,7 @@ let thinking = false;
 let gameId = 0;            // bumped on new game so stale AI replies are ignored
 let history = [];          // [{side, text}]
 let lastChanged = new Set();
+let paused = false;        // exhibition match paused
 
 const $ = (id) => document.getElementById(id);
 const svg = $("board");
@@ -66,7 +67,21 @@ function readSettings() {
     human: f.get("human"),
     time: parseFloat(f.get("time")),
     moveLimit: parseInt(f.get("moveLimit"), 10),
+    ai: { b: f.get("aiB"), w: f.get("aiW") },
   };
+}
+
+const ENGINE_NAMES = { nnue: "Neural network", heuristic: "Heuristic" };
+// The engine a side actually uses (the heuristic if the network didn't load).
+const engineOf = (side) => (settings.ai[side] === "nnue" && state && state.hasNet === false ? "heuristic" : settings.ai[side]);
+const exhibition = () => settings && settings.human === "none";
+
+// Shows the AI choices only for the sides the AI plays.
+function syncSettingsForm() {
+  const human = new FormData($("settings")).get("human");
+  for (const label of document.querySelectorAll(".ai-choice")) {
+    label.hidden = human === "both" || human === label.dataset.side;
+  }
 }
 
 const isHuman = (side) => settings.human === "both" || settings.human === side;
@@ -78,6 +93,7 @@ async function newGame() {
   hoverMove = null;
   history = [];
   lastChanged = new Set();
+  paused = false;
   setStatus("Starting…");
   const s = await call("newGame", { layout: settings.layout, moveLimit: settings.moveLimit });
   if (id !== gameId) return;
@@ -98,7 +114,11 @@ function update(s, moverSide) {
   selection = [];
   hoverMove = null;
   render();
-  if (!state.over && !isHuman(state.side)) aiMove();
+  maybeAiMove();
+}
+
+function maybeAiMove() {
+  if (state && !state.over && !thinking && !paused && !isHuman(state.side)) aiMove();
 }
 
 async function aiMove() {
@@ -106,7 +126,7 @@ async function aiMove() {
   const side = state.side;
   thinking = true;
   render();
-  const s = await call("aiMove", { seconds: settings.time });
+  const s = await call("aiMove", { seconds: settings.time, nnue: settings.ai[side] === "nnue" });
   if (id !== gameId) return;
   thinking = false;
   update(s, side);
@@ -131,7 +151,13 @@ async function undo() {
   state = s;
   selection = [];
   render();
-  if (!state.over && !isHuman(state.side)) aiMove();
+  maybeAiMove();
+}
+
+function togglePause() {
+  paused = !paused;
+  render();
+  maybeAiMove();
 }
 
 // ---------- selection ----------
@@ -293,14 +319,20 @@ function renderPanel() {
     ? `${state.turn - 1} moves played`
     : `Move ${state.turn}${state.moveLimit > 0 ? ` of ${state.moveLimit}` : ""}`;
   $("ai-info").textContent = state.info ? `AI searched ${state.info}` : "";
+  for (const side of ["b", "w"]) {
+    $(side === "b" ? "black-engine" : "white-engine").textContent = isHuman(side) ? "(you)" : `(${ENGINE_NAMES[engineOf(side)]})`;
+  }
 
   if (state.over) {
     const result = state.winner === "draw" ? "Draw" : `${name(state.winner)} wins`;
     setStatus(`${result}: ${state.over}`, "over");
     $("hint").textContent = "Start a new game from the panel.";
+  } else if (paused && !thinking) {
+    setStatus(`Paused: ${name(state.side)} to move`);
+    $("hint").textContent = "Press Resume to continue the match.";
   } else if (thinking) {
-    setStatus(`<span class="thinking">${name(state.side)} (AI) is thinking</span>`);
-    $("hint").textContent = "";
+    setStatus(`<span class="thinking">${name(state.side)} (${ENGINE_NAMES[engineOf(state.side)]}) is thinking</span>`);
+    $("hint").textContent = exhibition() ? (paused ? "Pausing after this move." : "Exhibition match: the AIs play each other.") : "";
   } else {
     setStatus(`${name(state.side)} to move`);
     const n = movesForSelection().size;
@@ -311,6 +343,8 @@ function renderPanel() {
   }
 
   $("undo").disabled = thinking || !state.canUndo || settings.human === "none";
+  $("pause").hidden = !exhibition() || !!state.over;
+  $("pause").textContent = paused ? "Resume" : "Pause";
   const list = $("history");
   list.innerHTML = "";
   for (const h of history) {
@@ -325,6 +359,9 @@ function renderPanel() {
 
 $("new-game").addEventListener("click", newGame);
 $("undo").addEventListener("click", undo);
+$("pause").addEventListener("click", togglePause);
+$("settings").addEventListener("change", syncSettingsForm);
+syncSettingsForm();
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && selection.length) { selection = []; hoverMove = null; render(); }
 });

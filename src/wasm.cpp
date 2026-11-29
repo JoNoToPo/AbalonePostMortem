@@ -14,6 +14,7 @@
 
 #include "board.h"
 #include "eval.h"
+#include "nnue.h"
 #include "search.h"
 
 using namespace abalone;
@@ -23,7 +24,10 @@ namespace {
 constexpr int REPETITION_LIMIT = 3;
 
 Weights g_weights;
-std::unique_ptr<Searcher> g_searcher;
+Network g_net;
+bool g_net_ok = false;
+std::unique_ptr<Searcher> g_heuristic;  // searches with the hand-written evaluation
+std::unique_ptr<Searcher> g_nnue;       // searches with the network (once one is loaded)
 std::vector<Position> g_positions;  // g_positions.back() is the current position
 int g_move_limit = -1;
 std::string g_last_move;
@@ -136,7 +140,7 @@ EMSCRIPTEN_KEEPALIVE const char* ab_new_game(const char* layout, const char* wei
         g_out = err;
         return g_out.c_str();
     }
-    if (!g_searcher) g_searcher = std::make_unique<Searcher>(g_weights, 32);
+    if (!g_heuristic) g_heuristic = std::make_unique<Searcher>(g_weights, 32);
     g_positions = {start_position(layout)};
     g_move_limit = move_limit;
     g_last_move.clear();
@@ -157,16 +161,28 @@ EMSCRIPTEN_KEEPALIVE const char* ab_play(int index) {
     return state_json();
 }
 
-// Lets the engine move for the side to move. Returns the new state.
-EMSCRIPTEN_KEEPALIVE const char* ab_ai_move(double seconds, int max_depth) {
+// Loads an NNUE network file's bytes (see nnue/README.md). Returns "" on success, otherwise an error.
+EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size) {
+    std::istringstream in(std::string(data, static_cast<size_t>(size)), std::ios::binary);
+    std::string err;
+    g_net_ok = g_net.load(in, "network", err);
+    if (g_net_ok && !g_nnue) g_nnue = std::make_unique<Searcher>(g_weights, 32, &g_net);
+    g_out = g_net_ok ? "" : err;
+    return g_out.c_str();
+}
+
+// Lets the engine move for the side to move: with the network if use_nnue and one is loaded,
+// otherwise with the heuristic. Returns the new state.
+EMSCRIPTEN_KEEPALIVE const char* ab_ai_move(double seconds, int max_depth, int use_nnue) {
     if (game_over().empty()) {
+        Searcher& searcher = use_nnue && g_net_ok ? *g_nnue : *g_heuristic;
         std::vector<u64> history;
         for (const auto& p : g_positions) history.push_back(p.hash);
         SearchLimits lim;
         lim.time_sec = seconds;
         lim.max_depth = max_depth > 0 ? max_depth : 64;
         lim.move_limit = g_move_limit;
-        SearchResult r = g_searcher->search(cur(), turn_number(), lim, history, false);
+        SearchResult r = searcher.search(cur(), turn_number(), lim, history, false);
         std::ostringstream info;
         info << "depth " << r.depth << ", " << r.nodes << " positions in " << static_cast<int>(r.seconds * 1000)
              << " ms";

@@ -28,7 +28,7 @@ namespace {
 constexpr char MAGIC[4] = {'A', 'B', 'N', 'N'};
 constexpr std::uint32_t VERSION = 1;
 
-bool read_floats(std::ifstream& f, std::vector<float>& out, size_t n) {
+bool read_floats(std::istream& f, std::vector<float>& out, size_t n) {
     out.resize(n);
     return static_cast<bool>(f.read(reinterpret_cast<char*>(out.data()), static_cast<std::streamsize>(n * sizeof(float))));
 }
@@ -43,6 +43,10 @@ bool Network::load(const std::string& path, std::string& error) {
         error = "cannot open " + path;
         return false;
     }
+    return load(f, path, error);
+}
+
+bool Network::load(std::istream& f, const std::string& path, std::string& error) {
     char magic[4];
     std::uint32_t header[4];  // version, inputs, h, h2
     if (!f.read(magic, 4) || std::memcmp(magic, MAGIC, 4) != 0) {
