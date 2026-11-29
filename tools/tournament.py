@@ -11,6 +11,9 @@ Engines:
     cpp-nnue  C++ engine with nets/round1.bin
     web-gus   Gus as playabalone.com plays it: the website's weight rule, full-width depth 3
               (no quiescence search, no reductions, no time limit)
+    mbw       newmbewb/abalone-ai Generation 2: MCTS with a policy and value network, width 3,
+              --mbw-rounds evaluations per move (no time limit; needs --mbw-repo and a
+              --mbw-python with TensorFlow and tf_keras, see tools/mbw_server.py)
 
 The Python AIs search with max depth 5 and the time limit, as in game.py. Games come in
 pairs with the same random opening (4 random moves) and the colours swapped, and end on
@@ -57,6 +60,28 @@ class CppPlayer:
         return None
 
 
+class MbwPlayer:
+    def __init__(self):
+        cmd = [os.environ["MBW_PYTHON"], "-I", os.path.join(ROOT, "tools", "mbw_server.py"),
+               "--repo", os.environ["MBW_REPO"], "--rounds", os.environ.get("MBW_ROUNDS", "3000")]
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        assert self.proc.stdout.readline().strip() == "ready"
+
+    def move(self, board, turn, history):
+        req = {"board": [[r, c, v] for (r, c), v in board.get_board().items()], "turn": board.get_turn_color()}
+        self.proc.stdin.write(json.dumps(req) + "\n")
+        self.proc.stdin.flush()
+        after = {(r, c): v for r, c, v in json.loads(self.proc.stdout.readline())["board"]}
+        for m in board.generate_valid_move_notation():  # the move of ours that gives the same board
+            if board.apply_move(m) == after:
+                return m
+        return None
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
+
+
 class PyPlayer:
     def __init__(self, heuristic, time_limit, move_limit):
         from ai import AI
@@ -76,6 +101,8 @@ def make_player(name, time_limit, move_limit):
     if name == "py-gus":
         from grandMaster import GusHeuristic
         return PyPlayer(GusHeuristic(), time_limit, move_limit)
+    if name == "mbw":
+        return MbwPlayer()
     args = {"cpp-jon": ["--weights", os.path.join(ROOT, "weights", "standard_heuristic.json")],
             "cpp-gus": ["--eval", "gus"],
             "cpp-nnue": ["--nnue", os.path.join(ROOT, "nets", "round1.bin")],
@@ -122,6 +149,9 @@ def play(task):
         board.set_turn_color("w" if side == "b" else "b")
         history.append((dict(board.get_board()), board.get_turn_color()))
         turn += 1
+    for p in players.values():
+        if hasattr(p, "close"):
+            p.close()
     return {"black": black_name, "white": white_name, "seed": seed, "winner": winner, "reason": reason,
             "moves": turn - 1, "black_left": board.black_count, "white_left": board.white_count}
 
@@ -135,7 +165,13 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--mbw-repo", help="a checkout of newmbewb/abalone-ai")
+    ap.add_argument("--mbw-python", help="a Python with tensorflow and tf_keras")
+    ap.add_argument("--mbw-rounds", type=int, default=3000)
     a = ap.parse_args()
+    if a.mbw_repo:
+        os.environ.update(MBW_REPO=os.path.abspath(a.mbw_repo), MBW_PYTHON=a.mbw_python or sys.executable,
+                          MBW_ROUNDS=str(a.mbw_rounds))
 
     tasks = []
     for k, m in enumerate(a.match):
