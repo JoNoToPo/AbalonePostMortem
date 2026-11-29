@@ -1,9 +1,10 @@
 """Elo ratings from tournament.py results (maximum likelihood, bootstrap 95% intervals).
 
     python tools/elo.py data/elo_games.jsonl --anchor py-jon
+    python tools/elo.py data/a.jsonl data/b.jsonl --anchor web5 --anchor-elo 500 --exclude old-name
 
 Each pairing also gets one virtual draw, so a 100% score gives a large but finite gap
-instead of an infinite one. Ratings are relative to --anchor (rated 0).
+instead of an infinite one. Ratings are relative to --anchor, which is rated --anchor-elo (0).
 """
 import argparse
 import json
@@ -37,16 +38,21 @@ def fit(games, players, anchor, iters=3000, lr=20.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("results")
+    ap.add_argument("results", nargs="+")
     ap.add_argument("--anchor", default="py-jon")
+    ap.add_argument("--anchor-elo", type=float, default=0)
+    ap.add_argument("--exclude", action="append", default=[], help="leave out games with this player")
     ap.add_argument("--boot", type=int, default=300)
     a = ap.parse_args()
 
     games = []
     table = defaultdict(lambda: [0, 0, 0])  # (a, b) sorted -> a wins, b wins, draws
-    for line in open(a.results, encoding="utf-8"):
+    lines = [line for path in a.results for line in open(path, encoding="utf-8") if line.strip()]
+    for line in lines:
         g = json.loads(line)
         b, w = g["black"], g["white"]
+        if b in a.exclude or w in a.exclude:
+            continue
         s = 0.5 if g["winner"] == "draw" else 1.0 if g["winner"] == "b" else 0.0
         games.append((b, w, s))
         x, y = sorted((b, w))
@@ -66,10 +72,11 @@ def main():
         rb = fit(sample, players, a.anchor, iters=1500)
         for p in players:
             boots[p].append(rb[p])
-    print(f"\nElo relative to {a.anchor} (95% bootstrap interval):")
+    print(f"\nElo with {a.anchor} = {a.anchor_elo:.0f} (95% bootstrap interval):")
     for p in sorted(players, key=lambda p: -r[p]):
         lo, hi = sorted(boots[p])[int(0.025 * a.boot)], sorted(boots[p])[int(0.975 * a.boot) - 1]
-        print(f"  {p:9s} {r[p]:+6.0f}   ({lo:+.0f} to {hi:+.0f})")
+        x = a.anchor_elo
+        print(f"  {p:9s} {r[p] + x:6.0f}   ({lo + x:.0f} to {hi + x:.0f})")
 
 
 if __name__ == "__main__":

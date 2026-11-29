@@ -16,6 +16,7 @@ struct Weights {
     std::array<std::array<double, NUM_FEATURES>, 3> w{};  // [phase][feature]
     bool gus = false;      // evaluate with Grandmaster Gus (gus.h) instead of these weights
     bool gus_web = false;  // ...with the website's weight rule (--eval gus-web)
+    int gus_level = 8;     // ...and the website's level 1-8 weights (--eval web1..web8)
 };
 
 // Reads start_game_weights / mid_game_weights / end_game_weights from a JSON weight file.

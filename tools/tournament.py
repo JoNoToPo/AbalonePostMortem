@@ -9,8 +9,12 @@ Engines:
     cpp-jon   C++ engine with weights/standard_heuristic.json
     cpp-gus   C++ engine with --eval gus
     cpp-nnue  C++ engine with nets/round1.bin
-    web-gus   Gus as playabalone.com plays it: the website's weight rule, full-width depth 3
-              (no quiescence search, no reductions, no time limit)
+    cpp-nnue2 C++ engine with nets/round2.bin
+    web-gus   playabalone.com level 8 (Grandmaster Gus): the website's evaluation, full-width
+              depth 3 (no quiescence search, no reductions, no time limit)
+    web5      playabalone.com level 5 (Brainy Blair): its evaluation, depth 1
+    web1      playabalone.com level 1 (Rookie Riley): its evaluation, depth 1, and a random move
+              15% of the time
     mbw       newmbewb/abalone-ai Generation 2: MCTS with a policy and value network, width 3,
               --mbw-rounds evaluations per move (no time limit; needs --mbw-repo and a
               --mbw-python with TensorFlow and tf_keras, see tools/mbw_server.py)
@@ -49,7 +53,14 @@ class CppPlayer:
                "--move-limit", str(self.move_limit), "--hash", "32"]
         lines = [position_text(board.get_board(), board.get_turn_color())]
         lines += [position_text(b, c) for b, c in history[:-1]]
-        out = subprocess.run(cmd, input="\n".join(lines) + "\n", capture_output=True, text=True, check=True).stdout
+        for attempt in range(2):  # one retry if the engine crashes, reported on stderr
+            proc = subprocess.run(cmd, input="\n".join(lines) + "\n", capture_output=True, text=True)
+            if proc.returncode == 0:
+                break
+            print(f"engine exited with {proc.returncode} (attempt {attempt + 1}): {' '.join(cmd)}\n"
+                  f"{lines[0]}", file=sys.stderr, flush=True)
+        proc.check_returncode()
+        out = proc.stdout
         for line in out.splitlines():
             if line.startswith("bestmove"):
                 p = line.split()[1:]
@@ -106,8 +117,11 @@ def make_player(name, time_limit, move_limit):
     args = {"cpp-jon": ["--weights", os.path.join(ROOT, "weights", "standard_heuristic.json")],
             "cpp-gus": ["--eval", "gus"],
             "cpp-nnue": ["--nnue", os.path.join(ROOT, "nets", "round1.bin")],
-            "web-gus": ["--eval", "gus-web", "--plain", "--depth", "3"]}[name]
-    return CppPlayer(args, 600 if name == "web-gus" else time_limit, move_limit)
+            "cpp-nnue2": ["--nnue", os.path.join(ROOT, "nets", "round2.bin")],
+            "web-gus": ["--eval", "web8", "--plain", "--depth", "3"],
+            "web5": ["--eval", "web5", "--plain", "--depth", "1"],
+            "web1": ["--eval", "web1", "--plain", "--depth", "1", "--random-move", "0.15"]}[name]
+    return CppPlayer(args, 600 if name.startswith("web") else time_limit, move_limit)
 
 
 def play(task):

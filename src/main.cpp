@@ -14,6 +14,8 @@
 // nnue/train.py). With --nnue the network is used for evaluation. --eval gus evaluates with
 // the Grandmaster Gus heuristic (grandMaster.py) instead; for engine 2 in selfplay, --eval2 gus.
 // --eval gus-web uses the website's weight rule; go --plain --depth 3 then searches like the website.
+// --eval web1..web8 are the website's levels' evaluations (web8 = gus-web); levels 1-6 search with
+// go --plain --depth 1, level 7 --depth 2, and levels 1-4 add --random-move.
 //
 // Positions use the Python project's format: "b I5w,I6w,..." (side to move, then marbles),
 // or the two-line .input format.
@@ -126,12 +128,15 @@ bool load_engine(const Args& a, EngineConfig& e, const std::string& wkey = "weig
                  const std::string& nkey = "nnue", const std::string& ekey = "eval") {
     std::string err;
     if (a.has(ekey)) {
-        if (a.get(ekey) != "gus" && a.get(ekey) != "gus-web") {
-            std::fprintf(stderr, "error: --%s must be gus or gus-web\n", ekey.c_str());
+        const std::string v = a.get(ekey);
+        const bool web_level = v.size() == 4 && v.rfind("web", 0) == 0 && v[3] >= '1' && v[3] <= '8';
+        if (v != "gus" && v != "gus-web" && !web_level) {
+            std::fprintf(stderr, "error: --%s must be gus, gus-web or web1..web8\n", ekey.c_str());
             return false;
         }
         e.weights.gus = true;
-        e.weights.gus_web = a.get(ekey) == "gus-web";
+        e.weights.gus_web = v != "gus";
+        e.weights.gus_level = web_level ? v[3] - '0' : 8;
         return true;
     }
     if (a.has(nkey)) {
@@ -210,7 +215,7 @@ int cmd_eval(const Args& a) {
             for (double v : f) std::printf(" %.12f", v);
             std::printf("\nscore %.12f\n", evaluate_white(p, turn, e.weights));
         }
-        if (e.weights.gus) std::printf("gus %.12f\n", evaluate_gus_white(p, e.weights.gus_web));
+        if (e.weights.gus) std::printf("gus %.12f\n", evaluate_gus_white(p, e.weights.gus_web, e.weights.gus_level));
         if (e.use_net) std::printf("nnue %.3f  (side to move, search units)\n", e.net.evaluate(p));
     }
     return 0;
@@ -237,6 +242,20 @@ int cmd_go(const Args& a) {
     lim.move_limit = a.get_int("move-limit", -1);
     lim.plain = a.has("plain");
     int turn = a.get_int("turn", 1);
+
+    // --random-move P: with probability P play a random legal move instead of searching (the
+    // website's easy levels do this: level 1 15%, 2 10%, 3 8%, 4 5%).
+    const double random_p = a.get_double("random-move", 0);
+    if (random_p > 0) {
+        std::mt19937_64 rng(a.has("seed") ? static_cast<u64>(a.get_int("seed", 0)) : std::random_device{}());
+        Move moves[MAX_MOVES];
+        const int n = generate_moves(root, moves);
+        if (n > 0 && std::uniform_real_distribution<double>(0, 1)(rng) < random_p) {
+            std::printf("info random move\nbestmove %s\n", move_to_string(moves[rng() % n]).c_str());
+            std::fflush(stdout);
+            return 0;
+        }
+    }
 
     Searcher searcher(e.weights, a.get_int("hash", 64), e.net_ptr());
     SearchResult r = searcher.search(root, turn, lim, history, a.has("verbose"));
