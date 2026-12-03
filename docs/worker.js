@@ -10,6 +10,7 @@ const ready = createEngine().then((m) => {
     play: m.cwrap("ab_play", "string", ["number"]),
     aiMove: m.cwrap("ab_ai_move", "string", ["number", "number", "number"]),
     undo: m.cwrap("ab_undo", "string", ["number"]),
+    analyse: m.cwrap("ab_analyse", "string", ["string", "number", "number", "number", "number"]),
     loadNet: m.cwrap("ab_load_net", "string", ["array", "number", "number"]),
   };
 });
@@ -50,16 +51,17 @@ onmessage = async (e) => {
   try {
     await ready;
     const nets = await netsReady;
+    const slotOf = (engine) => (NETS[engine] && nets[engine] ? NETS[engine].slot : -1); // -1 = heuristic
     let out;
     if (cmd === "newGame") {
       const err = api.newGame(args.layout, await weightsFor(args.layout), args.moveLimit);
       if (err) throw new Error(err);
       out = api.state();
     } else if (cmd === "play") out = api.play(args.index);
-    else if (cmd === "aiMove") {
-      const net = NETS[args.engine];
-      out = api.aiMove(args.seconds, args.depth || 0, net && nets[args.engine] ? net.slot : -1);
-    }
+    else if (cmd === "aiMove") out = api.aiMove(args.seconds, args.depth || 0, slotOf(args.engine));
+    else if (cmd === "analyse")
+      out = api.analyse(args.positions.join("\n"), args.turn, args.moveLimit, args.seconds, slotOf(args.engine));
+
     else if (cmd === "undo") out = api.undo(args.n);
     else out = api.state();
     postMessage({ id, result: { ...JSON.parse(out), nets } });

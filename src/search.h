@@ -31,6 +31,9 @@ struct SearchLimits {
 struct SearchResult {
     Move best;
     int score = 0;   // side to move's point of view
+    // For showing to people: the average of the last two completed depths, because scores swing
+    // between odd and even depths. Equal to score for decided games.
+    int steady_score = 0;
     int depth = 0;   // deepest completed iteration
     u64 nodes = 0;
     double seconds = 0;

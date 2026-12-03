@@ -27,23 +27,25 @@ const cellName = (r, c) => `${ROWS[r]}${c + 1}`;
 
 // ---------- engine worker ----------
 
-const worker = new Worker("worker.js");
-let nextId = 1;
-const pending = new Map();
-worker.onmessage = (e) => {
-  const { id, result, error } = e.data;
-  const p = pending.get(id);
-  pending.delete(id);
-  if (error) p.reject(new Error(error));
-  else p.resolve(result);
-};
-function call(cmd, args = {}) {
-  return new Promise((resolve, reject) => {
+function startEngine() {
+  const worker = new Worker("worker.js");
+  let nextId = 1;
+  const pending = new Map();
+  worker.onmessage = (e) => {
+    const { id, result, error } = e.data;
+    const p = pending.get(id);
+    pending.delete(id);
+    if (error) p.reject(new Error(error));
+    else p.resolve(result);
+  };
+  return (cmd, args = {}) => new Promise((resolve, reject) => {
     const id = nextId++;
     pending.set(id, { resolve, reject });
     worker.postMessage({ id, cmd, args });
   });
 }
+const call = startEngine();     // plays the game
+const analyst = startEngine();  // scores positions for the evaluation bar, without delaying the game
 
 // ---------- game state ----------
 
@@ -56,6 +58,8 @@ let gameId = 0;            // bumped on new game so stale AI replies are ignored
 let history = [];          // [{side, text}]
 let lastChanged = new Set();
 let paused = false;        // exhibition match paused
+let positions = [];        // every position of the game as text, by moves played
+let evals = [];            // its evaluation {black: 0..1, text}, once analysed
 
 const $ = (id) => document.getElementById(id);
 const svg = $("board");
@@ -97,7 +101,10 @@ async function newGame() {
   history = [];
   lastChanged = new Set();
   paused = false;
+  positions = [];
+  evals = [];
   setStatus("Starting…");
+  analyst("newGame", { layout: settings.layout, moveLimit: settings.moveLimit }).catch(() => {}); // loads the weights
   const s = await call("newGame", { layout: settings.layout, moveLimit: settings.moveLimit });
   if (id !== gameId) return;
   thinking = false;
@@ -116,6 +123,7 @@ function update(s, moverSide) {
   state = s;
   selection = [];
   hoverMove = null;
+  trackEvaluation();
   render();
   maybeAiMove();
 }
@@ -153,6 +161,7 @@ async function undo() {
   lastChanged = new Set();
   state = s;
   selection = [];
+  trackEvaluation();
   render();
   maybeAiMove();
 }
@@ -161,6 +170,90 @@ function togglePause() {
   paused = !paused;
   render();
   maybeAiMove();
+}
+
+// ---------- evaluation ----------
+
+const ANALYSIS_SECONDS = 0.3;
+const STRENGTH = ["heuristic", "round1", "round2"];
+// Score scale per engine: a score s means a 1 / (1 + exp(-s / scale)) chance of winning (a draw
+// counts as half). Fitted to the self-play data in data/round1.bin and data/round2.bin.
+const SCORE_SCALE = { heuristic: 600, round1: 450, round2: 450 };
+
+// The model that judges the game: the AI that is playing (the stronger one if there are two), or
+// the strongest network when two people play.
+function evalEngine() {
+  const playing = ["b", "w"].filter((side) => !isHuman(side)).map(engineOf);
+  const best = STRENGTH.filter((e) => !playing.length || playing.includes(e)).pop();
+  return state.nets && state.nets[best] === false ? "heuristic" : best;
+}
+
+const pct = (x) => Math.round(100 * x);
+
+// score: search units, from black's point of view.
+function describeScore(score, engine) {
+  const who = score > 0 ? "Black" : "White";
+  const black = score > 0 ? 1 : 0;
+  const size = Math.abs(score);
+  if (size > 999000) {
+    const n = Math.ceil((1000000 - size) / 2);
+    return { black, text: `${who} wins in ${n} move${n === 1 ? "" : "s"}` };
+  }
+  if (size > 250000) return { black, text: `${who} wins at the move limit` };
+  const p = 1 / (1 + Math.exp(-score / SCORE_SCALE[engine]));
+  return { black: p, text: p >= 0.5 ? `Black ${pct(p)}%` : `White ${pct(1 - p)}%` };
+}
+
+// Records the current position and asks the analyst about it (once per position).
+async function trackEvaluation() {
+  const ply = state.turn - 1, id = gameId;
+  const text = `${state.side} ${state.cells.map(([r, c, color]) => cellName(r, c) + color).join(",")}`;
+  if (positions[ply] !== text) evals.length = Math.min(evals.length, ply);
+  positions.length = evals.length = ply + 1;
+  positions[ply] = text;
+  if (evals[ply]) return;
+  if (state.over) {
+    const black = { b: 1, w: 0, draw: 0.5 }[state.winner];
+    evals[ply] = { black, text: state.winner === "draw" ? "Draw" : `${state.winner === "b" ? "Black" : "White"} won` };
+    return;
+  }
+  const engine = evalEngine();
+  try {
+    const r = await analyst("analyse", {
+      positions: positions.slice(0, ply + 1), turn: state.turn, moveLimit: state.moveLimit, seconds: ANALYSIS_SECONDS, engine,
+    });
+    if (id !== gameId || positions[ply] !== text || r.error) return;
+    evals[ply] = describeScore(r.score, engine);
+    renderEvaluation();
+  } catch (err) {
+    console.warn(`position not evaluated: ${err.message}`);
+  }
+}
+
+function renderEvaluation() {
+  const graph = $("eval-graph");
+  graph.innerHTML = "";
+  const known = evals.map((e, ply) => ({ ...e, ply })).filter((e) => e.text);
+  const last = known[known.length - 1];
+  const black = last ? last.black : 0.5;
+  $("eval-black").style.height = `${100 * black}%`;
+  const label = $("eval-label");
+  label.textContent = last ? pct(Math.max(black, 1 - black)) : "";
+  label.className = `eval-label ${black >= 0.5 ? "black" : "white"}`;
+  $("eval-bar").title = last ? last.text : "";
+  $("eval-info").textContent = !last ? "" : state.over ? last.text : `${last.text} (${ENGINE_NAMES[evalEngine()]})`;
+
+  const W = 260, HT = 64, step = W / Math.max(evals.length - 1, 20);
+  const y = (e) => HT * (1 - e.black);
+  if (last) {
+    const line = known.map((e) => `L${e.ply * step},${y(e)}`).join(" ");
+    el("path", { d: `M${known[0].ply * step},${HT} ${line} L${last.ply * step},${HT} Z`, class: "area" }, graph);
+  }
+  el("line", { x1: 0, x2: W, y1: HT / 2, y2: HT / 2, class: "mid" }, graph);
+  for (const e of known) {
+    const hit = el("rect", { x: (e.ply - 0.5) * step, y: 0, width: step, height: HT, class: "hit" }, graph);
+    el("title", {}, hit).textContent = `${e.ply ? `After move ${e.ply}` : "Start"}: ${e.text}`;
+  }
 }
 
 // ---------- selection ----------
@@ -257,6 +350,7 @@ function render() {
   const preview = el("g", {}, layer);
   if (interact && selection.length) drawArrows(layer, preview);
   renderPanel();
+  renderEvaluation();
 }
 
 function drawArrows(layer, preview) {

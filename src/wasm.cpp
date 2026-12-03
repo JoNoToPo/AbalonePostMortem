@@ -28,12 +28,23 @@ constexpr int NET_SLOTS = 2;  // networks the page can load (e.g. round 1 and ro
 Network g_nets[NET_SLOTS];
 bool g_net_ok[NET_SLOTS] = {};
 std::unique_ptr<Searcher> g_heuristic;         // searches with the hand-written evaluation
-std::unique_ptr<Searcher> g_nnue[NET_SLOTS];   // one per loaded network, each with its own hash table
+std::unique_ptr<Searcher> g_nnue[NET_SLOTS];   // one per network, each with its own hash table
 std::vector<Position> g_positions;  // g_positions.back() is the current position
 int g_move_limit = -1;
 std::string g_last_move;
 std::string g_last_info;
 std::string g_out;
+
+// The searcher for the network in slot `net` if it is loaded, otherwise (or with net = -1) the
+// heuristic's. Created on first use, so an engine that is never used takes no memory.
+Searcher& searcher_for(int net) {
+    if (net >= 0 && net < NET_SLOTS && g_net_ok[net]) {
+        if (!g_nnue[net]) g_nnue[net] = std::make_unique<Searcher>(g_weights, 32, &g_nets[net]);
+        return *g_nnue[net];
+    }
+    if (!g_heuristic) g_heuristic = std::make_unique<Searcher>(g_weights, 32);
+    return *g_heuristic;
+}
 
 const Position& cur() { return g_positions.back(); }
 int turn_number() { return static_cast<int>(g_positions.size()); }  // turn 1 = first move
@@ -141,7 +152,6 @@ EMSCRIPTEN_KEEPALIVE const char* ab_new_game(const char* layout, const char* wei
         g_out = err;
         return g_out.c_str();
     }
-    if (!g_heuristic) g_heuristic = std::make_unique<Searcher>(g_weights, 32);
     g_positions = {start_position(layout)};
     g_move_limit = move_limit;
     g_last_move.clear();
@@ -172,8 +182,30 @@ EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size, int slo
     std::istringstream in(std::string(data, static_cast<size_t>(size)), std::ios::binary);
     std::string err;
     g_net_ok[slot] = g_nets[slot].load(in, "network", err);
-    if (g_net_ok[slot] && !g_nnue[slot]) g_nnue[slot] = std::make_unique<Searcher>(g_weights, 32, &g_nets[slot]);
     g_out = g_net_ok[slot] ? "" : err;
+    return g_out.c_str();
+}
+
+// Scores a position without touching the current game. positions: every position of the game so
+// far, one per line ("b A1b,A2b,..."), the last being the one to score. Returns JSON with the score
+// from black's point of view, in search units (see search.h for forced wins).
+EMSCRIPTEN_KEEPALIVE const char* ab_analyse(const char* positions, int turn, int move_limit, double seconds, int net) {
+    std::istringstream in(positions);
+    std::vector<u64> history;
+    Position p;
+    for (std::string line; std::getline(in, line);) {
+        if (!parse_position(line, p)) {
+            g_out = "{\"error\":\"bad position\"}";
+            return g_out.c_str();
+        }
+        history.push_back(p.hash);
+    }
+    SearchLimits lim;
+    lim.time_sec = seconds;
+    lim.move_limit = move_limit;
+    const SearchResult r = searcher_for(net).search(p, turn, lim, history, false);
+    g_out = "{\"score\":" + std::to_string(p.side == BLACK ? r.steady_score : -r.steady_score) +
+            ",\"depth\":" + std::to_string(r.depth) + "}";
     return g_out.c_str();
 }
 
@@ -181,8 +213,7 @@ EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size, int slo
 // otherwise (or with net = -1) with the heuristic. Returns the new state.
 EMSCRIPTEN_KEEPALIVE const char* ab_ai_move(double seconds, int max_depth, int net) {
     if (game_over().empty()) {
-        const bool use_net = net >= 0 && net < NET_SLOTS && g_net_ok[net];
-        Searcher& searcher = use_net ? *g_nnue[net] : *g_heuristic;
+        Searcher& searcher = searcher_for(net);
         std::vector<u64> history;
         for (const auto& p : g_positions) history.push_back(p.hash);
         SearchLimits lim;

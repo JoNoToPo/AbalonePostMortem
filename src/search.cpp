@@ -228,6 +228,7 @@ SearchResult Searcher::search(const Position& root, int turn, const SearchLimits
     enter(root, 0);
 
     SearchResult result;
+    int last_score = 0;  // of the previous completed depth
     Move moves[MAX_MOVES];
     int scores[MAX_MOVES];
     const int n = generate_moves(root, moves);
@@ -264,7 +265,14 @@ SearchResult Searcher::search(const Position& root, int turn, const SearchLimits
         if (completed > 0) {
             result.best = iter_best;
             result.score = iter_score;
-            if (!stop_) result.depth = depth;
+            if (!stop_) {
+                const bool decided = std::max(std::abs(iter_score), std::abs(last_score)) > LIMIT_WIN / 2;
+                result.steady_score = depth == 1 || decided ? iter_score : (iter_score + last_score) / 2;
+                last_score = iter_score;
+                result.depth = depth;
+            } else if (std::abs(iter_score) > LIMIT_WIN / 2) {
+                result.steady_score = iter_score;
+            }
         }
         const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - start_).count();
         if (verbose)

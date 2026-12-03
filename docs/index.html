@@ -9,7 +9,13 @@
 <body>
 <main class="app">
   <section class="board-wrap">
-    <svg id="board" viewBox="0 0 640 580" role="img" aria-label="Abalone board"></svg>
+    <div class="board-row">
+      <div class="eval-bar" id="eval-bar" role="img" aria-label="Evaluation">
+        <div class="eval-black" id="eval-black"></div>
+        <span class="eval-label" id="eval-label"></span>
+      </div>
+      <svg id="board" viewBox="0 0 640 580" role="img" aria-label="Abalone board"></svg>
+    </div>
     <p class="hint" id="hint">Click your marbles (1 to 3 in a line), then click an arrow to move.</p>
   </section>
 
@@ -29,6 +35,12 @@
       <button id="undo" disabled>Undo</button>
       <button id="pause" hidden>Pause</button>
       <button id="new-game" class="primary">New game</button>
+    </div>
+
+    <div class="eval">
+      <h2>Evaluation</h2>
+      <svg id="eval-graph" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="Evaluation over the game"></svg>
+      <div class="meta" id="eval-info"></div>
     </div>
 
     <form class="settings" id="settings">

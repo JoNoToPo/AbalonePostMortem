@@ -15,6 +15,10 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 - **AI:** each AI side uses the round-2 neural network (`docs/nets/round2.bin`, the default), the round-1
   network (`docs/nets/round1.bin`) or the hand-written heuristic. If a network file can't be loaded, that
   choice falls back to the heuristic.
+- **Evaluation:** a bar beside the board and a graph of the game show who is winning, as judged by the AI that
+  is playing (the stronger one in an exhibition match, round 2 when two people play). The percentage is the
+  chance of winning, with a draw counted as half. Each position gets a 0.3 s search in a separate worker, so it
+  doesn't slow the game.
 - **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 2
   against round 1, then watch them play. Pause and Resume stop and restart the match between moves.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
