@@ -16,8 +16,9 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
   network (`docs/nets/round1.bin`) or the hand-written heuristic. If a network file can't be loaded, that
   choice falls back to the heuristic.
 - **Evaluation:** a bar beside the board and a graph of the game show who is winning, as judged by the AI that
-  is playing (the stronger one in an exhibition match, round 2 when two people play). The percentage is the
-  chance of winning, with a draw counted as half. Each position gets a 0.3 s search in a separate worker, so it
+  is playing (the stronger one in an exhibition match, round 2 when two people play). The number is in
+  marbles: +1 means black is as much better as having one more marble, all else being equal; −1 means white is.
+  The bar's fill is the chance of winning. Each position gets a 0.3 s search in a separate worker, so it
   doesn't slow the game.
 - **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 2
   against round 1, then watch them play. Pause and Resume stop and restart the match between moves.

@@ -34,7 +34,7 @@ body { margin: 0; }
 .board-row #board { flex: 1; min-width: 0; }
 
 /* Evaluation: the dark part is black's share, from the bottom (black's side of the board). */
-.eval-bar { position: relative; flex: 0 0 26px; border: 1px solid var(--board-edge); border-radius: 6px; overflow: hidden; background: #fff; }
+.eval-bar { position: relative; flex: 0 0 32px; border: 1px solid var(--board-edge); border-radius: 6px; overflow: hidden; background: #fff; }
 .eval-black { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #1d1b1a; transition: height 0.4s ease; }
 .eval-label { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .eval-label.black { bottom: 4px; color: #fff; }

@@ -59,7 +59,7 @@ let history = [];          // [{side, text}]
 let lastChanged = new Set();
 let paused = false;        // exhibition match paused
 let positions = [];        // every position of the game as text, by moves played
-let evals = [];            // its evaluation {black: 0..1, text}, once analysed
+let evals = [];            // its evaluation {black: 0..1, label, text}, once analysed
 
 const $ = (id) => document.getElementById(id);
 const svg = $("board");
@@ -179,6 +179,8 @@ const STRENGTH = ["heuristic", "round1", "round2"];
 // Score scale per engine: a score s means a 1 / (1 + exp(-s / scale)) chance of winning (a draw
 // counts as half). Fitted to the self-play data in data/round1.bin and data/round2.bin.
 const SCORE_SCALE = { heuristic: 600, round1: 450, round2: 450 };
+// What one marble is worth, all else being equal (measured by tools/marble_value.py).
+const MARBLE = { round1: 1040, round2: 1055, heuristic: { standard: 910, belgian: 1320, german: 1020 } };
 
 // The model that judges the game: the AI that is playing (the stronger one if there are two), or
 // the strongest network when two people play.
@@ -188,20 +190,24 @@ function evalEngine() {
   return state.nets && state.nets[best] === false ? "heuristic" : best;
 }
 
-const pct = (x) => Math.round(100 * x);
+// "+0.6": black is better by 0.6 marbles; "−0.6": white is.
+function signed(x, digits) {
+  const t = Math.abs(x).toFixed(digits);
+  return Number(t) === 0 ? t : (x > 0 ? "+" : "−") + t;
+}
 
-// score: search units, from black's point of view.
+// score: search units, from black's point of view. black: black's winning chance, for the bar.
 function describeScore(score, engine) {
   const who = score > 0 ? "Black" : "White";
   const black = score > 0 ? 1 : 0;
   const size = Math.abs(score);
   if (size > 999000) {
     const n = Math.ceil((1000000 - size) / 2);
-    return { black, text: `${who} wins in ${n} move${n === 1 ? "" : "s"}` };
+    return { black, label: "Win", text: `${who} wins in ${n} move${n === 1 ? "" : "s"}` };
   }
-  if (size > 250000) return { black, text: `${who} wins at the move limit` };
-  const p = 1 / (1 + Math.exp(-score / SCORE_SCALE[engine]));
-  return { black: p, text: p >= 0.5 ? `Black ${pct(p)}%` : `White ${pct(1 - p)}%` };
+  if (size > 250000) return { black, label: "Win", text: `${who} wins at the move limit` };
+  const marbles = score / (engine === "heuristic" ? MARBLE.heuristic[settings.layout] : MARBLE[engine]);
+  return { black: 1 / (1 + Math.exp(-score / SCORE_SCALE[engine])), label: signed(marbles, 1), text: signed(marbles, 2) };
 }
 
 // Records the current position and asks the analyst about it (once per position).
@@ -214,7 +220,8 @@ async function trackEvaluation() {
   if (evals[ply]) return;
   if (state.over) {
     const black = { b: 1, w: 0, draw: 0.5 }[state.winner];
-    evals[ply] = { black, text: state.winner === "draw" ? "Draw" : `${state.winner === "b" ? "Black" : "White"} won` };
+    evals[ply] = state.winner === "draw" ? { black, label: "Draw", text: "Draw" }
+      : { black, label: "Won", text: `${state.winner === "b" ? "Black" : "White"} won` };
     return;
   }
   const engine = evalEngine();
@@ -238,7 +245,7 @@ function renderEvaluation() {
   const black = last ? last.black : 0.5;
   $("eval-black").style.height = `${100 * black}%`;
   const label = $("eval-label");
-  label.textContent = last ? pct(Math.max(black, 1 - black)) : "";
+  label.textContent = last ? last.label : "";
   label.className = `eval-label ${black >= 0.5 ? "black" : "white"}`;
   $("eval-bar").title = last ? last.text : "";
   $("eval-info").textContent = !last ? "" : state.over ? last.text : `${last.text} (${ENGINE_NAMES[evalEngine()]})`;
