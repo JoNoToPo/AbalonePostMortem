@@ -49,8 +49,8 @@ make web                             # Windows: mingw32-make web
 
 ![Elo of each version of the AI over time](docs/elo.svg)
 
-Ratings come from games on the standard layout at about 1 second per move, with level 5 of
-[playabalone.com](https://www.playabalone.com/en/play/computer.html) set to 500. To add a version, play it
+Ratings come from games on the standard layout at about 1 second per move, with Grandmaster Gus (level 8) on
+[playabalone.com](https://www.playabalone.com/en/play/computer.html) set to 700. To add a version, play it
 against earlier ones with `tools/tournament.py --out elo/games.jsonl`, add it to `elo/versions.json`, and run
 `python tools/elo_chart.py`.
 

@@ -14,7 +14,7 @@ from html import escape
 import elo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ANCHOR, ANCHOR_ELO, ANCHOR_NAME = "web5", 500, "playabalone.com level 5"
+ANCHOR, ANCHOR_ELO, ANCHOR_NAME = "web-gus", 700, "playabalone.com Grandmaster Gus (level 8)"
 W, H = 860, 560
 LEFT, RIGHT, TOP, BOTTOM = 64, 24, 76, 52
 INK, MUTED, LINE, SURFACE, ACCENT = "#2a2622", "#776f66", "#e6dfd3", "#fffdf9", "#2f6fdb"

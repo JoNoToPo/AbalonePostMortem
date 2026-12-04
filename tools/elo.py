@@ -1,7 +1,7 @@
 """Elo ratings from tournament.py results (maximum likelihood, bootstrap 95% intervals).
 
     python tools/elo.py data/elo_games.jsonl --anchor py-jon
-    python tools/elo.py data/a.jsonl data/b.jsonl --anchor web5 --anchor-elo 500 --exclude old-name
+    python tools/elo.py data/a.jsonl data/b.jsonl --anchor web-gus --anchor-elo 700 --exclude old-name
 
 Each pairing also gets one virtual draw, so a 100% score gives a large but finite gap
 instead of an infinite one. Ratings are relative to --anchor, which is rated --anchor-elo (0).

@@ -21,6 +21,8 @@ Engines:
               --mbw-rounds evaluations per move (no time limit; needs --mbw-repo and a
               --mbw-python with TensorFlow and tf_keras, see tools/mbw_server.py)
 
+Add @seconds to give a player its own time per move, e.g. cpp-nnue3@10.
+
 The Python AIs search with max depth 5 and the time limit, as in game.py. Games come in
 pairs with the same random opening (4 random moves) and the colours swapped, and end on
 six pushed off, the 3rd repetition (draw), no legal move, or the move limit (more marbles
@@ -127,6 +129,8 @@ class PyPlayer:
 
 
 def make_player(name, time_limit, move_limit):
+    if "@" in name:
+        name, time_limit = name.split("@")[0], float(name.split("@")[1])
     if name == "py-jon":
         from jonathan_heuristic import JonathanHeuristic
         return PyPlayer(JonathanHeuristic("standard_heuristic.json"), time_limit, move_limit)
