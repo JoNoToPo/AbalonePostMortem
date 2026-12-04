@@ -55,8 +55,7 @@ let selection = [];        // selected cells, as "r,c" keys
 let hoverMove = null;      // move previewed under the mouse
 let thinking = false;
 let gameId = 0;            // bumped on new game so stale AI replies are ignored
-let history = [];          // [{side, text}]
-let lastChanged = new Set();
+let history = [];          // [{side, text, move}]
 let paused = false;        // exhibition match paused
 let positions = [];        // every position of the game as text, by moves played
 let evals = [];            // its evaluation {black: 0..1, label, text}, once analysed
@@ -99,7 +98,6 @@ async function newGame() {
   selection = [];
   hoverMove = null;
   history = [];
-  lastChanged = new Set();
   paused = false;
   positions = [];
   evals = [];
@@ -114,11 +112,7 @@ async function newGame() {
 // Applies a new engine state and lets the AI move if it's its turn.
 function update(s, moverSide) {
   if (moverSide && s.lastMove) {
-    history.push({ side: moverSide, text: s.lastMove });
-    const before = new Map(state.cells.map(([r, c, col]) => [key(r, c), col]));
-    lastChanged = new Set(
-      s.cells.filter(([r, c, col]) => col === moverSide && before.get(key(r, c)) !== col).map(([r, c]) => key(r, c))
-    );
+    history.push({ side: moverSide, text: s.lastMove, move: state.moves.find((m) => m.text === s.lastMove) });
   }
   state = s;
   selection = [];
@@ -158,7 +152,6 @@ async function undo() {
   n = Math.min(n, state.turn - 1);
   const s = await call("undo", { n });
   history.splice(history.length - n, n);
-  lastChanged = new Set();
   state = s;
   selection = [];
   trackEvaluation();
@@ -343,12 +336,17 @@ function render() {
   if (!state) return;
 
   const interact = canInteract();
+  const last = history.length ? history[history.length - 1].move : null;
+  const moved = last ? drawLastMove(layer, last) : new Set();
   for (const [r, c, color] of state.cells) {
     const [x, y] = px(r, c);
     const k = key(r, c);
     const mine = interact && color === state.side;
     const g = marble(layer, x, y, color, `${mine ? "mine" : ""} ${selection.includes(k) ? "selected" : ""}`);
-    if (lastChanged.has(k)) el("circle", { cx: x, cy: y, r: MARBLE_R - 6, class: "last" }, g);
+    if (moved.has(k)) {
+      el("circle", { cx: x, cy: y, r: MARBLE_R - 1.5, class: "last" }, g);
+      directionArrow(g, x, y, last.dir, 1.2, "last-arrow");
+    }
     if (selection.includes(k)) el("circle", { cx: x, cy: y, r: MARBLE_R + 3, class: "ring" }, g);
     if (mine) g.addEventListener("click", () => clickMarble(k));
   }
@@ -358,6 +356,39 @@ function render() {
   if (interact && selection.length) drawArrows(layer, preview);
   renderPanel();
   renderEvaluation();
+}
+
+function directionArrow(g, x, y, d, scale = 1, cls = "") {
+  const [ux, uy] = unit(d);
+  const deg = (Math.atan2(uy, ux) * 180) / Math.PI;
+  el("path", {
+    d: "M-9,-3 L1,-3 L1,-8 L10,0 L1,8 L1,3 L-9,3 Z",
+    transform: `translate(${x},${y}) rotate(${deg}) scale(${scale})`,
+    class: cls,
+  }, g);
+}
+
+// Marks the cells the last move left empty and a marble it pushed off. Returns the cells its
+// marbles, pushed ones included, are on now.
+function drawLastMove(layer, move) {
+  const dr = DIR_DR[move.dir], dc = DIR_DC[move.dir];
+  const from = move.marbles.map(([r, c]) => [r, c]);
+  if (move.inline) {
+    const [fr, fc] = from[from.length - 1];
+    for (let i = 1; i <= move.pushed; i++) from.push([fr + dr * i, fc + dc * i]);
+  }
+  const to = new Set(from.map(([r, c]) => key(r + dr, c + dc)));
+  for (const [r, c] of from) {
+    const [x, y] = px(r, c);
+    if (!to.has(key(r, c))) el("circle", { cx: x, cy: y, r: MARBLE_R - 3, class: "last-from" }, layer);
+    if (!onBoard(r + dr, c + dc)) {
+      const [ox, oy] = px(r + dr, c + dc);
+      const g = el("g", { class: "last-off" }, layer);
+      marble(g, ox, oy, state.side);  // the side to move now is the one that was pushed
+      directionArrow(g, ox, oy, move.dir, 1.2);
+    }
+  }
+  return to;
 }
 
 function drawArrows(layer, preview) {
@@ -372,11 +403,7 @@ function drawArrows(layer, preview) {
     const ax = mx + ux * (reach + S * 0.62), ay = my + uy * (reach + S * 0.62);
     const g = el("g", { class: `arrow${move.capture ? " capture" : ""}` }, layer);
     el("circle", { cx: ax, cy: ay, r: 16 }, g);
-    const deg = (Math.atan2(uy, ux) * 180) / Math.PI;
-    el("path", {
-      d: "M-9,-3 L1,-3 L1,-8 L10,0 L1,8 L1,3 L-9,3 Z",
-      transform: `translate(${ax},${ay}) rotate(${deg})`,
-    }, g);
+    directionArrow(g, ax, ay, d);
     const title = el("title", {}, g);
     title.textContent = `${move.text}${move.pushed ? ` (pushes ${move.pushed})` : ""}${move.capture ? ", pushes one off" : ""}`;
     g.addEventListener("mouseenter", () => { preview.innerHTML = ""; drawPreview(preview, move); });

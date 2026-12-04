@@ -112,7 +112,11 @@ button.primary { background: var(--ink); color: #fff; border-color: var(--ink); 
 .marble { cursor: default; }
 .marble.mine { cursor: pointer; }
 .marble.selected .ring { stroke: var(--accent); stroke-width: 4; fill: none; }
-.marble .last { fill: none; stroke: #f4c542; stroke-width: 3; }
+.marble .last { fill: none; stroke: #f4a922; stroke-width: 3; }
+.last-arrow { fill: #e58a00; pointer-events: none; }
+.last-from { fill: #f4c542; fill-opacity: 0.35; stroke: #f4a922; stroke-width: 2; stroke-dasharray: 5 4; }
+.last-off { opacity: 0.92; pointer-events: none; }
+.last-off path { fill: #f0442e; }
 .ghost { opacity: 0.45; pointer-events: none; }
 .ghost-off { stroke: var(--danger); stroke-width: 4; pointer-events: none; }
 .arrow { cursor: pointer; }
