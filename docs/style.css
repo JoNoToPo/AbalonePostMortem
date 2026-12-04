@@ -48,6 +48,16 @@ body { margin: 0; }
 
 .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; text-align: center; min-height: 1.4em; }
 
+.move-form { display: flex; gap: 8px; max-width: 340px; margin: 10px auto 0; }
+.move-form input { flex: 1; min-width: 0; font: 16px ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.move-form button { flex: none; }
+.move-form[hidden] { display: none; }
+.move-message { margin: 6px 0 0; text-align: center; font-size: 14px; min-height: 1.4em; color: var(--muted); }
+.move-message.error { color: var(--danger); }
+.move-help { max-width: 440px; margin: 4px auto 0; font-size: 13px; color: var(--muted); }
+.move-help summary { cursor: pointer; text-align: center; }
+.move-help p { margin: 6px 0 0; }
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);

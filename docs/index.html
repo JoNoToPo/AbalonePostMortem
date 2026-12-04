@@ -17,6 +17,17 @@
       <svg id="board" viewBox="0 0 640 580" role="img" aria-label="Abalone board"></svg>
     </div>
     <p class="hint" id="hint">Click your marbles (1 to 3 in a line), then click an arrow to move.</p>
+    <form class="move-form" id="move-form" autocomplete="off">
+      <input id="move-text" aria-label="Type a move" aria-describedby="move-message" placeholder="Type a move, e.g. i C3 1" spellcheck="false">
+      <button>Play</button>
+    </form>
+    <p class="move-message" id="move-message" role="status"></p>
+    <details class="move-help">
+      <summary>How to write a move</summary>
+      <p><code>i C3 1</code> moves a line forwards: the marble at the back of the line, then the direction.</p>
+      <p><code>s C3 C5 11</code> moves a line sideways: the marbles at its two ends, then the direction.</p>
+      <p>Directions are like a clock: 1 up-right, 3 right, 5 down-right, 7 down-left, 9 left, 11 up-left.</p>
+    </details>
   </section>
 
   <aside class="panel">

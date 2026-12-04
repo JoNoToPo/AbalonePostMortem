@@ -144,6 +144,40 @@ async function playMove(move) {
   update(s, side);
 }
 
+// Finds the legal move written as in the move list: "i C3 1" or "s C3 C5 11". Case, brackets, quotes
+// and commas don't matter, the side may come first ("b i C3 1"), and "s" takes its ends in either order.
+function parseMove(text) {
+  const t = text.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  const side = t[0] === "B" || t[0] === "W" ? t.shift().toLowerCase() : state.side;
+  const [kind, ...rest] = t;
+  if (!(kind === "I" && rest.length === 2) && !(kind === "S" && rest.length === 3)) {
+    return { error: "Write a move like i C3 1 or s C3 C5 11." };
+  }
+  if (side !== state.side) return { error: `It's ${state.side === "b" ? "Black" : "White"}'s turn.` };
+  const dir = rest.pop();
+  const wanted = [[...rest], [...rest].reverse()].map((cells) => [kind, ...cells, dir].join(" "));
+  const move = state.moves.find((m) => wanted.includes(m.text.toUpperCase()));
+  return move ? { move } : { error: `${text.trim()} isn't a legal move here.` };
+}
+
+async function submitMove(e) {
+  e.preventDefault();
+  const input = $("move-text");
+  if (!input.value.trim()) return;
+  const { move, error } = !state ? { error: "The engine is still loading." }
+    : state.over ? { error: "The game is over." }
+    : !canInteract() ? { error: "It's not your turn yet." }
+    : parseMove(input.value);
+  if (error) return showMoveMessage(error, true);
+  input.value = "";
+  await playMove(move);
+}
+
+function showMoveMessage(text, isError = false) {
+  $("move-message").textContent = text;
+  $("move-message").classList.toggle("error", isError);
+}
+
 async function undo() {
   if (thinking || !state.canUndo) return;
   // Against the AI, go back to your previous turn: if it's your move now, the AI moved
@@ -476,6 +510,9 @@ function renderPanel() {
   $("undo").disabled = thinking || !state.canUndo || settings.human === "none";
   $("pause").hidden = !exhibition() || !!state.over;
   $("pause").textContent = paused ? "Resume" : "Pause";
+  $("move-form").hidden = exhibition();
+  const latest = history[history.length - 1];
+  showMoveMessage(latest ? `${name(latest.side)} played ${latest.text}` : "");
   const list = $("history");
   list.innerHTML = "";
   for (const h of history) {
@@ -491,6 +528,7 @@ function renderPanel() {
 $("new-game").addEventListener("click", newGame);
 $("undo").addEventListener("click", undo);
 $("pause").addEventListener("click", togglePause);
+$("move-form").addEventListener("submit", submitMove);
 $("settings").addEventListener("change", syncSettingsForm);
 syncSettingsForm();
 document.addEventListener("keydown", (e) => {

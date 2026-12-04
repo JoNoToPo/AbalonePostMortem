@@ -12,6 +12,8 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
+- **Typed moves:** type or paste a move in the engine's notation (`i C3 1`, `s C3 C5 11`) under the board to play
+  another AI against this one. The reply is shown there in the same notation.
 - **AI:** each AI side uses a trained neural network (round 3, the default, or the earlier rounds 1 and 2, all in
   `docs/nets/`) or the hand-written heuristic. If a network file can't be loaded, that
   choice falls back to the heuristic.
