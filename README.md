@@ -6,12 +6,16 @@ files), but stores the board as bitboards and searches about 600 times faster.
 
 ## Play in the browser
 
+**[Play it here](https://jonotopo.github.io/AbalonePostMortem/)**, or run it locally as described below.
+
 `docs/` is a static web page that runs the engine in the browser, compiled to WebAssembly. Nothing runs on a
 server. Click 1 to 3 of your marbles in a line, then click one of the arrows that appear around them. Hovering
 an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
+- **Last move:** every marble it moved has a ring and an arrow, pushed marbles included. Dashed circles mark the
+  cells it left empty, and a marble pushed off the board is shown just outside the edge.
 - **Typed moves:** type or paste a move in the engine's notation (`i C3 1`, `s C3 C5 11`) under the board to play
   another AI against this one. The reply is shown there in the same notation.
 - **AI:** each AI side uses a trained neural network (round 3, the default, or the earlier rounds 1 and 2, all in
@@ -55,6 +59,9 @@ Ratings come from games on the standard layout at about 1 second per move, with 
 [playabalone.com](https://www.playabalone.com/en/play/computer.html) set to 700. To add a version, play it
 against earlier ones with `tools/tournament.py --out elo/games.jsonl`, add it to `elo/versions.json`, and run
 `python tools/elo_chart.py`.
+
+More thinking time adds little on this layout: at 10 seconds per move, round 3 won 5, drew 32 and lost none against
+itself at 1 second (about +47 Elo, 95% interval +9 to +86).
 
 ## Results
 
@@ -115,7 +122,7 @@ build/abalone perft standard 5
 build/abalone bench --weights weights/standard_heuristic.json --time 5
 build/abalone selfplay --weights weights/belgian_heuristic.json --layout belgian --time 1 --games 4 --threads 4
 # Grandmaster Gus (grandMaster.py, ported to C++) as engine 2, against the neural network
-build/abalone selfplay --nnue nets/round1.bin --eval2 gus --layout standard --time 1 --games 2 --threads 2
+build/abalone selfplay --nnue docs/nets/round3.bin --eval2 gus --layout standard --time 1 --games 2 --threads 2
 build/abalone gendata --weights weights/standard_heuristic.json --depth 4 --games 100 --out data/test.bin
 echo "b I5w,..." | build/abalone moves                                  # legal moves
 echo "b I5w,..." | build/abalone eval --weights weights/german_heuristic.json --turn 20
@@ -139,9 +146,9 @@ it has seen to the engine, so the 3-fold repetition rule works.
 
 ## How it works
 
-**Board.** The 61 cells sit inside a padded 11Ã—11 grid with one ring of off-board cells, one 128-bit integer
+**Board.** The 61 cells sit inside a padded 11×11 grid with one ring of off-board cells, one 128-bit integer
 per colour. Row and column are the Python project's axial coordinates, so square = `(r+1)*11 + (c+1)`. Every
-hex direction is a fixed shift (Â±1, Â±10, Â±11), and a marble pushed into the padding ring is off the board.
+hex direction is a fixed shift (±1, ±10, ±11), and a marble pushed into the padding ring is off the board.
 
 **Move generation** works on whole bitboards at once. For each direction, `own & shift(own, d)` marks the
 front of every 2-marble line, and one more AND gives 3-marble lines. Shifting those fronts one step and
@@ -167,13 +174,12 @@ instructions.**
 - **Network:** 122 inputs (61 cells × my marble / opponent marble) → 128 → 32 → 1. The first layer is updated
   incrementally as moves are made: a move changes at most 5 cells.
 - **Speed:** about two-thirds of the heuristic's positions per second (1.0–1.5M vs 2.0M).
-- **First result:** a quick test network trained on 138,000 depth-3 positions (about 3 minutes of data
-  generation and 10 seconds of training) beat the heuristic 55–23 with 6 draws on the standard layout at
-  0.2 s per move: +139 Elo, 95% interval +67 to +225.
+- **Results:** three rounds of training so far, each clearly stronger than the one before. On the standard layout at
+  0.2 s per move, round 1 beat the heuristic by 419 Elo, round 2 beat round 1 by 487 and round 3 beat round 2 by 168.
 - **Checks:** the C++ output matches PyTorch to within 0.001, and `abalone nnuecheck` confirms the incremental
   updates match full recomputation.
 
-The browser game uses the network from `docs/nets/`; the Python bridge still uses the heuristic.
+The trained networks are in `docs/nets/`, and the browser game uses them; the Python bridge still uses the heuristic.
 
 ## Layout
 
@@ -185,10 +191,18 @@ src/nnue.*      NNUE network: loading, incremental updates, forward pass
 src/search.*    alpha-beta search
 src/main.cpp    command-line interface
 src/wasm.cpp    WebAssembly entry points for the browser game
-docs/           the browser game (index.html, app.js, worker.js, built engine.js/.wasm)
+docs/           the browser game (index.html, app.js, worker.js, built engine.js/.wasm) and the Elo chart
+docs/nets/      the trained networks, rounds 1 to 3
+elo/            rating games and the versions on the Elo chart
 python/cpp_ai.py           drop-in AI for the Python game
 tools/compare_python.py    correctness checks against the Python project
 tools/match_vs_python.py   C++ vs Python games
-nnue/train.py  PyTorch trainer for the NNUE (instructions in nnue/README.md)
+tools/tournament.py        rating games between any of the AIs
+tools/elo.py               Elo ratings from those games
+tools/elo_chart.py         draws the Elo chart
+tools/marble_value.py      what one marble is worth to each evaluation
+tools/py_server.py         runs the original Python AI for tournament.py
+tools/mbw_server.py        runs newmbewb/abalone-ai for tournament.py
+nnue/train.py   PyTorch trainer for the NNUE (instructions in nnue/README.md)
 weights/        the three per-map weight files from the term project
 ```
