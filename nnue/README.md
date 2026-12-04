@@ -144,7 +144,18 @@ per move:
 | belgian | 126 | 10 | 4 | 91.4% | +411 (+330 to +545) |
 | german | 121 | 17 | 2 | 87.1% | +332 (+260 to +439) |
 
-Round 2 is the network the browser game uses.
+**Round 3 result.** Data at depth 4 with `--nnue nets/round2.bin` (9,831 games, 1.11 million positions), then 12
+epochs starting from `nets/round2.pt`. Two versions were trained. The one without round 1's data, which the old
+heuristic had scored, was clearly stronger, so from here on leave the oldest data out. Against round 2, 140 games
+per layout at 0.2 s per move:
+
+| layout | trained on rounds 2+3 (kept) | trained on rounds 1+2+3 |
+|---|---|---|
+| standard | +168 (+119 to +225) | +116 (+72 to +164) |
+| belgian | +301 (+232 to +398) | +116 (+59 to +180) |
+| german | +327 (+256 to +428) | +141 (+84 to +207) |
+
+Round 3 is the browser game's default network.
 
 ## 6. Use the network
 
@@ -155,10 +166,11 @@ build\abalone go --nnue nets/round2.bin --time 5 < position.txt
 build\abalone bench --nnue nets/round2.bin
 ```
 
-The browser game loads `docs/nets/round1.bin` and `docs/nets/round2.bin`, and each AI side can use either.
+The browser game loads the networks in `docs/nets/`, and each AI side can use any of them.
 To add a newer network, copy it there, add it to `NETS` in `docs/worker.js` with a free slot (raise
 `NET_SLOTS` in `src/wasm.cpp` and rebuild with `make web` if none is free), and add an option to the AI
-menus in `docs/index.html` and to `ENGINE_NAMES` in `docs/app.js`. The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
+menus in `docs/index.html` and to `ENGINE_NAMES`, `STRENGTH`,
+`SCORE_SCALE` and `MARBLE` in `docs/app.js` (`tools/marble_value.py` measures the last one). The Python bridge (`python/cpp_ai.py`) still uses the heuristic.
 
 ## Formats
 

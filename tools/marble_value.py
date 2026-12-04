@@ -21,7 +21,7 @@ EDGE = {i for i, (r, c) in enumerate(CELLS) if max(abs(r - 4), abs(c - 4), abs(r
 DTYPE = np.dtype([("b", "<u8"), ("w", "<u8"), ("score", "<i4"), ("turn", "<u2"), ("stm", "u1"), ("res", "i1")])
 ENGINES = {f"heuristic ({n})": ["--weights", os.path.join(ROOT, "weights", f"{n}_heuristic.json")]
            for n in ("standard", "belgian", "german")}
-ENGINES.update({n: ["--nnue", os.path.join(ROOT, "nets", f"{n}.bin")] for n in ("round1", "round2")})
+ENGINES.update({n: ["--nnue", os.path.join(ROOT, "nets", f"{n}.bin")] for n in ("round1", "round2", "round3")})
 
 
 def evaluate(args, positions):

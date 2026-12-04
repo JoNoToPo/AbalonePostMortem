@@ -1,0 +1,899 @@
+{"black": "py-gus", "white": "py-jon", "seed": 100008, "winner": "w", "reason": "six pushed off", "moves": 178, "black_left": 8, "white_left": 13}
+{"black": "py-gus", "white": "py-jon", "seed": 100006, "winner": "b", "reason": "six pushed off", "moves": 197, "black_left": 13, "white_left": 8}
+{"black": "py-gus", "white": "py-jon", "seed": 100003, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100007, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "py-gus", "white": "py-jon", "seed": 100004, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "py-jon", "white": "py-gus", "seed": 100007, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "py-jon", "white": "py-gus", "seed": 100008, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "py-jon", "white": "py-gus", "seed": 100004, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 11}
+{"black": "py-jon", "white": "py-gus", "seed": 100009, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100009, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "py-jon", "white": "py-gus", "seed": 100003, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "py-jon", "white": "py-gus", "seed": 100005, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100005, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100006, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100011, "winner": "b", "reason": "six pushed off", "moves": 143, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "py-gus", "seed": 100010, "winner": "w", "reason": "six pushed off", "moves": 170, "black_left": 8, "white_left": 12}
+{"black": "py-gus", "white": "py-jon", "seed": 100015, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 13, "white_left": 8}
+{"black": "py-gus", "white": "py-jon", "seed": 100010, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100011, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100012, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100013, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100012, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100015, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "py-jon", "white": "py-gus", "seed": 100016, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100014, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "py-gus", "white": "py-jon", "seed": 100014, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100013, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100016, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101003, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101003, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 11, "white_left": 8}
+{"black": "py-gus", "white": "py-jon", "seed": 100017, "winner": "b", "reason": "six pushed off", "moves": 149, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "py-jon", "seed": 100018, "winner": "b", "reason": "six pushed off", "moves": 129, "black_left": 11, "white_left": 8}
+{"black": "py-jon", "white": "py-gus", "seed": 100017, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100018, "winner": "b", "reason": "six pushed off", "moves": 191, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101004, "winner": "w", "reason": "six pushed off", "moves": 80, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101005, "winner": "w", "reason": "six pushed off", "moves": 72, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101005, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101004, "winner": "b", "reason": "six pushed off", "moves": 113, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "py-gus", "seed": 100019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 11}
+{"black": "py-gus", "white": "py-jon", "seed": 100020, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 10}
+{"black": "py-jon", "white": "py-gus", "seed": 100021, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 11}
+{"black": "py-jon", "white": "py-gus", "seed": 100020, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-gus", "white": "py-jon", "seed": 100021, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-gus", "seed": 100022, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 11}
+{"black": "py-gus", "white": "py-jon", "seed": 100022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101007, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 11, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101007, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101006, "winner": "w", "reason": "six pushed off", "moves": 132, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101008, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101010, "winner": "b", "reason": "six pushed off", "moves": 71, "black_left": 14, "white_left": 8}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101006, "winner": "b", "reason": "six pushed off", "moves": 125, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101010, "winner": "w", "reason": "six pushed off", "moves": 80, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101011, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101009, "winner": "w", "reason": "six pushed off", "moves": 106, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102003, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101012, "winner": "w", "reason": "six pushed off", "moves": 142, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102005, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102006, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101008, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102007, "winner": "w", "reason": "six pushed off", "moves": 76, "black_left": 8, "white_left": 13}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102005, "winner": "w", "reason": "six pushed off", "moves": 106, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101009, "winner": "b", "reason": "six pushed off", "moves": 179, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102004, "winner": "b", "reason": "six pushed off", "moves": 115, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102008, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 12}
+{"black": "py-jon", "white": "cpp-jon", "seed": 101011, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-jon", "white": "py-jon", "seed": 101012, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 12}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102010, "winner": "draw", "reason": "repetition", "moves": 30, "black_left": 14, "white_left": 14}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102003, "winner": "w", "reason": "six pushed off", "moves": 188, "black_left": 8, "white_left": 13}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102007, "winner": "b", "reason": "six pushed off", "moves": 103, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102004, "winner": "w", "reason": "six pushed off", "moves": 164, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102010, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102011, "winner": "w", "reason": "six pushed off", "moves": 94, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102009, "winner": "b", "reason": "six pushed off", "moves": 113, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102006, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 13}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102012, "winner": "w", "reason": "six pushed off", "moves": 100, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "cpp-gus", "seed": 103003, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 13}
+{"black": "py-gus", "white": "cpp-gus", "seed": 102009, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "cpp-gus", "seed": 103004, "winner": "w", "reason": "six pushed off", "moves": 100, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "cpp-gus", "seed": 103005, "winner": "w", "reason": "six pushed off", "moves": 94, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102011, "winner": "b", "reason": "six pushed off", "moves": 141, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102008, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "cpp-gus", "seed": 103006, "winner": "w", "reason": "six pushed off", "moves": 76, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "py-jon", "seed": 103005, "winner": "b", "reason": "six pushed off", "moves": 109, "black_left": 14, "white_left": 8}
+{"black": "cpp-gus", "white": "py-jon", "seed": 103006, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "cpp-gus", "seed": 103007, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 11}
+{"black": "cpp-gus", "white": "py-jon", "seed": 103007, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "py-gus", "seed": 102012, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "py-gus", "seed": 104003, "winner": "b", "reason": "six pushed off", "moves": 97, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "py-jon", "seed": 103003, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-gus", "white": "py-jon", "seed": 103004, "winner": "b", "reason": "six pushed off", "moves": 171, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "cpp-jon", "seed": 104005, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "py-gus", "seed": 104007, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 13, "white_left": 8}
+{"black": "py-gus", "white": "cpp-jon", "seed": 104004, "winner": "w", "reason": "six pushed off", "moves": 134, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "py-gus", "seed": 104004, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 12, "white_left": 8}
+{"black": "py-gus", "white": "cpp-jon", "seed": 104006, "winner": "w", "reason": "six pushed off", "moves": 152, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "cpp-nnue", "seed": 105005, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "py-jon", "seed": 105003, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "cpp-nnue", "seed": 105006, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 12}
+{"black": "py-gus", "white": "cpp-jon", "seed": 104003, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "cpp-jon", "white": "py-gus", "seed": 104006, "winner": "b", "reason": "six pushed off", "moves": 161, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "py-gus", "seed": 104005, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "py-gus", "white": "cpp-jon", "seed": 104007, "winner": "w", "reason": "six pushed off", "moves": 184, "black_left": 8, "white_left": 11}
+{"black": "py-jon", "white": "cpp-nnue", "seed": 105003, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "py-gus", "white": "cpp-nnue", "seed": 106003, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "py-jon", "seed": 105004, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 10}
+{"black": "py-jon", "white": "cpp-nnue", "seed": 105004, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-nnue", "white": "py-jon", "seed": 105005, "winner": "b", "reason": "six pushed off", "moves": 193, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "py-gus", "seed": 106004, "winner": "b", "reason": "six pushed off", "moves": 133, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue", "white": "py-jon", "seed": 105006, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 11}
+{"black": "py-gus", "white": "cpp-nnue", "seed": 106004, "winner": "w", "reason": "six pushed off", "moves": 154, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue", "white": "py-gus", "seed": 106003, "winner": "b", "reason": "six pushed off", "moves": 177, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "py-gus", "seed": 106005, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "cpp-nnue", "seed": 105007, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "py-gus", "white": "cpp-nnue", "seed": 106006, "winner": "w", "reason": "six pushed off", "moves": 156, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "py-jon", "seed": 105007, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 11}
+{"black": "py-gus", "white": "cpp-nnue", "seed": 106005, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 14}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107004, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 10}
+{"black": "py-gus", "white": "cpp-nnue", "seed": 106007, "winner": "w", "reason": "six pushed off", "moves": 138, "black_left": 8, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107003, "winner": "w", "reason": "six pushed off", "moves": 152, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107003, "winner": "b", "reason": "six pushed off", "moves": 159, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107004, "winner": "b", "reason": "six pushed off", "moves": 127, "black_left": 14, "white_left": 8}
+{"black": "cpp-nnue", "white": "py-gus", "seed": 106007, "winner": "b", "reason": "six pushed off", "moves": 163, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "py-gus", "seed": 106006, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107005, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107005, "winner": "w", "reason": "six pushed off", "moves": 158, "black_left": 8, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107006, "winner": "b", "reason": "six pushed off", "moves": 147, "black_left": 14, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107007, "winner": "w", "reason": "six pushed off", "moves": 140, "black_left": 8, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107008, "winner": "w", "reason": "six pushed off", "moves": 134, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107010, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107011, "winner": "w", "reason": "six pushed off", "moves": 98, "black_left": 8, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107012, "winner": "w", "reason": "six pushed off", "moves": 84, "black_left": 8, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107006, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107013, "winner": "b", "reason": "six pushed off", "moves": 91, "black_left": 10, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107007, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107009, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107008, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107011, "winner": "w", "reason": "six pushed off", "moves": 176, "black_left": 8, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107010, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107009, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107015, "winner": "w", "reason": "six pushed off", "moves": 136, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107012, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107013, "winner": "w", "reason": "six pushed off", "moves": 180, "black_left": 8, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107014, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107017, "winner": "b", "reason": "six pushed off", "moves": 141, "black_left": 9, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107018, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107016, "winner": "b", "reason": "six pushed off", "moves": 183, "black_left": 10, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107014, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107015, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107016, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107018, "winner": "b", "reason": "six pushed off", "moves": 141, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107019, "winner": "w", "reason": "six pushed off", "moves": 138, "black_left": 8, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107017, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107020, "winner": "b", "reason": "six pushed off", "moves": 123, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107021, "winner": "w", "reason": "six pushed off", "moves": 126, "black_left": 8, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107020, "winner": "w", "reason": "six pushed off", "moves": 162, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107022, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-gus", "seed": 107021, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 9, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108006, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108006, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108008, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108004, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 11, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-jon", "seed": 107022, "winner": "b", "reason": "six pushed off", "moves": 175, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108009, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108003, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108003, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108004, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108010, "winner": "w", "reason": "six pushed off", "moves": 80, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108008, "winner": "b", "reason": "six pushed off", "moves": 143, "black_left": 10, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108005, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108009, "winner": "b", "reason": "six pushed off", "moves": 133, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108005, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108007, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108007, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108014, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108013, "winner": "w", "reason": "six pushed off", "moves": 118, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108014, "winner": "w", "reason": "six pushed off", "moves": 110, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108010, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108011, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108013, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108011, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108012, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108018, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 9, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108017, "winner": "b", "reason": "six pushed off", "moves": 133, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108012, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108015, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108016, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108015, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108017, "winner": "w", "reason": "six pushed off", "moves": 140, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108016, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109003, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108018, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108019, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108020, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108020, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109003, "winner": "w", "reason": "six pushed off", "moves": 150, "black_left": 8, "white_left": 10}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108021, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109004, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108022, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-jon", "seed": 108022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "cpp-jon", "white": "cpp-nnue", "seed": 108021, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109004, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109005, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109007, "winner": "b", "reason": "six pushed off", "moves": 135, "black_left": 9, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109006, "winner": "w", "reason": "six pushed off", "moves": 132, "black_left": 8, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109005, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109009, "winner": "w", "reason": "six pushed off", "moves": 126, "black_left": 8, "white_left": 10}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109006, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109009, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 10}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109010, "winner": "b", "reason": "six pushed off", "moves": 155, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109012, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109013, "winner": "b", "reason": "six pushed off", "moves": 91, "black_left": 10, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109007, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109008, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109008, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109011, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109010, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109012, "winner": "w", "reason": "six pushed off", "moves": 150, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109011, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109018, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109014, "winner": "b", "reason": "six pushed off", "moves": 155, "black_left": 11, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109013, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109015, "winner": "w", "reason": "six pushed off", "moves": 152, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109016, "winner": "w", "reason": "six pushed off", "moves": 152, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109016, "winner": "b", "reason": "six pushed off", "moves": 199, "black_left": 9, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109015, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109014, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109017, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109017, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109018, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 14}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109019, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109020, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109022, "winner": "b", "reason": "six pushed off", "moves": 129, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-gus", "seed": 109021, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109020, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109021, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-nnue", "seed": 109022, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "py-jon", "white": "mbw", "seed": 701024, "winner": "draw", "reason": "repetition", "moves": 50, "black_left": 14, "white_left": 14}
+{"black": "mbw", "white": "py-jon", "seed": 701023, "winner": "draw", "reason": "repetition", "moves": 49, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "mbw", "seed": 701028, "winner": "draw", "reason": "repetition", "moves": 34, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "mbw", "seed": 701026, "winner": "b", "reason": "six pushed off", "moves": 59, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "mbw", "seed": 701021, "winner": "b", "reason": "six pushed off", "moves": 97, "black_left": 12, "white_left": 8}
+{"black": "mbw", "white": "py-jon", "seed": 701021, "winner": "w", "reason": "six pushed off", "moves": 114, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "mbw", "seed": 701022, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "mbw", "seed": 701023, "winner": "b", "reason": "six pushed off", "moves": 111, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "py-jon", "seed": 701022, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "mbw", "seed": 702021, "winner": "b", "reason": "six pushed off", "moves": 43, "black_left": 12, "white_left": 8}
+{"black": "mbw", "white": "cpp-jon", "seed": 702021, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 14}
+{"black": "mbw", "white": "py-jon", "seed": 701028, "winner": "w", "reason": "six pushed off", "moves": 66, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "py-jon", "seed": 701026, "winner": "w", "reason": "six pushed off", "moves": 106, "black_left": 8, "white_left": 9}
+{"black": "cpp-jon", "white": "mbw", "seed": 702023, "winner": "b", "reason": "six pushed off", "moves": 47, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "cpp-jon", "seed": 702022, "winner": "w", "reason": "six pushed off", "moves": 56, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "mbw", "seed": 702022, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "mbw", "seed": 702024, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-jon", "seed": 702023, "winner": "w", "reason": "six pushed off", "moves": 56, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "mbw", "seed": 702025, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "py-jon", "seed": 701024, "winner": "w", "reason": "six pushed off", "moves": 156, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-jon", "seed": 702026, "winner": "w", "reason": "six pushed off", "moves": 50, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-jon", "seed": 702025, "winner": "draw", "reason": "repetition", "moves": 47, "black_left": 14, "white_left": 14}
+{"black": "mbw", "white": "py-jon", "seed": 701025, "winner": "draw", "reason": "repetition", "moves": 133, "black_left": 14, "white_left": 12}
+{"black": "py-jon", "white": "mbw", "seed": 701027, "winner": "b", "reason": "six pushed off", "moves": 123, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "mbw", "seed": 701030, "winner": "b", "reason": "six pushed off", "moves": 109, "black_left": 11, "white_left": 8}
+{"black": "py-jon", "white": "mbw", "seed": 701029, "winner": "b", "reason": "six pushed off", "moves": 111, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-jon", "seed": 702027, "winner": "w", "reason": "six pushed off", "moves": 50, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "cpp-jon", "seed": 702028, "winner": "w", "reason": "six pushed off", "moves": 48, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-jon", "seed": 702024, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "py-jon", "seed": 701027, "winner": "w", "reason": "six pushed off", "moves": 156, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "mbw", "seed": 701025, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 11}
+{"black": "cpp-gus", "white": "mbw", "seed": 703021, "winner": "b", "reason": "six pushed off", "moves": 59, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703022, "winner": "w", "reason": "six pushed off", "moves": 52, "black_left": 8, "white_left": 13}
+{"black": "cpp-jon", "white": "mbw", "seed": 702027, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 11, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703023, "winner": "w", "reason": "six pushed off", "moves": 48, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "mbw", "seed": 702029, "winner": "b", "reason": "six pushed off", "moves": 81, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703021, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 14}
+{"black": "mbw", "white": "py-jon", "seed": 701030, "winner": "w", "reason": "six pushed off", "moves": 186, "black_left": 8, "white_left": 9}
+{"black": "cpp-gus", "white": "mbw", "seed": 703023, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 14, "white_left": 8}
+{"black": "cpp-gus", "white": "mbw", "seed": 703024, "winner": "b", "reason": "six pushed off", "moves": 41, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "mbw", "seed": 703022, "winner": "b", "reason": "six pushed off", "moves": 71, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "mbw", "seed": 702026, "winner": "b", "reason": "six pushed off", "moves": 121, "black_left": 10, "white_left": 8}
+{"black": "mbw", "white": "cpp-jon", "seed": 702030, "winner": "w", "reason": "six pushed off", "moves": 80, "black_left": 8, "white_left": 11}
+{"black": "mbw", "white": "py-jon", "seed": 701029, "winner": "w", "reason": "six pushed off", "moves": 170, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-gus", "seed": 703025, "winner": "w", "reason": "six pushed off", "moves": 50, "black_left": 8, "white_left": 14}
+{"black": "mbw", "white": "cpp-jon", "seed": 702029, "winner": "w", "reason": "six pushed off", "moves": 94, "black_left": 8, "white_left": 11}
+{"black": "cpp-jon", "white": "mbw", "seed": 702028, "winner": "b", "reason": "six pushed off", "moves": 103, "black_left": 10, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703027, "winner": "w", "reason": "six pushed off", "moves": 50, "black_left": 8, "white_left": 14}
+{"black": "mbw", "white": "cpp-gus", "seed": 703024, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 11}
+{"black": "mbw", "white": "cpp-gus", "seed": 703026, "winner": "w", "reason": "six pushed off", "moves": 54, "black_left": 8, "white_left": 13}
+{"black": "cpp-gus", "white": "mbw", "seed": 703027, "winner": "b", "reason": "six pushed off", "moves": 39, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703028, "winner": "w", "reason": "six pushed off", "moves": 60, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "mbw", "seed": 703026, "winner": "b", "reason": "six pushed off", "moves": 49, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "mbw", "seed": 703028, "winner": "b", "reason": "six pushed off", "moves": 47, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "mbw", "seed": 703030, "winner": "b", "reason": "six pushed off", "moves": 43, "black_left": 14, "white_left": 8}
+{"black": "cpp-gus", "white": "mbw", "seed": 703029, "winner": "b", "reason": "six pushed off", "moves": 49, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-gus", "seed": 703029, "winner": "w", "reason": "six pushed off", "moves": 56, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-gus", "seed": 703030, "winner": "w", "reason": "six pushed off", "moves": 44, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "mbw", "seed": 703025, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "mbw", "seed": 702030, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704021, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704024, "winner": "w", "reason": "six pushed off", "moves": 60, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704021, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704023, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704023, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704027, "winner": "w", "reason": "six pushed off", "moves": 56, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704029, "winner": "b", "reason": "six pushed off", "moves": 63, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704028, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704026, "winner": "b", "reason": "six pushed off", "moves": 93, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704030, "winner": "w", "reason": "six pushed off", "moves": 66, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704025, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704028, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704030, "winner": "b", "reason": "six pushed off", "moves": 69, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704022, "winner": "b", "reason": "six pushed off", "moves": 151, "black_left": 14, "white_left": 8}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704024, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704026, "winner": "w", "reason": "six pushed off", "moves": 164, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704022, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704025, "winner": "w", "reason": "six pushed off", "moves": 176, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue", "white": "mbw", "seed": 704027, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 9}
+{"black": "mbw", "white": "cpp-nnue", "seed": 704029, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 13}
+{"black": "web5", "white": "web1", "seed": 1100033, "winner": "b", "reason": "six pushed off", "moves": 41, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100035, "winner": "b", "reason": "six pushed off", "moves": 49, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100040, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100034, "winner": "b", "reason": "six pushed off", "moves": 59, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100039, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100038, "winner": "b", "reason": "six pushed off", "moves": 59, "black_left": 10, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100036, "winner": "w", "reason": "six pushed off", "moves": 64, "black_left": 8, "white_left": 14}
+{"black": "web1", "white": "web5", "seed": 1100034, "winner": "w", "reason": "six pushed off", "moves": 66, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "web1", "seed": 1100041, "winner": "b", "reason": "six pushed off", "moves": 81, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100042, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 11, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100036, "winner": "b", "reason": "six pushed off", "moves": 105, "black_left": 11, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100040, "winner": "w", "reason": "six pushed off", "moves": 104, "black_left": 8, "white_left": 11}
+{"black": "web5", "white": "web1", "seed": 1100043, "winner": "b", "reason": "six pushed off", "moves": 63, "black_left": 12, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100035, "winner": "w", "reason": "six pushed off", "moves": 116, "black_left": 8, "white_left": 12}
+{"black": "web1", "white": "web5", "seed": 1100038, "winner": "w", "reason": "six pushed off", "moves": 116, "black_left": 8, "white_left": 10}
+{"black": "web1", "white": "web5", "seed": 1100037, "winner": "b", "reason": "six pushed off", "moves": 117, "black_left": 11, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100033, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 10, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100045, "winner": "w", "reason": "six pushed off", "moves": 68, "black_left": 8, "white_left": 13}
+{"black": "web1", "white": "web5", "seed": 1100041, "winner": "draw", "reason": "repetition", "moves": 129, "black_left": 12, "white_left": 14}
+{"black": "web1", "white": "web5", "seed": 1100043, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 9}
+{"black": "web5", "white": "web1", "seed": 1100037, "winner": "b", "reason": "six pushed off", "moves": 141, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100047, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 14}
+{"black": "web1", "white": "web5", "seed": 1100048, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "web1", "seed": 1100045, "winner": "b", "reason": "six pushed off", "moves": 117, "black_left": 10, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100046, "winner": "draw", "reason": "repetition", "moves": 112, "black_left": 13, "white_left": 9}
+{"black": "web5", "white": "web1", "seed": 1100042, "winner": "b", "reason": "six pushed off", "moves": 175, "black_left": 9, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100044, "winner": "b", "reason": "six pushed off", "moves": 131, "black_left": 11, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100050, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 13, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100039, "winner": "b", "reason": "six pushed off", "moves": 181, "black_left": 10, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100044, "winner": "draw", "reason": "repetition", "moves": 140, "black_left": 13, "white_left": 9}
+{"black": "web5", "white": "web1", "seed": 1100049, "winner": "b", "reason": "six pushed off", "moves": 81, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100052, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100047, "winner": "b", "reason": "six pushed off", "moves": 115, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web1", "seed": 1100048, "winner": "b", "reason": "six pushed off", "moves": 125, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "web5", "seed": 1100050, "winner": "w", "reason": "six pushed off", "moves": 110, "black_left": 8, "white_left": 10}
+{"black": "web1", "white": "web5", "seed": 1100049, "winner": "w", "reason": "six pushed off", "moves": 116, "black_left": 8, "white_left": 11}
+{"black": "web1", "white": "web5", "seed": 1100046, "winner": "draw", "reason": "repetition", "moves": 157, "black_left": 9, "white_left": 13}
+{"black": "web5", "white": "web1", "seed": 1100051, "winner": "draw", "reason": "repetition", "moves": 100, "black_left": 11, "white_left": 9}
+{"black": "web1", "white": "web5", "seed": 1100051, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 11}
+{"black": "web1", "white": "web5", "seed": 1100052, "winner": "draw", "reason": "repetition", "moves": 166, "black_left": 11, "white_left": 9}
+{"black": "py-jon", "white": "web1", "seed": 1101033, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101036, "winner": "w", "reason": "six pushed off", "moves": 50, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101036, "winner": "b", "reason": "six pushed off", "moves": 57, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101035, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101035, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101040, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101038, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 13, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101042, "winner": "w", "reason": "six pushed off", "moves": 60, "black_left": 8, "white_left": 12}
+{"black": "web1", "white": "py-jon", "seed": 1101038, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 13}
+{"black": "web1", "white": "py-jon", "seed": 1101034, "winner": "w", "reason": "six pushed off", "moves": 84, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101040, "winner": "b", "reason": "six pushed off", "moves": 71, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web1", "seed": 1101034, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101033, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101037, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web1", "seed": 1101041, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101039, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web1", "seed": 1101042, "winner": "b", "reason": "six pushed off", "moves": 81, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web1", "seed": 1101039, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-jon", "seed": 1101041, "winner": "w", "reason": "six pushed off", "moves": 100, "black_left": 8, "white_left": 14}
+{"black": "web1", "white": "py-jon", "seed": 1101037, "winner": "w", "reason": "six pushed off", "moves": 120, "black_left": 8, "white_left": 14}
+{"black": "mbw", "white": "web1", "seed": 1102039, "winner": "b", "reason": "six pushed off", "moves": 29, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "mbw", "seed": 1102035, "winner": "w", "reason": "six pushed off", "moves": 46, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "py-jon", "seed": 1103033, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "py-jon", "white": "web5", "seed": 1103033, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 12, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103034, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "py-jon", "seed": 1103035, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web5", "seed": 1103034, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "py-jon", "white": "web5", "seed": 1103035, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103036, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 12, "white_left": 8}
+{"black": "mbw", "white": "web1", "seed": 1102041, "winner": "w", "reason": "six pushed off", "moves": 76, "black_left": 8, "white_left": 12}
+{"black": "web5", "white": "py-jon", "seed": 1103037, "winner": "w", "reason": "six pushed off", "moves": 64, "black_left": 8, "white_left": 14}
+{"black": "web1", "white": "mbw", "seed": 1102038, "winner": "b", "reason": "six pushed off", "moves": 69, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "web1", "seed": 1102033, "winner": "b", "reason": "six pushed off", "moves": 61, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103036, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "web1", "white": "mbw", "seed": 1102042, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "py-jon", "seed": 1103039, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 14}
+{"black": "web1", "white": "mbw", "seed": 1102040, "winner": "w", "reason": "six pushed off", "moves": 90, "black_left": 8, "white_left": 11}
+{"black": "py-jon", "white": "web5", "seed": 1103039, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103037, "winner": "draw", "reason": "repetition", "moves": 169, "black_left": 10, "white_left": 12}
+{"black": "mbw", "white": "web1", "seed": 1102038, "winner": "b", "reason": "six pushed off", "moves": 69, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103040, "winner": "draw", "reason": "repetition", "moves": 118, "black_left": 13, "white_left": 11}
+{"black": "web5", "white": "py-jon", "seed": 1103038, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 13}
+{"black": "py-jon", "white": "web5", "seed": 1103038, "winner": "b", "reason": "six pushed off", "moves": 173, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103040, "winner": "b", "reason": "six pushed off", "moves": 111, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103041, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 13}
+{"black": "web1", "white": "mbw", "seed": 1102037, "winner": "w", "reason": "six pushed off", "moves": 82, "black_left": 8, "white_left": 10}
+{"black": "py-jon", "white": "web5", "seed": 1103044, "winner": "draw", "reason": "repetition", "moves": 59, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "web5", "seed": 1103041, "winner": "b", "reason": "six pushed off", "moves": 133, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103042, "winner": "draw", "reason": "repetition", "moves": 143, "black_left": 13, "white_left": 12}
+{"black": "web5", "white": "py-jon", "seed": 1103044, "winner": "w", "reason": "six pushed off", "moves": 124, "black_left": 8, "white_left": 12}
+{"black": "web5", "white": "py-jon", "seed": 1103042, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "web1", "white": "mbw", "seed": 1102041, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "web1", "seed": 1102037, "winner": "w", "reason": "six pushed off", "moves": 88, "black_left": 8, "white_left": 9}
+{"black": "py-jon", "white": "web5", "seed": 1103045, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103045, "winner": "w", "reason": "six pushed off", "moves": 154, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web5", "seed": 1103046, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103043, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 9}
+{"black": "mbw", "white": "web1", "seed": 1102035, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 9, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103043, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 13}
+{"black": "py-jon", "white": "web5", "seed": 1103050, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103047, "winner": "w", "reason": "six pushed off", "moves": 132, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web5", "seed": 1103048, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "web1", "seed": 1102042, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 10, "white_left": 8}
+{"black": "mbw", "white": "web1", "seed": 1102036, "winner": "b", "reason": "six pushed off", "moves": 101, "black_left": 12, "white_left": 8}
+{"black": "web1", "white": "mbw", "seed": 1102033, "winner": "w", "reason": "six pushed off", "moves": 90, "black_left": 8, "white_left": 11}
+{"black": "web5", "white": "py-jon", "seed": 1103048, "winner": "draw", "reason": "repetition", "moves": 118, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-jon", "seed": 1103046, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "py-jon", "white": "web5", "seed": 1103047, "winner": "b", "reason": "six pushed off", "moves": 163, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103051, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 14, "white_left": 8}
+{"black": "py-jon", "white": "web5", "seed": 1103049, "winner": "b", "reason": "six pushed off", "moves": 117, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "web5", "seed": 1104033, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103049, "winner": "draw", "reason": "repetition", "moves": 142, "black_left": 12, "white_left": 11}
+{"black": "py-gus", "white": "web5", "seed": 1104034, "winner": "b", "reason": "six pushed off", "moves": 59, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103050, "winner": "w", "reason": "six pushed off", "moves": 132, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "web1", "seed": 1102040, "winner": "b", "reason": "six pushed off", "moves": 117, "black_left": 11, "white_left": 8}
+{"black": "web5", "white": "py-gus", "seed": 1104034, "winner": "w", "reason": "six pushed off", "moves": 76, "black_left": 8, "white_left": 12}
+{"black": "py-gus", "white": "web5", "seed": 1104035, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103051, "winner": "draw", "reason": "repetition", "moves": 134, "black_left": 12, "white_left": 13}
+{"black": "web5", "white": "py-gus", "seed": 1104036, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 14}
+{"black": "py-gus", "white": "web5", "seed": 1104038, "winner": "draw", "reason": "repetition", "moves": 45, "black_left": 14, "white_left": 14}
+{"black": "py-gus", "white": "web5", "seed": 1104041, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "web5", "seed": 1104037, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 14, "white_left": 8}
+{"black": "py-gus", "white": "web5", "seed": 1104040, "winner": "b", "reason": "six pushed off", "moves": 61, "black_left": 12, "white_left": 8}
+{"black": "web5", "white": "py-gus", "seed": 1104038, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 14}
+{"black": "py-gus", "white": "web5", "seed": 1104036, "winner": "b", "reason": "six pushed off", "moves": 127, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "py-jon", "seed": 1103052, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 14}
+{"black": "py-gus", "white": "web5", "seed": 1104039, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 13, "white_left": 8}
+{"black": "web1", "white": "mbw", "seed": 1102039, "winner": "w", "reason": "six pushed off", "moves": 98, "black_left": 8, "white_left": 9}
+{"black": "py-gus", "white": "web5", "seed": 1104042, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-gus", "seed": 1104033, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "web5", "white": "py-gus", "seed": 1104042, "winner": "draw", "reason": "repetition", "moves": 88, "black_left": 13, "white_left": 14}
+{"black": "py-jon", "white": "web5", "seed": 1103052, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "web1", "white": "mbw", "seed": 1102036, "winner": "w", "reason": "six pushed off", "moves": 96, "black_left": 8, "white_left": 12}
+{"black": "mbw", "white": "web1", "seed": 1102034, "winner": "b", "reason": "six pushed off", "moves": 97, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-gus", "seed": 1104035, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 13}
+{"black": "web5", "white": "py-gus", "seed": 1104040, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "py-gus", "seed": 1104039, "winner": "b", "reason": "six pushed off", "moves": 153, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "py-gus", "seed": 1104037, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "web5", "white": "py-gus", "seed": 1104041, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 14}
+{"black": "web1", "white": "mbw", "seed": 1102034, "winner": "w", "reason": "six pushed off", "moves": 142, "black_left": 8, "white_left": 10}
+{"black": "mbw", "white": "web5", "seed": 1105038, "winner": "w", "reason": "six pushed off", "moves": 60, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "mbw", "seed": 1105036, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106033, "winner": "b", "reason": "six pushed off", "moves": 57, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1106033, "winner": "w", "reason": "six pushed off", "moves": 188, "black_left": 8, "white_left": 11}
+{"black": "web5", "white": "web-gus", "seed": 1106034, "winner": "w", "reason": "six pushed off", "moves": 66, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "mbw", "seed": 1105040, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106034, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106035, "winner": "b", "reason": "six pushed off", "moves": 61, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106036, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1106037, "winner": "w", "reason": "six pushed off", "moves": 52, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "web-gus", "seed": 1106035, "winner": "draw", "reason": "repetition", "moves": 198, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "web5", "seed": 1106037, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1106036, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "mbw", "white": "web5", "seed": 1105034, "winner": "w", "reason": "six pushed off", "moves": 64, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "web-gus", "seed": 1106038, "winner": "w", "reason": "six pushed off", "moves": 52, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "web5", "seed": 1106038, "winner": "b", "reason": "six pushed off", "moves": 63, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106039, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1106040, "winner": "w", "reason": "six pushed off", "moves": 38, "black_left": 8, "white_left": 14}
+{"black": "web-gus", "white": "web5", "seed": 1106040, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "web5", "seed": 1106041, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1106039, "winner": "w", "reason": "six pushed off", "moves": 162, "black_left": 8, "white_left": 14}
+{"black": "web-gus", "white": "web5", "seed": 1201036, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "web-gus", "seed": 1201036, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 14}
+{"black": "cpp-jon", "white": "web5", "seed": 1202036, "winner": "b", "reason": "six pushed off", "moves": 61, "black_left": 14, "white_left": 8}
+{"black": "cpp-jon", "white": "web5", "seed": 1202037, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "cpp-jon", "seed": 1202036, "winner": "w", "reason": "six pushed off", "moves": 116, "black_left": 8, "white_left": 12}
+{"black": "web5", "white": "cpp-jon", "seed": 1202037, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "cpp-jon", "seed": 1202038, "winner": "w", "reason": "six pushed off", "moves": 84, "black_left": 8, "white_left": 14}
+{"black": "web5", "white": "cpp-jon", "seed": 1202039, "winner": "w", "reason": "six pushed off", "moves": 64, "black_left": 8, "white_left": 12}
+{"black": "cpp-jon", "white": "web5", "seed": 1202038, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 14, "white_left": 8}
+{"black": "cpp-jon", "white": "web5", "seed": 1202039, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 14, "white_left": 8}
+{"black": "cpp-jon", "white": "web5", "seed": 1202040, "winner": "b", "reason": "six pushed off", "moves": 147, "black_left": 12, "white_left": 8}
+{"black": "web5", "white": "cpp-jon", "seed": 1202040, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 14}
+{"black": "web-gus", "white": "py-jon", "seed": 1203036, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "py-jon", "white": "web-gus", "seed": 1203036, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 10}
+{"black": "web-gus", "white": "py-jon", "seed": 1203037, "winner": "b", "reason": "six pushed off", "moves": 151, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203037, "winner": "w", "reason": "six pushed off", "moves": 172, "black_left": 8, "white_left": 12}
+{"black": "web-gus", "white": "py-jon", "seed": 1203038, "winner": "w", "reason": "six pushed off", "moves": 142, "black_left": 8, "white_left": 12}
+{"black": "web-gus", "white": "py-jon", "seed": 1203039, "winner": "b", "reason": "six pushed off", "moves": 115, "black_left": 11, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200040, "winner": "draw", "reason": "repetition", "moves": 38, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "web-gus", "seed": 1203038, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "mbw", "white": "web5", "seed": 1200043, "winner": "draw", "reason": "repetition", "moves": 55, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "py-jon", "seed": 1203041, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203039, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "mbw", "white": "web5", "seed": 1200037, "winner": "draw", "reason": "repetition", "moves": 37, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "py-jon", "seed": 1203040, "winner": "b", "reason": "six pushed off", "moves": 187, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203040, "winner": "w", "reason": "six pushed off", "moves": 194, "black_left": 8, "white_left": 9}
+{"black": "web-gus", "white": "py-jon", "seed": 1203042, "winner": "b", "reason": "six pushed off", "moves": 151, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200042, "winner": "draw", "reason": "repetition", "moves": 42, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "web-gus", "seed": 1203041, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "py-jon", "seed": 1203043, "winner": "b", "reason": "six pushed off", "moves": 127, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203042, "winner": "w", "reason": "six pushed off", "moves": 186, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "py-jon", "seed": 1203044, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 13, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200041, "winner": "b", "reason": "six pushed off", "moves": 55, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203045, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 10, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203046, "winner": "b", "reason": "six pushed off", "moves": 91, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203044, "winner": "w", "reason": "six pushed off", "moves": 158, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "web-gus", "seed": 1203046, "winner": "w", "reason": "six pushed off", "moves": 96, "black_left": 8, "white_left": 14}
+{"black": "py-jon", "white": "web-gus", "seed": 1203043, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 10}
+{"black": "py-jon", "white": "web-gus", "seed": 1203045, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 10}
+{"black": "web-gus", "white": "py-jon", "seed": 1203047, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 11, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203050, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 10}
+{"black": "web-gus", "white": "py-jon", "seed": 1203050, "winner": "b", "reason": "six pushed off", "moves": 105, "black_left": 9, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203048, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 10}
+{"black": "web-gus", "white": "py-jon", "seed": 1203049, "winner": "b", "reason": "six pushed off", "moves": 143, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203049, "winner": "w", "reason": "six pushed off", "moves": 148, "black_left": 8, "white_left": 13}
+{"black": "py-jon", "white": "web-gus", "seed": 1203047, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "py-jon", "white": "web-gus", "seed": 1203048, "winner": "w", "reason": "six pushed off", "moves": 174, "black_left": 8, "white_left": 14}
+{"black": "web-gus", "white": "py-jon", "seed": 1203052, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 12, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200037, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 12, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203054, "winner": "b", "reason": "six pushed off", "moves": 121, "black_left": 10, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203053, "winner": "b", "reason": "six pushed off", "moves": 141, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "py-jon", "seed": 1203051, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "mbw", "white": "web5", "seed": 1200042, "winner": "draw", "reason": "repetition", "moves": 85, "black_left": 9, "white_left": 13}
+{"black": "py-jon", "white": "web-gus", "seed": 1203051, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 11}
+{"black": "py-jon", "white": "web-gus", "seed": 1203053, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 10}
+{"black": "mbw", "white": "web5", "seed": 1200039, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 12}
+{"black": "py-jon", "white": "web-gus", "seed": 1203052, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "web-gus", "white": "py-jon", "seed": 1203055, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 11, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203054, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 10}
+{"black": "mbw", "white": "web5", "seed": 1200041, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204036, "winner": "b", "reason": "six pushed off", "moves": 123, "black_left": 12, "white_left": 8}
+{"black": "py-gus", "white": "web-gus", "seed": 1204036, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 12}
+{"black": "py-gus", "white": "web-gus", "seed": 1204038, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 12}
+{"black": "web-gus", "white": "py-gus", "seed": 1204037, "winner": "b", "reason": "six pushed off", "moves": 101, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204040, "winner": "b", "reason": "six pushed off", "moves": 71, "black_left": 12, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204039, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "web-gus", "seed": 1203055, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "py-gus", "seed": 1204044, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204042, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204043, "winner": "b", "reason": "six pushed off", "moves": 93, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204045, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 13, "white_left": 8}
+{"black": "py-gus", "white": "web-gus", "seed": 1204037, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 14}
+{"black": "py-gus", "white": "web-gus", "seed": 1204042, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 13}
+{"black": "web-gus", "white": "py-gus", "seed": 1204038, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "py-gus", "white": "web-gus", "seed": 1204043, "winner": "w", "reason": "six pushed off", "moves": 128, "black_left": 8, "white_left": 12}
+{"black": "py-gus", "white": "web-gus", "seed": 1204039, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "mbw", "white": "web5", "seed": 1200038, "winner": "w", "reason": "six pushed off", "moves": 84, "black_left": 8, "white_left": 14}
+{"black": "py-gus", "white": "web-gus", "seed": 1204040, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "py-gus", "white": "web-gus", "seed": 1204041, "winner": "b", "reason": "six pushed off", "moves": 177, "black_left": 12, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204047, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 12, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204048, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 13, "white_left": 8}
+{"black": "py-gus", "white": "web-gus", "seed": 1204045, "winner": "b", "reason": "six pushed off", "moves": 127, "black_left": 11, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204041, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "py-gus", "white": "web-gus", "seed": 1204046, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "py-gus", "seed": 1204049, "winner": "b", "reason": "six pushed off", "moves": 81, "black_left": 12, "white_left": 8}
+{"black": "web-gus", "white": "py-gus", "seed": 1204046, "winner": "b", "reason": "six pushed off", "moves": 129, "black_left": 12, "white_left": 8}
+{"black": "py-gus", "white": "web-gus", "seed": 1204044, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "web5", "white": "mbw", "seed": 1200038, "winner": "b", "reason": "six pushed off", "moves": 91, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205037, "winner": "b", "reason": "six pushed off", "moves": 63, "black_left": 11, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205038, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 11, "white_left": 8}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205038, "winner": "w", "reason": "six pushed off", "moves": 76, "black_left": 8, "white_left": 11}
+{"black": "py-gus", "white": "web-gus", "seed": 1204047, "winner": "b", "reason": "six pushed off", "moves": 161, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205036, "winner": "b", "reason": "six pushed off", "moves": 97, "black_left": 13, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205039, "winner": "b", "reason": "six pushed off", "moves": 75, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205039, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205036, "winner": "w", "reason": "six pushed off", "moves": 120, "black_left": 8, "white_left": 13}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205040, "winner": "w", "reason": "six pushed off", "moves": 94, "black_left": 8, "white_left": 10}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205040, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 11, "white_left": 8}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205037, "winner": "w", "reason": "six pushed off", "moves": 138, "black_left": 8, "white_left": 12}
+{"black": "web-gus", "white": "py-gus", "seed": 1204050, "winner": "b", "reason": "six pushed off", "moves": 155, "black_left": 12, "white_left": 8}
+{"black": "py-gus", "white": "web-gus", "seed": 1204048, "winner": "w", "reason": "six pushed off", "moves": 200, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205043, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 11}
+{"black": "py-gus", "white": "web-gus", "seed": 1204049, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205041, "winner": "w", "reason": "six pushed off", "moves": 98, "black_left": 8, "white_left": 13}
+{"black": "py-gus", "white": "web-gus", "seed": 1204050, "winner": "b", "reason": "six pushed off", "moves": 169, "black_left": 12, "white_left": 8}
+{"black": "mbw", "white": "web5", "seed": 1200036, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 13}
+{"black": "web5", "white": "mbw", "seed": 1200039, "winner": "draw", "reason": "repetition", "moves": 102, "black_left": 14, "white_left": 13}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205042, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 10, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205043, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205045, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 10, "white_left": 8}
+{"black": "web-gus", "white": "cpp-gus", "seed": 1206036, "winner": "w", "reason": "six pushed off", "moves": 82, "black_left": 8, "white_left": 9}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205044, "winner": "b", "reason": "six pushed off", "moves": 103, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "web5", "seed": 1200040, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 13}
+{"black": "cpp-gus", "white": "web-gus", "seed": 1206038, "winner": "b", "reason": "six pushed off", "moves": 65, "black_left": 12, "white_left": 8}
+{"black": "cpp-jon", "white": "web-gus", "seed": 1205041, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205042, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 13}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205045, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 10}
+{"black": "web-gus", "white": "cpp-gus", "seed": 1206037, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "web-gus", "seed": 1206037, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "cpp-gus", "seed": 1206040, "winner": "w", "reason": "six pushed off", "moves": 80, "black_left": 8, "white_left": 10}
+{"black": "web-gus", "white": "cpp-gus", "seed": 1206038, "winner": "w", "reason": "six pushed off", "moves": 102, "black_left": 8, "white_left": 10}
+{"black": "cpp-gus", "white": "web-gus", "seed": 1206036, "winner": "b", "reason": "six pushed off", "moves": 115, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "cpp-jon", "seed": 1205044, "winner": "b", "reason": "six pushed off", "moves": 181, "black_left": 10, "white_left": 8}
+{"black": "cpp-gus", "white": "web-gus", "seed": 1206039, "winner": "b", "reason": "six pushed off", "moves": 95, "black_left": 12, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200043, "winner": "draw", "reason": "repetition", "moves": 120, "black_left": 10, "white_left": 10}
+{"black": "web-gus", "white": "cpp-gus", "seed": 1206039, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "cpp-gus", "white": "web-gus", "seed": 1206040, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 11, "white_left": 8}
+{"black": "web5", "white": "mbw", "seed": 1200036, "winner": "draw", "reason": "repetition", "moves": 134, "black_left": 11, "white_left": 9}
+{"black": "mbw", "white": "web-gus", "seed": 1207037, "winner": "w", "reason": "six pushed off", "moves": 48, "black_left": 8, "white_left": 13}
+{"black": "mbw", "white": "web-gus", "seed": 1207043, "winner": "w", "reason": "six pushed off", "moves": 64, "black_left": 8, "white_left": 14}
+{"black": "web-gus", "white": "mbw", "seed": 1207043, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "mbw", "seed": 1207039, "winner": "b", "reason": "six pushed off", "moves": 61, "black_left": 14, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208037, "winner": "draw", "reason": "repetition", "moves": 50, "black_left": 14, "white_left": 14}
+{"black": "mbw", "white": "web-gus", "seed": 1207042, "winner": "w", "reason": "six pushed off", "moves": 58, "black_left": 8, "white_left": 13}
+{"black": "web-gus", "white": "mbw", "seed": 1207045, "winner": "b", "reason": "six pushed off", "moves": 53, "black_left": 14, "white_left": 8}
+{"black": "web-gus", "white": "mbw", "seed": 1207037, "winner": "b", "reason": "six pushed off", "moves": 67, "black_left": 12, "white_left": 8}
+{"black": "mbw", "white": "web-gus", "seed": 1207040, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 12}
+{"black": "web-gus", "white": "mbw", "seed": 1207040, "winner": "b", "reason": "six pushed off", "moves": 69, "black_left": 14, "white_left": 8}
+{"black": "mbw", "white": "web-gus", "seed": 1207039, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 14}
+{"black": "web-gus", "white": "mbw", "seed": 1207042, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 11, "white_left": 8}
+{"black": "web-gus", "white": "mbw", "seed": 1207036, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 14, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208036, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208036, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "mbw", "white": "web-gus", "seed": 1207036, "winner": "w", "reason": "six pushed off", "moves": 70, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208039, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 13, "white_left": 8}
+{"black": "mbw", "white": "web-gus", "seed": 1207044, "winner": "w", "reason": "six pushed off", "moves": 68, "black_left": 8, "white_left": 11}
+{"black": "web-gus", "white": "mbw", "seed": 1207044, "winner": "b", "reason": "six pushed off", "moves": 69, "black_left": 13, "white_left": 8}
+{"black": "web-gus", "white": "mbw", "seed": 1207038, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208037, "winner": "w", "reason": "six pushed off", "moves": 192, "black_left": 8, "white_left": 13}
+{"black": "web-gus", "white": "mbw", "seed": 1207041, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208041, "winner": "b", "reason": "six pushed off", "moves": 113, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208038, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "mbw", "white": "web-gus", "seed": 1207045, "winner": "w", "reason": "six pushed off", "moves": 48, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208043, "winner": "b", "reason": "six pushed off", "moves": 125, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208039, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208043, "winner": "w", "reason": "six pushed off", "moves": 104, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208038, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208044, "winner": "w", "reason": "six pushed off", "moves": 108, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208044, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208040, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208040, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208041, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208042, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208042, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208048, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208046, "winner": "w", "reason": "six pushed off", "moves": 148, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208050, "winner": "w", "reason": "six pushed off", "moves": 116, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208048, "winner": "w", "reason": "six pushed off", "moves": 128, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208045, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208045, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208047, "winner": "w", "reason": "six pushed off", "moves": 162, "black_left": 8, "white_left": 10}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208046, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208052, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208050, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208047, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208049, "winner": "b", "reason": "six pushed off", "moves": 197, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208049, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208051, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209037, "winner": "w", "reason": "six pushed off", "moves": 78, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208053, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209036, "winner": "b", "reason": "six pushed off", "moves": 111, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209039, "winner": "b", "reason": "six pushed off", "moves": 63, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208051, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208052, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208054, "winner": "b", "reason": "six pushed off", "moves": 165, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209040, "winner": "b", "reason": "six pushed off", "moves": 93, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209038, "winner": "b", "reason": "six pushed off", "moves": 125, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208053, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209036, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209037, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-nnue", "seed": 1208055, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 11}
+{"black": "mbw", "white": "web-gus", "seed": 1207041, "winner": "b", "reason": "six pushed off", "moves": 107, "black_left": 9, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209042, "winner": "w", "reason": "six pushed off", "moves": 88, "black_left": 8, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209043, "winner": "w", "reason": "six pushed off", "moves": 84, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208054, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue2", "seed": 1208055, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209044, "winner": "w", "reason": "six pushed off", "moves": 88, "black_left": 8, "white_left": 11}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209038, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209039, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209041, "winner": "b", "reason": "six pushed off", "moves": 199, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209040, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209041, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209042, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209043, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209044, "winner": "b", "reason": "six pushed off", "moves": 193, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-gus", "seed": 1209045, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 10}
+{"black": "cpp-gus", "white": "cpp-nnue2", "seed": 1209045, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "mbw", "white": "web-gus", "seed": 1207038, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100065, "winner": "b", "reason": "six pushed off", "moves": 137, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100067, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100070, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100069, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100066, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100064, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100068, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100063, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100065, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100064, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100066, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100067, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100063, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100070, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100068, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100069, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100078, "winner": "draw", "reason": "repetition", "moves": 76, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100071, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100073, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100072, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100074, "winner": "w", "reason": "six pushed off", "moves": 198, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100072, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100075, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100076, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100077, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100077, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100071, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100073, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100074, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100075, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100078, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100076, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100082, "winner": "b", "reason": "six pushed off", "moves": 87, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100079, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100079, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 10}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100086, "winner": "b", "reason": "six pushed off", "moves": 109, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100080, "winner": "b", "reason": "six pushed off", "moves": 193, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100085, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100082, "winner": "w", "reason": "six pushed off", "moves": 168, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100081, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100080, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100081, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100085, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100083, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100086, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100083, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100084, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100084, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100087, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100087, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 11}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100088, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100088, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100089, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101063, "winner": "w", "reason": "six pushed off", "moves": 154, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100092, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100089, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101064, "winner": "w", "reason": "six pushed off", "moves": 138, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100090, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100090, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100091, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue3", "seed": 2100091, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101063, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101064, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-nnue3", "white": "cpp-nnue2", "seed": 2100092, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101067, "winner": "w", "reason": "six pushed off", "moves": 86, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101066, "winner": "b", "reason": "six pushed off", "moves": 145, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101065, "winner": "w", "reason": "six pushed off", "moves": 194, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101065, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101068, "winner": "w", "reason": "six pushed off", "moves": 130, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101071, "winner": "w", "reason": "six pushed off", "moves": 110, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101071, "winner": "b", "reason": "six pushed off", "moves": 119, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101068, "winner": "b", "reason": "six pushed off", "moves": 151, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101066, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101067, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101069, "winner": "w", "reason": "six pushed off", "moves": 198, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101069, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 12}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101070, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101072, "winner": "b", "reason": "six pushed off", "moves": 175, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101070, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101073, "winner": "w", "reason": "six pushed off", "moves": 136, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101072, "winner": "w", "reason": "six pushed off", "moves": 160, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101073, "winner": "b", "reason": "six pushed off", "moves": 163, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101075, "winner": "b", "reason": "six pushed off", "moves": 135, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101074, "winner": "b", "reason": "six pushed off", "moves": 161, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101076, "winner": "b", "reason": "six pushed off", "moves": 131, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102063, "winner": "w", "reason": "six pushed off", "moves": 112, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101074, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue", "seed": 2101077, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102065, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101075, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101076, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102063, "winner": "b", "reason": "six pushed off", "moves": 181, "black_left": 13, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102066, "winner": "b", "reason": "six pushed off", "moves": 157, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue", "white": "cpp-nnue3", "seed": 2101077, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102067, "winner": "w", "reason": "six pushed off", "moves": 128, "black_left": 8, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102065, "winner": "w", "reason": "six pushed off", "moves": 172, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102066, "winner": "b", "reason": "six pushed off", "moves": 185, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102068, "winner": "b", "reason": "six pushed off", "moves": 139, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102064, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 9}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102064, "winner": "w", "reason": "six pushed off", "moves": 196, "black_left": 8, "white_left": 13}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102068, "winner": "w", "reason": "six pushed off", "moves": 110, "black_left": 8, "white_left": 10}
+{"black": "py-april", "white": "py-jon", "seed": 2103063, "winner": "draw", "reason": "repetition", "moves": 39, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102071, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102070, "winner": "b", "reason": "six pushed off", "moves": 103, "black_left": 11, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102067, "winner": "b", "reason": "six pushed off", "moves": 195, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102069, "winner": "b", "reason": "six pushed off", "moves": 129, "black_left": 12, "white_left": 8}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102072, "winner": "w", "reason": "six pushed off", "moves": 88, "black_left": 8, "white_left": 12}
+{"black": "py-april", "white": "py-jon", "seed": 2103068, "winner": "draw", "reason": "repetition", "moves": 25, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103065, "winner": "w", "reason": "six pushed off", "moves": 60, "black_left": 8, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102069, "winner": "w", "reason": "six pushed off", "moves": 158, "black_left": 8, "white_left": 13}
+{"black": "py-april", "white": "py-jon", "seed": 2103069, "winner": "draw", "reason": "repetition", "moves": 29, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103066, "winner": "w", "reason": "six pushed off", "moves": 82, "black_left": 8, "white_left": 13}
+{"black": "py-april", "white": "py-jon", "seed": 2103071, "winner": "draw", "reason": "repetition", "moves": 37, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103072, "winner": "draw", "reason": "repetition", "moves": 22, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-gus", "seed": 2102072, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 10}
+{"black": "py-april", "white": "py-jon", "seed": 2103067, "winner": "w", "reason": "six pushed off", "moves": 122, "black_left": 8, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103070, "winner": "w", "reason": "six pushed off", "moves": 88, "black_left": 8, "white_left": 14}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102070, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-gus", "white": "cpp-nnue3", "seed": 2102071, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "py-april", "white": "py-jon", "seed": 2103073, "winner": "draw", "reason": "repetition", "moves": 27, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103063, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103064, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103064, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103076, "winner": "draw", "reason": "repetition", "moves": 22, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103065, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103066, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103077, "winner": "draw", "reason": "repetition", "moves": 24, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103067, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "py-april", "white": "py-jon", "seed": 2103078, "winner": "draw", "reason": "repetition", "moves": 26, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103068, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103069, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103079, "winner": "draw", "reason": "repetition", "moves": 48, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103070, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103074, "winner": "w", "reason": "six pushed off", "moves": 138, "black_left": 8, "white_left": 9}
+{"black": "py-jon", "white": "py-april", "seed": 2103071, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103075, "winner": "w", "reason": "six pushed off", "moves": 144, "black_left": 8, "white_left": 14}
+{"black": "py-april", "white": "py-jon", "seed": 2103080, "winner": "w", "reason": "six pushed off", "moves": 68, "black_left": 8, "white_left": 11}
+{"black": "py-april", "white": "py-jon", "seed": 2103081, "winner": "w", "reason": "six pushed off", "moves": 48, "black_left": 8, "white_left": 12}
+{"black": "py-jon", "white": "py-april", "seed": 2103079, "winner": "b", "reason": "six pushed off", "moves": 85, "black_left": 13, "white_left": 8}
+{"black": "py-jon", "white": "py-april", "seed": 2103076, "winner": "b", "reason": "six pushed off", "moves": 127, "black_left": 14, "white_left": 8}
+{"black": "py-april", "white": "py-jon", "seed": 2103082, "winner": "draw", "reason": "repetition", "moves": 50, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104063, "winner": "draw", "reason": "repetition", "moves": 65, "black_left": 13, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103072, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104063, "winner": "draw", "reason": "repetition", "moves": 80, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104066, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "py-april", "seed": 2103073, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104065, "winner": "b", "reason": "six pushed off", "moves": 57, "black_left": 12, "white_left": 8}
+{"black": "py-jon", "white": "py-april", "seed": 2103074, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104064, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 9, "white_left": 8}
+{"black": "web5", "white": "py-april", "seed": 2104064, "winner": "draw", "reason": "repetition", "moves": 94, "black_left": 12, "white_left": 10}
+{"black": "web5", "white": "py-april", "seed": 2104066, "winner": "draw", "reason": "repetition", "moves": 66, "black_left": 14, "white_left": 13}
+{"black": "py-jon", "white": "py-april", "seed": 2103075, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104068, "winner": "draw", "reason": "repetition", "moves": 54, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104065, "winner": "draw", "reason": "repetition", "moves": 114, "black_left": 14, "white_left": 13}
+{"black": "py-april", "white": "web5", "seed": 2104068, "winner": "b", "reason": "six pushed off", "moves": 73, "black_left": 10, "white_left": 8}
+{"black": "py-april", "white": "web5", "seed": 2104069, "winner": "draw", "reason": "repetition", "moves": 84, "black_left": 14, "white_left": 9}
+{"black": "py-april", "white": "web5", "seed": 2104067, "winner": "draw", "reason": "repetition", "moves": 97, "black_left": 10, "white_left": 12}
+{"black": "py-april", "white": "web5", "seed": 2104070, "winner": "draw", "reason": "repetition", "moves": 80, "black_left": 12, "white_left": 11}
+{"black": "py-jon", "white": "py-april", "seed": 2103077, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104067, "winner": "draw", "reason": "repetition", "moves": 104, "black_left": 12, "white_left": 12}
+{"black": "web5", "white": "py-april", "seed": 2104069, "winner": "draw", "reason": "repetition", "moves": 92, "black_left": 14, "white_left": 13}
+{"black": "web5", "white": "py-april", "seed": 2104070, "winner": "draw", "reason": "repetition", "moves": 80, "black_left": 13, "white_left": 13}
+{"black": "py-jon", "white": "py-april", "seed": 2103078, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 10}
+{"black": "py-april", "white": "web5", "seed": 2104072, "winner": "w", "reason": "six pushed off", "moves": 62, "black_left": 8, "white_left": 10}
+{"black": "web5", "white": "py-april", "seed": 2104071, "winner": "draw", "reason": "repetition", "moves": 88, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104072, "winner": "b", "reason": "six pushed off", "moves": 77, "black_left": 11, "white_left": 8}
+{"black": "py-april", "white": "web5", "seed": 2104075, "winner": "draw", "reason": "repetition", "moves": 49, "black_left": 13, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104076, "winner": "draw", "reason": "repetition", "moves": 50, "black_left": 14, "white_left": 14}
+{"black": "py-jon", "white": "py-april", "seed": 2103080, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104071, "winner": "draw", "reason": "repetition", "moves": 119, "black_left": 12, "white_left": 13}
+{"black": "web5", "white": "py-april", "seed": 2104074, "winner": "draw", "reason": "repetition", "moves": 76, "black_left": 14, "white_left": 13}
+{"black": "py-april", "white": "web5", "seed": 2104074, "winner": "b", "reason": "six pushed off", "moves": 83, "black_left": 11, "white_left": 8}
+{"black": "py-april", "white": "web5", "seed": 2104078, "winner": "draw", "reason": "repetition", "moves": 35, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104075, "winner": "draw", "reason": "repetition", "moves": 82, "black_left": 13, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104076, "winner": "draw", "reason": "repetition", "moves": 89, "black_left": 13, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104073, "winner": "draw", "reason": "repetition", "moves": 116, "black_left": 14, "white_left": 10}
+{"black": "web5", "white": "py-april", "seed": 2104077, "winner": "draw", "reason": "repetition", "moves": 78, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104073, "winner": "draw", "reason": "repetition", "moves": 112, "black_left": 14, "white_left": 13}
+{"black": "py-jon", "white": "py-april", "seed": 2103081, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104079, "winner": "draw", "reason": "repetition", "moves": 62, "black_left": 14, "white_left": 14}
+{"black": "web5", "white": "py-april", "seed": 2104078, "winner": "b", "reason": "six pushed off", "moves": 89, "black_left": 11, "white_left": 8}
+{"black": "py-april", "white": "web5", "seed": 2104079, "winner": "b", "reason": "six pushed off", "moves": 79, "black_left": 14, "white_left": 8}
+{"black": "web5", "white": "py-april", "seed": 2104080, "winner": "draw", "reason": "repetition", "moves": 80, "black_left": 11, "white_left": 12}
+{"black": "py-jon", "white": "py-april", "seed": 2103082, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "py-april", "white": "web5", "seed": 2104082, "winner": "draw", "reason": "repetition", "moves": 84, "black_left": 14, "white_left": 10}
+{"black": "web5", "white": "py-april", "seed": 2104081, "winner": "draw", "reason": "repetition", "moves": 88, "black_left": 14, "white_left": 14}
+{"black": "web1", "white": "py-april", "seed": 2105063, "winner": "w", "reason": "six pushed off", "moves": 74, "black_left": 8, "white_left": 10}
+{"black": "py-april", "white": "web1", "seed": 2105066, "winner": "b", "reason": "six pushed off", "moves": 49, "black_left": 12, "white_left": 8}
+{"black": "py-april", "white": "web5", "seed": 2104080, "winner": "draw", "reason": "repetition", "moves": 114, "black_left": 14, "white_left": 10}
+{"black": "py-april", "white": "web5", "seed": 2104077, "winner": "draw", "reason": "repetition", "moves": 155, "black_left": 11, "white_left": 11}
+{"black": "py-april", "white": "web5", "seed": 2104081, "winner": "draw", "reason": "repetition", "moves": 105, "black_left": 10, "white_left": 10}
+{"black": "web5", "white": "py-april", "seed": 2104082, "winner": "draw", "reason": "repetition", "moves": 106, "black_left": 12, "white_left": 9}
+{"black": "py-april", "white": "web1", "seed": 2105067, "winner": "b", "reason": "six pushed off", "moves": 51, "black_left": 13, "white_left": 8}
+{"black": "web1", "white": "py-april", "seed": 2105065, "winner": "w", "reason": "six pushed off", "moves": 92, "black_left": 8, "white_left": 9}
+{"black": "py-april", "white": "web1", "seed": 2105071, "winner": "b", "reason": "six pushed off", "moves": 45, "black_left": 14, "white_left": 8}
+{"black": "web1", "white": "py-april", "seed": 2105064, "winner": "w", "reason": "six pushed off", "moves": 124, "black_left": 8, "white_left": 9}
+{"black": "py-april", "white": "web1", "seed": 2105064, "winner": "draw", "reason": "repetition", "moves": 125, "black_left": 9, "white_left": 10}
+{"black": "py-april", "white": "web1", "seed": 2105063, "winner": "draw", "reason": "repetition", "moves": 134, "black_left": 13, "white_left": 10}
+{"black": "web1", "white": "py-april", "seed": 2105066, "winner": "b", "reason": "six pushed off", "moves": 99, "black_left": 12, "white_left": 8}
+{"black": "py-april", "white": "web1", "seed": 2105069, "winner": "draw", "reason": "repetition", "moves": 68, "black_left": 13, "white_left": 11}
+{"black": "py-april", "white": "web1", "seed": 2105072, "winner": "b", "reason": "six pushed off", "moves": 47, "black_left": 12, "white_left": 8}
+{"black": "web1", "white": "py-april", "seed": 2105067, "winner": "draw", "reason": "repetition", "moves": 103, "black_left": 10, "white_left": 14}
+{"black": "py-april", "white": "web1", "seed": 2105068, "winner": "draw", "reason": "repetition", "moves": 91, "black_left": 11, "white_left": 12}
+{"black": "web1", "white": "py-april", "seed": 2105069, "winner": "draw", "reason": "repetition", "moves": 90, "black_left": 11, "white_left": 13}
+{"black": "py-april", "white": "web1", "seed": 2105065, "winner": "draw", "reason": "repetition", "moves": 173, "black_left": 10, "white_left": 11}
+{"black": "web1", "white": "py-april", "seed": 2105070, "winner": "draw", "reason": "repetition", "moves": 112, "black_left": 9, "white_left": 9}
+{"black": "web1", "white": "py-april", "seed": 2105071, "winner": "w", "reason": "six pushed off", "moves": 106, "black_left": 8, "white_left": 10}
+{"black": "py-april", "white": "web1", "seed": 2105070, "winner": "draw", "reason": "repetition", "moves": 120, "black_left": 11, "white_left": 10}
+{"black": "web1", "white": "py-april", "seed": 2105068, "winner": "w", "reason": "six pushed off", "moves": 168, "black_left": 8, "white_left": 9}
+{"black": "web1", "white": "py-april", "seed": 2105072, "winner": "b", "reason": "six pushed off", "moves": 167, "black_left": 9, "white_left": 8}

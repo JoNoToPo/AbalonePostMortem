@@ -24,7 +24,7 @@ namespace {
 constexpr int REPETITION_LIMIT = 3;
 
 Weights g_weights;
-constexpr int NET_SLOTS = 2;  // networks the page can load (e.g. round 1 and round 2)
+constexpr int NET_SLOTS = 3;  // networks the page can load (rounds 1 to 3)
 Network g_nets[NET_SLOTS];
 bool g_net_ok[NET_SLOTS] = {};
 std::unique_ptr<Searcher> g_heuristic;         // searches with the hand-written evaluation
@@ -172,7 +172,7 @@ EMSCRIPTEN_KEEPALIVE const char* ab_play(int index) {
     return state_json();
 }
 
-// Loads an NNUE network file's bytes (see nnue/README.md) into slot 0 or 1.
+// Loads an NNUE network file's bytes (see nnue/README.md) into slot 0 to NET_SLOTS - 1.
 // Returns "" on success, otherwise an error.
 EMSCRIPTEN_KEEPALIVE const char* ab_load_net(const char* data, int size, int slot) {
     if (slot < 0 || slot >= NET_SLOTS) {

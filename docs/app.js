@@ -75,7 +75,7 @@ function readSettings() {
   };
 }
 
-const ENGINE_NAMES = { round2: "Neural network round 2", round1: "Neural network round 1", heuristic: "Heuristic" };
+const ENGINE_NAMES = { round3: "Neural network round 3", round2: "Neural network round 2", round1: "Neural network round 1", heuristic: "Heuristic" };
 // The engine a side actually uses (the heuristic if its network didn't load).
 const engineOf = (side) => {
   const e = settings.ai[side];
@@ -175,12 +175,12 @@ function togglePause() {
 // ---------- evaluation ----------
 
 const ANALYSIS_SECONDS = 0.3;
-const STRENGTH = ["heuristic", "round1", "round2"];
+const STRENGTH = ["heuristic", "round1", "round2", "round3"];
 // Score scale per engine: a score s means a 1 / (1 + exp(-s / scale)) chance of winning (a draw
-// counts as half). Fitted to the self-play data in data/round1.bin and data/round2.bin.
-const SCORE_SCALE = { heuristic: 600, round1: 450, round2: 450 };
+// counts as half). Fitted to the self-play data in data/.
+const SCORE_SCALE = { heuristic: 600, round1: 450, round2: 450, round3: 450 };
 // What one marble is worth, all else being equal (measured by tools/marble_value.py).
-const MARBLE = { round1: 1040, round2: 1055, heuristic: { standard: 910, belgian: 1320, german: 1020 } };
+const MARBLE = { round1: 1073, round2: 1085, round3: 1110, heuristic: { standard: 910, belgian: 1320, german: 1020 } };
 
 // The model that judges the game: the AI that is playing (the stronger one if there are two), or
 // the strongest network when two people play.

@@ -12,19 +12,19 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
-- **AI:** each AI side uses the round-2 neural network (`docs/nets/round2.bin`, the default), the round-1
-  network (`docs/nets/round1.bin`) or the hand-written heuristic. If a network file can't be loaded, that
+- **AI:** each AI side uses a trained neural network (round 3, the default, or the earlier rounds 1 and 2, all in
+  `docs/nets/`) or the hand-written heuristic. If a network file can't be loaded, that
   choice falls back to the heuristic.
 - **Evaluation:** a bar beside the board and a graph of the game show who is winning, as judged by the AI that
-  is playing (the stronger one in an exhibition match, round 2 when two people play). The number is in
+  is playing (the stronger one in an exhibition match, round 3 when two people play). The number is in
   marbles: +1 means black is as much better as having one more marble, all else being equal; −1 means white is.
   The bar's fill is the chance of winning. Each position gets a 0.3 s search in a separate worker, so it
   doesn't slow the game.
-- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 2
-  against round 1, then watch them play. Pause and Resume stop and restart the match between moves.
+- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 3
+  against round 2, then watch them play. Pause and Resume stop and restart the match between moves.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
 - **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
-  machine the WebAssembly build searched about 1.5 million positions/s, roughly 75â€“100% of the native build
+  machine the WebAssembly build searched about 1.5 million positions/s, roughly 75–100% of the native build
   (whose timings were noisy at the time).
 
 **Run it locally.** Browsers won't load WebAssembly from a `file://` page, so serve the folder:
@@ -33,7 +33,7 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 python -m http.server 8000 --directory docs     # then open http://localhost:8000
 ```
 
-**Host it.** On GitHub: Settings â†’ Pages â†’ Deploy from a branch â†’ `main`, folder `/docs`.
+**Host it.** On GitHub: Settings → Pages → Deploy from a branch → `main`, folder `/docs`.
 
 **Rebuild the engine** (`docs/engine.js` and `docs/engine.wasm`) after changing `src/`. Needs
 [Emscripten](https://emscripten.org/docs/getting_started/downloads.html):
@@ -45,6 +45,15 @@ make web                             # Windows: mingw32-make web
 
 `docs/weights/` holds copies of the weight files; copy them again if `weights/` changes.
 
+## Progress
+
+![Elo of each version of the AI over time](docs/elo.svg)
+
+Ratings come from games on the standard layout at about 1 second per move, with level 5 of
+[playabalone.com](https://www.playabalone.com/en/play/computer.html) set to 500. To add a version, play it
+against earlier ones with `tools/tournament.py --out elo/games.jsonl`, add it to `elo/versions.json`, and run
+`python tools/elo_chart.py`.
+
 ## Results
 
 All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
@@ -53,7 +62,7 @@ All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
 |---|---|---|
 | Search speed | ~6,000 positions/s | ~3.7 million positions/s |
 | Depth reached in 5 s, standard opening | 4 | 9 |
-| Move generation (perft, standard, depth 5) | â€” | 283 million leaf positions in 1.0 s |
+| Move generation (perft, standard, depth 5) | — | 283 million leaf positions in 1.0 s |
 
 **C++ against Python, same weights, 1 second per move, 80-move limit:**
 
@@ -63,7 +72,7 @@ All numbers are from one Windows machine (g++ 14.2, `-O3 -march=native`).
 | Belgian Daisy | 2 | 0 | six pushed off (60 and 65 moves) |
 | German Daisy | 2 | 0 | six pushed off (53 and 56 moves) |
 
-The C++ engine averaged depth 6.5â€“7.2 per move in those games. Six games is a small sample, but every one
+The C++ engine averaged depth 6.5–7.2 per move in those games. Six games is a small sample, but every one
 was decided by pushing off six marbles rather than on the move limit.
 
 ## Correctness

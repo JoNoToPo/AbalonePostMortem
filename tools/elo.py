@@ -36,6 +36,37 @@ def fit(games, players, anchor, iters=3000, lr=20.0):
     return r
 
 
+def load(paths, exclude=()):
+    """[(black, white, black's score)] from tournament.py result files."""
+    games = []
+    for path in paths:
+        for line in open(path, encoding="utf-8"):
+            if not line.strip():
+                continue
+            g = json.loads(line)
+            if g["black"] in exclude or g["white"] in exclude:
+                continue
+            games.append((g["black"], g["white"], {"b": 1.0, "w": 0.0, "draw": 0.5}[g["winner"]]))
+    return games
+
+
+def rate(games, anchor, anchor_elo=0, boot=300):
+    """{player: (Elo, low, high)} with bootstrap 95% intervals."""
+    players = sorted({p for g in games for p in g[:2]})
+    r = fit(games, players, anchor)
+    rng = random.Random(1)
+    boots = defaultdict(list)
+    for _ in range(boot):
+        rb = fit([games[rng.randrange(len(games))] for _ in games], players, anchor, iters=1500)
+        for p in players:
+            boots[p].append(rb[p])
+    out = {}
+    for p in players:
+        b = sorted(boots[p])
+        out[p] = tuple(x + anchor_elo for x in (r[p], b[int(0.025 * boot)], b[int(0.975 * boot) - 1]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results", nargs="+")
@@ -45,38 +76,19 @@ def main():
     ap.add_argument("--boot", type=int, default=300)
     a = ap.parse_args()
 
-    games = []
+    games = load(a.results, a.exclude)
     table = defaultdict(lambda: [0, 0, 0])  # (a, b) sorted -> a wins, b wins, draws
-    lines = [line for path in a.results for line in open(path, encoding="utf-8") if line.strip()]
-    for line in lines:
-        g = json.loads(line)
-        b, w = g["black"], g["white"]
-        if b in a.exclude or w in a.exclude:
-            continue
-        s = 0.5 if g["winner"] == "draw" else 1.0 if g["winner"] == "b" else 0.0
-        games.append((b, w, s))
+    for b, w, s in games:
         x, y = sorted((b, w))
         sx = s if x == b else 1 - s
         table[(x, y)][0 if sx == 1 else 1 if sx == 0 else 2] += 1
-    players = sorted({p for g in games for p in g[:2]})
-
     print("results (first player's wins - losses - draws):")
     for (x, y), (wx, wy, d) in sorted(table.items()):
         print(f"  {x:9s} vs {y:9s}  {wx:3d} - {wy:3d} - {d:3d}   score {100 * (wx + d / 2) / (wx + wy + d):5.1f}%")
 
-    r = fit(games, players, a.anchor)
-    rng = random.Random(1)
-    boots = defaultdict(list)
-    for _ in range(a.boot):
-        sample = [games[rng.randrange(len(games))] for _ in games]
-        rb = fit(sample, players, a.anchor, iters=1500)
-        for p in players:
-            boots[p].append(rb[p])
     print(f"\nElo with {a.anchor} = {a.anchor_elo:.0f} (95% bootstrap interval):")
-    for p in sorted(players, key=lambda p: -r[p]):
-        lo, hi = sorted(boots[p])[int(0.025 * a.boot)], sorted(boots[p])[int(0.975 * a.boot) - 1]
-        x = a.anchor_elo
-        print(f"  {p:9s} {r[p] + x:6.0f}   ({lo + x:.0f} to {hi + x:.0f})")
+    for p, (r, lo, hi) in sorted(rate(games, a.anchor, a.anchor_elo, a.boot).items(), key=lambda x: -x[1][0]):
+        print(f"  {p:9s} {r:6.0f}   ({lo:.0f} to {hi:.0f})")
 
 
 if __name__ == "__main__":

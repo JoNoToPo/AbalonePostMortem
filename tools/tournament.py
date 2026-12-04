@@ -9,7 +9,9 @@ Engines:
     cpp-jon   C++ engine with weights/standard_heuristic.json
     cpp-gus   C++ engine with --eval gus
     cpp-nnue  C++ engine with nets/round1.bin
-    cpp-nnue2 C++ engine with nets/round2.bin
+    cpp-nnue2 C++ engine with nets/round2.bin (and so on for later rounds: cpp-nnue3, ...)
+    py-april  the Python project's original AI, before the search fixes (needs --april, see
+              tools/py_server.py)
     web-gus   playabalone.com level 8 (Grandmaster Gus): the website's evaluation, full-width
               depth 3 (no quiescence search, no reductions, no time limit)
     web5      playabalone.com level 5 (Brainy Blair): its evaluation, depth 1
@@ -93,6 +95,25 @@ class MbwPlayer:
         self.proc.wait()
 
 
+class AprilPlayer:
+    def __init__(self, time_limit):
+        cmd = [sys.executable, os.path.join(ROOT, "tools", "py_server.py"), os.environ["APRIL"], str(time_limit)]
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        assert self.proc.stdout.readline().strip() == "ready"
+
+    def move(self, board, turn, history):
+        req = {"board": [[r, c, v] for (r, c), v in board.get_board().items()], "turn": board.get_turn_color(),
+               "number": turn}
+        self.proc.stdin.write(json.dumps(req) + "\n")
+        self.proc.stdin.flush()
+        m = json.loads(self.proc.stdout.readline())
+        return tuple(m) if m else None
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
+
+
 class PyPlayer:
     def __init__(self, heuristic, time_limit, move_limit):
         from ai import AI
@@ -114,10 +135,13 @@ def make_player(name, time_limit, move_limit):
         return PyPlayer(GusHeuristic(), time_limit, move_limit)
     if name == "mbw":
         return MbwPlayer()
+    if name == "py-april":
+        return AprilPlayer(time_limit)
+    if name.startswith("cpp-nnue"):
+        net = os.path.join(ROOT, "nets", f"round{name[len('cpp-nnue'):] or 1}.bin")
+        return CppPlayer(["--nnue", net], time_limit, move_limit)
     args = {"cpp-jon": ["--weights", os.path.join(ROOT, "weights", "standard_heuristic.json")],
             "cpp-gus": ["--eval", "gus"],
-            "cpp-nnue": ["--nnue", os.path.join(ROOT, "nets", "round1.bin")],
-            "cpp-nnue2": ["--nnue", os.path.join(ROOT, "nets", "round2.bin")],
             "web-gus": ["--eval", "web8", "--plain", "--depth", "3"],
             "web5": ["--eval", "web5", "--plain", "--depth", "1"],
             "web1": ["--eval", "web1", "--plain", "--depth", "1", "--random-move", "0.15"]}[name]
@@ -182,7 +206,10 @@ def main():
     ap.add_argument("--mbw-repo", help="a checkout of newmbewb/abalone-ai")
     ap.add_argument("--mbw-python", help="a Python with tensorflow and tf_keras")
     ap.add_argument("--mbw-rounds", type=int, default=3000)
+    ap.add_argument("--april", help="the Python project's files as of April 2026")
     a = ap.parse_args()
+    if a.april:
+        os.environ["APRIL"] = os.path.abspath(a.april)
     if a.mbw_repo:
         os.environ.update(MBW_REPO=os.path.abspath(a.mbw_repo), MBW_PYTHON=a.mbw_python or sys.executable,
                           MBW_ROUNDS=str(a.mbw_rounds))

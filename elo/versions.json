@@ -1,0 +1,8 @@
+[
+  {"player": "py-april", "name": "Python, original", "date": "2026-04-16"},
+  {"player": "py-jon", "name": "Python, search fixed", "date": "2026-11-27"},
+  {"player": "cpp-jon", "name": "C++ engine", "date": "2026-11-27"},
+  {"player": "cpp-nnue", "name": "Neural network round 1", "date": "2026-11-28"},
+  {"player": "cpp-nnue2", "name": "Neural network round 2", "date": "2026-11-29"},
+  {"player": "cpp-nnue3", "name": "Neural network round 3", "date": "2026-12-04"}
+]

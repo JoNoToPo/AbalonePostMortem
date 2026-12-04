@@ -17,7 +17,11 @@ const ready = createEngine().then((m) => {
 
 // The neural networks (NNUE), trained by nnue/train.py, each in its own engine slot.
 // An AI set to a network that didn't load uses the heuristic.
-const NETS = { round1: { url: "nets/round1.bin", slot: 0 }, round2: { url: "nets/round2.bin", slot: 1 } };
+const NETS = {
+  round1: { url: "nets/round1.bin", slot: 0 },
+  round2: { url: "nets/round2.bin", slot: 1 },
+  round3: { url: "nets/round3.bin", slot: 2 },
+};
 const netsReady = ready.then(async () => {
   const loaded = {};
   for (const [name, { url, slot }] of Object.entries(NETS)) {
