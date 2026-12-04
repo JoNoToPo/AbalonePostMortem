@@ -10,12 +10,39 @@
   --accent: #2f6fdb;
   --accent-soft: rgba(47, 111, 219, 0.28);
   --danger: #c4402f;
+  --coord: #5b3f22;
+  --field: #fff;
+  --turn: #f0e8da;
+  --white-side: #fff;
+  --bar-edge: var(--board-edge);
+  color-scheme: light;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--bg);
 }
 
+:root[data-theme="dark"] {
+  --bg: #1b1917;
+  --ink: #ece6dd;
+  --muted: #a89f94;
+  --panel: #252220;
+  --line: #443e38;
+  --board: #a0764a;
+  --board-edge: #6f4d2b;
+  --hole: #74502d;
+  --accent: #5a92f2;
+  --accent-soft: rgba(90, 146, 242, 0.3);
+  --danger: #ef6a58;
+  --coord: #c9a67a;
+  --field: #1f1c1a;
+  --turn: #3a342d;
+  --white-side: #e9e3d9;
+  --bar-edge: var(--muted);
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
+a { color: var(--accent); }
 body { margin: 0; }
 
 .app {
@@ -34,13 +61,13 @@ body { margin: 0; }
 .board-row #board { flex: 1; min-width: 0; }
 
 /* Evaluation: the dark part is black's share, from the bottom (black's side of the board). */
-.eval-bar { position: relative; flex: 0 0 32px; border: 1px solid var(--board-edge); border-radius: 6px; overflow: hidden; background: #fff; }
-.eval-black { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #1d1b1a; transition: height 0.4s ease; }
+.eval-bar { position: relative; flex: 0 0 32px; border: 1px solid var(--bar-edge); border-radius: 6px; overflow: hidden; background: var(--white-side); }
+.eval-black { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #0d0c0b; transition: height 0.4s ease; }
 .eval-label { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .eval-label.black { bottom: 4px; color: #fff; }
 .eval-label.white { top: 4px; color: #1d1b1a; }
 .eval { display: grid; gap: 6px; }
-#eval-graph { width: 100%; height: 64px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+#eval-graph { width: 100%; height: 64px; background: var(--white-side); border: 1px solid var(--line); border-radius: 6px; }
 #eval-graph .area { fill: #1d1b1a; }
 #eval-graph .mid { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #eval-graph .hit { fill: transparent; }
@@ -49,7 +76,7 @@ body { margin: 0; }
 .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; text-align: center; min-height: 1.4em; }
 
 .move-form { display: flex; gap: 8px; max-width: 340px; margin: 10px auto 0; }
-.move-form input { flex: 1; min-width: 0; font: 16px ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.move-form input { flex: 1; min-width: 0; font: 16px ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--ink); }
 .move-form button { flex: none; }
 .move-form[hidden] { display: none; }
 .move-message { margin: 6px 0 0; text-align: center; font-size: 14px; min-height: 1.4em; color: var(--muted); }
@@ -78,9 +105,9 @@ h2 { font-size: 14px; margin: 8px 0 0; color: var(--muted); font-weight: 600; te
 
 .score { display: grid; gap: 6px; }
 .side { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; }
-.side.to-move { background: #f0e8da; }
+.side.to-move { background: var(--turn); }
 .side .dot { width: 14px; height: 14px; border-radius: 50%; }
-.side.black .dot { background: #1d1b1a; }
+.side.black .dot { background: #1d1b1a; border: 1px solid var(--muted); }
 .side.white .dot { background: #fff; border: 1px solid #aaa; }
 .side strong { font-variant-numeric: tabular-nums; }
 .side .off { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
@@ -93,15 +120,18 @@ button {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--field);
+  color: var(--ink);
   cursor: pointer;
 }
 button:disabled { opacity: 0.45; cursor: default; }
-button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+button.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+button.theme { flex: none; padding: 4px 10px; font-size: 13px; }
+.links { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
 .settings { display: grid; gap: 8px; }
 .settings label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-.settings select { font: inherit; color: var(--ink); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.settings select { font: inherit; color: var(--ink); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--field); }
 .note { font-size: 12px; color: var(--muted); margin: 0; }
 
 .history {
@@ -118,7 +148,7 @@ button.primary { background: var(--ink); color: #fff; border-color: var(--ink); 
 /* Board drawing */
 .board-hex { fill: var(--board); stroke: var(--board-edge); stroke-width: 6; }
 .hole { fill: var(--hole); }
-.coord { fill: #5b3f22; font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.coord { fill: var(--coord); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .marble { cursor: default; }
 .marble.mine { cursor: pointer; }
 .marble.selected .ring { stroke: var(--accent); stroke-width: 4; fill: none; }
@@ -126,6 +156,7 @@ button.primary { background: var(--ink); color: #fff; border-color: var(--ink); 
 .last-arrow { fill: #e58a00; pointer-events: none; }
 .last-from { fill: #f4c542; fill-opacity: 0.35; stroke: #f4a922; stroke-width: 2; stroke-dasharray: 5 4; }
 .last-off { opacity: 0.92; pointer-events: none; }
+.last-off circle, .ghost circle { stroke: var(--muted); stroke-width: 1; }
 .last-off path { fill: #f0442e; }
 .ghost { opacity: 0.45; pointer-events: none; }
 .ghost-off { stroke: var(--danger); stroke-width: 4; pointer-events: none; }

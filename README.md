@@ -14,6 +14,7 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
 
 - **Options:** standard, Belgian Daisy and German Daisy layouts; play as black, white or both sides; AI time
   per move; move limit; undo.
+- **Dark mode:** follows the system setting until you choose with the button at the top of the panel.
 - **Last move:** every marble it moved has a ring and an arrow, pushed marbles included. Dashed circles mark the
   cells it left empty, and a marble pushed off the board is shown just outside the edge.
 - **Typed moves:** type or paste a move in the engine's notation (`i C3 1`, `s C3 C5 11`) under the board to play

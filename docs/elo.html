@@ -4,62 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abalone AI progress</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <style>
-body { margin: 0; background: #f3efe7; color: #2a2622; font-family: system-ui, sans-serif; }
 main { max-width: 900px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
-.chart { position: relative; border: 1px solid #ddd4c7; border-radius: 12px; overflow-x: auto; background: #fffdf9; }
+.chart { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--panel); }
 .chart svg { display: block; width: 100%; min-width: 620px; }
+.surface { fill: var(--panel); }
+.ink { fill: var(--ink); }
+.muted { fill: var(--muted); }
+.grid { stroke: var(--line); }
+.line { stroke: var(--accent); }
+.dot { fill: var(--accent); stroke: var(--panel); }
 .point { outline: none; }
 .point:hover circle:last-of-type, .point:focus circle:last-of-type { r: 7; }
-#tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #ddd4c7; border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px #0002; }
+#tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px #0002; }
 #tip strong { display: block; font-size: 16px; }
 .table { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd4c7; white-space: nowrap; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .n { text-align: right; font-variant-numeric: tabular-nums; }
-p { margin: 0; color: #776f66; font-size: 14px; }
-a { color: #2f6fdb; }
+p { margin: 0; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
-<p><a href="./">Play Abalone</a></p>
+<div class="links"><a href="./">Play Abalone</a><button class="theme" id="theme" type="button">Dark mode</button></div>
 <div class="chart">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-label="Elo of each version of the Abalone AI over time" font-family="system-ui, sans-serif">
-<rect width="860" height="560" rx="12" fill="#fffdf9"/>
-<text x="64" y="34" font-size="20" font-weight="700" fill="#2a2622">Abalone AI progress</text>
-<text x="64" y="55" font-size="13" fill="#776f66">Elo, with playabalone.com Grandmaster Gus (level 8) = 700</text>
-<line x1="64" x2="836" y1="508.0" y2="508.0" stroke="#e6dfd3"/>
-<text x="54" y="512.0" font-size="12" text-anchor="end" fill="#776f66">200</text>
-<line x1="64" x2="836" y1="454.0" y2="454.0" stroke="#e6dfd3"/>
-<text x="54" y="458.0" font-size="12" text-anchor="end" fill="#776f66">400</text>
-<line x1="64" x2="836" y1="400.0" y2="400.0" stroke="#e6dfd3"/>
-<text x="54" y="404.0" font-size="12" text-anchor="end" fill="#776f66">600</text>
-<line x1="64" x2="836" y1="346.0" y2="346.0" stroke="#e6dfd3"/>
-<text x="54" y="350.0" font-size="12" text-anchor="end" fill="#776f66">800</text>
-<line x1="64" x2="836" y1="292.0" y2="292.0" stroke="#e6dfd3"/>
-<text x="54" y="296.0" font-size="12" text-anchor="end" fill="#776f66">1,000</text>
-<line x1="64" x2="836" y1="238.0" y2="238.0" stroke="#e6dfd3"/>
-<text x="54" y="242.0" font-size="12" text-anchor="end" fill="#776f66">1,200</text>
-<line x1="64" x2="836" y1="184.0" y2="184.0" stroke="#e6dfd3"/>
-<text x="54" y="188.0" font-size="12" text-anchor="end" fill="#776f66">1,400</text>
-<line x1="64" x2="836" y1="130.0" y2="130.0" stroke="#e6dfd3"/>
-<text x="54" y="134.0" font-size="12" text-anchor="end" fill="#776f66">1,600</text>
-<line x1="64" x2="836" y1="76.0" y2="76.0" stroke="#e6dfd3"/>
-<text x="54" y="80.0" font-size="12" text-anchor="end" fill="#776f66">1,800</text>
-<text x="64.0" y="532" font-size="12" text-anchor="middle" fill="#776f66">Apr 2026</text>
-<text x="198.3" y="532" font-size="12" text-anchor="middle" fill="#776f66">Jun</text>
-<text x="332.5" y="532" font-size="12" text-anchor="middle" fill="#776f66">Aug</text>
-<text x="466.8" y="532" font-size="12" text-anchor="middle" fill="#776f66">Oct</text>
-<text x="601.1" y="532" font-size="12" text-anchor="middle" fill="#776f66">Dec</text>
-<text x="737.5" y="532" font-size="12" text-anchor="middle" fill="#776f66">Feb</text>
-<polyline points="97.0,467.2 592.3,417.8 592.3,321.2 594.5,209.4 596.7,129.5 607.7,110.0" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linejoin="round"/>
-<g class="point" data-i="0"><circle cx="97.0" cy="467.2" r="14" fill="transparent"/><circle cx="97.0" cy="467.2" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="92.0" y="491.2" font-size="13" fill="#2a2622">Python, original <tspan font-weight="700">351</tspan></text></g>
-<g class="point" data-i="1"><circle cx="592.3" cy="417.8" r="14" fill="transparent"/><circle cx="592.3" cy="417.8" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="605.3" y="422.3" font-size="13" fill="#2a2622">Python, search fixed <tspan font-weight="700">534</tspan></text></g>
-<g class="point" data-i="2"><circle cx="592.3" cy="321.2" r="14" fill="transparent"/><circle cx="592.3" cy="321.2" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="605.3" y="325.7" font-size="13" fill="#2a2622">C++ engine <tspan font-weight="700">892</tspan></text></g>
-<g class="point" data-i="3"><circle cx="594.5" cy="209.4" r="14" fill="transparent"/><circle cx="594.5" cy="209.4" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="607.5" y="213.9" font-size="13" fill="#2a2622">Neural network round 1 <tspan font-weight="700">1,306</tspan></text></g>
-<g class="point" data-i="4"><circle cx="596.7" cy="129.5" r="14" fill="transparent"/><circle cx="596.7" cy="129.5" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="609.7" y="134.0" font-size="13" fill="#2a2622">Neural network round 2 <tspan font-weight="700">1,602</tspan></text></g>
-<g class="point" data-i="5"><circle cx="607.7" cy="110.0" r="14" fill="transparent"/><circle cx="607.7" cy="110.0" r="5" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="620.7" y="114.5" font-size="13" fill="#2a2622">Neural network round 3 <tspan font-weight="700">1,674</tspan></text></g>
+<rect width="860" height="560" rx="12" class="surface" fill="#fffdf9"/>
+<text x="64" y="34" font-size="20" font-weight="700" class="ink" fill="#2a2622">Abalone AI progress</text>
+<text x="64" y="55" font-size="13" class="muted" fill="#776f66">Elo, with playabalone.com Grandmaster Gus (level 8) = 700</text>
+<line x1="64" x2="836" y1="508.0" y2="508.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="512.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">200</text>
+<line x1="64" x2="836" y1="454.0" y2="454.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="458.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">400</text>
+<line x1="64" x2="836" y1="400.0" y2="400.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="404.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">600</text>
+<line x1="64" x2="836" y1="346.0" y2="346.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="350.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">800</text>
+<line x1="64" x2="836" y1="292.0" y2="292.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="296.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">1,000</text>
+<line x1="64" x2="836" y1="238.0" y2="238.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="242.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">1,200</text>
+<line x1="64" x2="836" y1="184.0" y2="184.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="188.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">1,400</text>
+<line x1="64" x2="836" y1="130.0" y2="130.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="134.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">1,600</text>
+<line x1="64" x2="836" y1="76.0" y2="76.0" class="grid" stroke="#e6dfd3"/>
+<text x="54" y="80.0" font-size="12" text-anchor="end" class="muted" fill="#776f66">1,800</text>
+<text x="64.0" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Apr 2026</text>
+<text x="198.3" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Jun</text>
+<text x="332.5" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Aug</text>
+<text x="466.8" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Oct</text>
+<text x="601.1" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Dec</text>
+<text x="737.5" y="532" font-size="12" text-anchor="middle" class="muted" fill="#776f66">Feb</text>
+<polyline points="97.0,467.2 592.3,417.8 592.3,321.2 594.5,209.4 596.7,129.5 607.7,110.0" class="line" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linejoin="round"/>
+<g class="point" data-i="0"><circle cx="97.0" cy="467.2" r="14" fill="transparent"/><circle cx="97.0" cy="467.2" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="92.0" y="491.2" font-size="13" class="ink" fill="#2a2622">Python, original <tspan font-weight="700">351</tspan></text></g>
+<g class="point" data-i="1"><circle cx="592.3" cy="417.8" r="14" fill="transparent"/><circle cx="592.3" cy="417.8" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="605.3" y="422.3" font-size="13" class="ink" fill="#2a2622">Python, search fixed <tspan font-weight="700">534</tspan></text></g>
+<g class="point" data-i="2"><circle cx="592.3" cy="321.2" r="14" fill="transparent"/><circle cx="592.3" cy="321.2" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="605.3" y="325.7" font-size="13" class="ink" fill="#2a2622">C++ engine <tspan font-weight="700">892</tspan></text></g>
+<g class="point" data-i="3"><circle cx="594.5" cy="209.4" r="14" fill="transparent"/><circle cx="594.5" cy="209.4" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="607.5" y="213.9" font-size="13" class="ink" fill="#2a2622">Neural network round 1 <tspan font-weight="700">1,306</tspan></text></g>
+<g class="point" data-i="4"><circle cx="596.7" cy="129.5" r="14" fill="transparent"/><circle cx="596.7" cy="129.5" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="609.7" y="134.0" font-size="13" class="ink" fill="#2a2622">Neural network round 2 <tspan font-weight="700">1,602</tspan></text></g>
+<g class="point" data-i="5"><circle cx="607.7" cy="110.0" r="14" fill="transparent"/><circle cx="607.7" cy="110.0" r="5" class="dot" fill="#2f6fdb" stroke="#fffdf9" stroke-width="2"/><text x="620.7" y="114.5" font-size="13" class="ink" fill="#2a2622">Neural network round 3 <tspan font-weight="700">1,674</tspan></text></g>
 </svg>
 </div>
 <div class="table"><table>

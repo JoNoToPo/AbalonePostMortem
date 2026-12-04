@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANCHOR, ANCHOR_ELO, ANCHOR_NAME = "web-gus", 700, "playabalone.com Grandmaster Gus (level 8)"
 W, H = 860, 560
 LEFT, RIGHT, TOP, BOTTOM = 64, 24, 76, 52
+# The page overrides these by class, for dark mode.
 INK, MUTED, LINE, SURFACE, ACCENT = "#2a2622", "#776f66", "#e6dfd3", "#fffdf9", "#2f6fdb"
 
 
@@ -39,25 +40,25 @@ def draw(points):
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="Elo of each version of the Abalone AI over time" font-family="system-ui, sans-serif">',
-         f'<rect width="{W}" height="{H}" rx="12" fill="{SURFACE}"/>',
-         f'<text x="{LEFT}" y="34" font-size="20" font-weight="700" fill="{INK}">Abalone AI progress</text>',
-         f'<text x="{LEFT}" y="55" font-size="13" fill="{MUTED}">Elo, with {escape(ANCHOR_NAME)} = {ANCHOR_ELO}</text>']
+         f'<rect width="{W}" height="{H}" rx="12" class="surface" fill="{SURFACE}"/>',
+         f'<text x="{LEFT}" y="34" font-size="20" font-weight="700" class="ink" fill="{INK}">Abalone AI progress</text>',
+         f'<text x="{LEFT}" y="55" font-size="13" class="muted" fill="{MUTED}">Elo, with {escape(ANCHOR_NAME)} = {ANCHOR_ELO}</text>']
     for e in range(int(lo), int(hi) + 1, 200):
-        o.append(f'<line x1="{LEFT}" x2="{W - RIGHT}" y1="{py(e):.1f}" y2="{py(e):.1f}" stroke="{LINE}"/>')
-        o.append(f'<text x="{LEFT - 10}" y="{py(e) + 4:.1f}" font-size="12" text-anchor="end" fill="{MUTED}">{e:,}</text>')
+        o.append(f'<line x1="{LEFT}" x2="{W - RIGHT}" y1="{py(e):.1f}" y2="{py(e):.1f}" class="grid" stroke="{LINE}"/>')
+        o.append(f'<text x="{LEFT - 10}" y="{py(e) + 4:.1f}" font-size="12" text-anchor="end" class="muted" fill="{MUTED}">{e:,}</text>')
     months = list(month_starts(x0, date.fromordinal(int(x1))))
     for d in months[::-(-len(months) // 8)]:
         label = d.strftime("%b %Y") if d == months[0] or d.month == 1 else d.strftime("%b")
-        o.append(f'<text x="{px(d):.1f}" y="{H - BOTTOM + 24}" font-size="12" text-anchor="middle" fill="{MUTED}">{label}</text>')
+        o.append(f'<text x="{px(d):.1f}" y="{H - BOTTOM + 24}" font-size="12" text-anchor="middle" class="muted" fill="{MUTED}">{label}</text>')
     path = " ".join(f'{px(p["day"]):.1f},{py(p["elo"]):.1f}' for p in points)
-    o.append(f'<polyline points="{path}" fill="none" stroke="{ACCENT}" stroke-width="2" stroke-linejoin="round"/>')
+    o.append(f'<polyline points="{path}" class="line" fill="none" stroke="{ACCENT}" stroke-width="2" stroke-linejoin="round"/>')
     for i, p in enumerate(points):
         x, y = px(p["day"]), py(p["elo"])
         under = i + 1 < len(points) and px(points[i + 1]["day"]) - x > 80  # the line would run through the label
         tx, ty = (x - 5, y + 24) if under else (x + 13, y + 4.5)
         o.append(f'<g class="point" data-i="{i}"><circle cx="{x:.1f}" cy="{y:.1f}" r="14" fill="transparent"/>'
-                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{ACCENT}" stroke="{SURFACE}" stroke-width="2"/>'
-                 f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="13" fill="{INK}">{escape(p["name"])} '
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="dot" fill="{ACCENT}" stroke="{SURFACE}" stroke-width="2"/>'
+                 f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="13" class="ink" fill="{INK}">{escape(p["name"])} '
                  f'<tspan font-weight="700">{p["elo"]:,}</tspan></text></g>')
     o.append("</svg>")
     return "\n".join(o)
@@ -69,26 +70,32 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abalone AI progress</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <style>
-body { margin: 0; background: #f3efe7; color: #2a2622; font-family: system-ui, sans-serif; }
 main { max-width: 900px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
-.chart { position: relative; border: 1px solid #ddd4c7; border-radius: 12px; overflow-x: auto; background: #fffdf9; }
+.chart { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--panel); }
 .chart svg { display: block; width: 100%; min-width: 620px; }
+.surface { fill: var(--panel); }
+.ink { fill: var(--ink); }
+.muted { fill: var(--muted); }
+.grid { stroke: var(--line); }
+.line { stroke: var(--accent); }
+.dot { fill: var(--accent); stroke: var(--panel); }
 .point { outline: none; }
 .point:hover circle:last-of-type, .point:focus circle:last-of-type { r: 7; }
-#tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #ddd4c7; border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px #0002; }
+#tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px #0002; }
 #tip strong { display: block; font-size: 16px; }
 .table { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd4c7; white-space: nowrap; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .n { text-align: right; font-variant-numeric: tabular-nums; }
-p { margin: 0; color: #776f66; font-size: 14px; }
-a { color: #2f6fdb; }
+p { margin: 0; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
-<p><a href="./">Play Abalone</a></p>
+<div class="links"><a href="./">Play Abalone</a><button class="theme" id="theme" type="button">Dark mode</button></div>
 <div class="chart">
 @SVG@
 </div>
