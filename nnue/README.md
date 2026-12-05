@@ -174,7 +174,21 @@ per layout at 0.2 s per move:
 | belgian | +301 (+232 to +398) | +116 (+59 to +180) |
 | german | +327 (+256 to +428) | +141 (+84 to +207) |
 
-Round 3 is the browser game's default network.
+**Round 4 result.** Data at depth 4 with `--nnue nets/round3.bin --starts random --random-plies 4` (14,000
+games, 1.52 million positions in 108 minutes), then 12 epochs with symmetry augmentation starting from
+`nets/round3.pt`. Two versions again, and leaving round 1's data out won again: the network trained on rounds
+2+3+4 beat the one trained on rounds 1+2+3+4 by +68 Elo (+40 to +96) over 400 games. Against round 3, 140 games
+per layout at 0.2 s per move:
+
+| layout | round 4 wins | round 3 wins | draws | score | Elo (95% interval) |
+|---|---|---|---|---|---|
+| standard | 45 | 8 | 87 | 63.2% | +94 (+60 to +129) |
+| belgian | 94 | 42 | 4 | 68.6% | +136 (+78 to +202) |
+| german | 95 | 35 | 10 | 71.4% | +159 (+102 to +226) |
+
+Overall +129 Elo (+99 to +160) over 420 games.
+
+Round 4 is the browser game's default network. The rounds 1+2+3+4 version is kept as `nets/round4a.bin`.
 
 ## 6. Use the network
 

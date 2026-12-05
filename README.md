@@ -19,16 +19,16 @@ an arrow previews the move. Right-click or press Escape to clear the selection.
   cells it left empty, and a marble pushed off the board is shown just outside the edge.
 - **Typed moves:** type or paste a move in the engine's notation (`i C3 1`, `s C3 C5 11`) under the board to play
   another AI against this one. The reply is shown there in the same notation.
-- **AI:** each AI side uses a trained neural network (round 3, the default, or the earlier rounds 1 and 2, all in
+- **AI:** each AI side uses a trained neural network (round 4, the default, or the earlier rounds 1 to 3, all in
   `docs/nets/`) or the hand-written heuristic. If a network file can't be loaded, that
   choice falls back to the heuristic.
 - **Evaluation:** a bar beside the board and a graph of the game show who is winning, as judged by the AI that
-  is playing (the stronger one in an exhibition match, round 3 when two people play). The number is in
+  is playing (the stronger one in an exhibition match, round 4 when two people play). The number is in
   marbles: +1 means black is as much better as having one more marble, all else being equal; −1 means white is.
   The bar's fill is the chance of winning. Each position gets a 0.3 s search in a separate worker, so it
   doesn't slow the game.
-- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 3
-  against round 2, then watch them play. Pause and Resume stop and restart the match between moves.
+- **Exhibition match:** choose "Neither" under "You play" and pick an engine for each side, e.g. round 4
+  against round 3, then watch them play. Pause and Resume stop and restart the match between moves.
 - **Rules:** same as the engine: six pushed off wins, the move limit, and a draw on the 3rd repetition.
 - **Speed:** the AI runs in a Web Worker, so the page stays responsive while it thinks. In Node on the test
   machine the WebAssembly build searched about 1.5 million positions/s, roughly 75–100% of the native build
@@ -175,8 +175,9 @@ instructions.**
 - **Network:** 122 inputs (61 cells × my marble / opponent marble) → 128 → 32 → 1. The first layer is updated
   incrementally as moves are made: a move changes at most 5 cells.
 - **Speed:** about two-thirds of the heuristic's positions per second (1.0–1.5M vs 2.0M).
-- **Results:** three rounds of training so far, each clearly stronger than the one before. On the standard layout at
-  0.2 s per move, round 1 beat the heuristic by 419 Elo, round 2 beat round 1 by 487 and round 3 beat round 2 by 168.
+- **Results:** four rounds of training so far, each clearly stronger than the one before. On the standard layout at
+  0.2 s per move, round 1 beat the heuristic by 419 Elo, round 2 beat round 1 by 487, round 3 beat round 2 by 168
+  and round 4 beat round 3 by 94 (+129 over all three layouts).
 - **Checks:** the C++ output matches PyTorch to within 0.001, and `abalone nnuecheck` confirms the incremental
   updates match full recomputation.
 - **Random starts:** `gendata --starts random` plays from random Belgian-Daisy-style positions (clusters of

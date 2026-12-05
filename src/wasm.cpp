@@ -24,7 +24,7 @@ namespace {
 constexpr int REPETITION_LIMIT = 3;
 
 Weights g_weights;
-constexpr int NET_SLOTS = 3;  // networks the page can load (rounds 1 to 3)
+constexpr int NET_SLOTS = 4;  // networks the page can load (rounds 1 to 4)
 Network g_nets[NET_SLOTS];
 bool g_net_ok[NET_SLOTS] = {};
 std::unique_ptr<Searcher> g_heuristic;         // searches with the hand-written evaluation

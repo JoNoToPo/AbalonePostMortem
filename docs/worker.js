@@ -21,6 +21,7 @@ const NETS = {
   round1: { url: "nets/round1.bin", slot: 0 },
   round2: { url: "nets/round2.bin", slot: 1 },
   round3: { url: "nets/round3.bin", slot: 2 },
+  round4: { url: "nets/round4.bin", slot: 3 },
 };
 const netsReady = ready.then(async () => {
   const loaded = {};
