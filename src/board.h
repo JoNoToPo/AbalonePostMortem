@@ -106,6 +106,10 @@ std::string position_to_string(const Position& p);            // "b A1b,A2b,..."
 bool parse_position(const std::string& text, Position& out);  // accepts the one-line or .input form
 Position start_position(const std::string& layout);           // "standard", "german", "belgian"
 bool is_layout_name(const std::string& name);
+// A random legal start with 14 marbles each, grown as clusters in the style of the Belgian Daisy:
+// a colour may have one or two clusters, and clusters may sit on opposite sides of the board.
+// Deterministic for a given seed.
+Position random_daisy_position(std::uint64_t seed);
 void print_board(const Position& p);
 
 }  // namespace abalone

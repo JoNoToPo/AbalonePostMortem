@@ -56,14 +56,52 @@ class Net(nn.Module):
 _SHIFTS = torch.arange(NUM_CELLS, dtype=torch.int64)
 
 
+def _symmetries():
+    """The board's 12 symmetries (6 rotations, each with or without a reflection) as a [12, 61] tensor:
+    row s lists, for each cell, the cell it takes its marble from, so board[:, SYM[s]] is the board
+    transformed by symmetry s. Row 0 is the identity.
+
+    Cells are numbered 0-60 row by row (row I first, i.e. r = 0), left to right, where row r and column c
+    satisfy 0 <= r, c <= 8 and 4 <= r + c <= 12 (as in src/board.h). Around the centre (4, 4) these are axial
+    hex coordinates, with cube coordinates x = c - 4, z = r - 4, y = -x - z."""
+    cells = [(r, c) for r in range(9) for c in range(9) if 4 <= r + c <= 12]
+    index = {rc: i for i, rc in enumerate(cells)}
+    maps = []
+    for reflect in (False, True):
+        for rot in range(6):
+            src = []
+            for r, c in cells:
+                x, z = c - 4, r - 4
+                y = -x - z
+                if reflect:
+                    x, z = z, x
+                for _ in range(rot):           # 60 degrees: (x, y, z) -> (-z, -x, -y)
+                    x, y, z = -z, -x, -y
+                src.append(index[(z + 4, x + 4)])
+            maps.append(src)
+    sym = torch.tensor(maps, dtype=torch.int64)
+    assert all(sorted(m) == list(range(NUM_CELLS)) for m in maps), "a symmetry is not a permutation"
+    assert len({tuple(m) for m in maps}) == 12, "symmetries are not distinct"
+    assert maps[3] == list(range(NUM_CELLS - 1, -1, -1)), "180-degree rotation must be cell i -> 60 - i"
+    return sym
+
+
+SYM = _symmetries()
+NUM_SYM = len(SYM)
+
+
 def unpack(bits):
     """int64 tensor [B] of 61-bit cell masks -> float tensor [B, 61]."""
     return ((bits.unsqueeze(1) >> _SHIFTS) & 1).float()
 
 
-def features(black, white, stm):
-    """Inputs for the side to move's perspective and the other side's, each [B, 122]."""
+def features(black, white, stm, sym=None):
+    """Inputs for the side to move's perspective and the other side's, each [B, 122].
+    sym: optional int64 tensor [B] choosing one of the 12 board symmetries per position."""
     b, w = unpack(black), unpack(white)
+    if sym is not None:
+        idx = SYM[sym]
+        b, w = b.gather(1, idx), w.gather(1, idx)
     persp_black = torch.cat([b, w], dim=1)                                  # black: own = black, no rotation
     persp_white = torch.cat([w.flip(1), b.flip(1)], dim=1)                  # white: own = white, rotated
     is_white = (stm == 1).unsqueeze(1)
@@ -107,9 +145,12 @@ def to_tensors(data):
             torch.from_numpy(data["result"].astype(np.float32)))
 
 
-def batch_loss(net, batch, k, lam):
+def batch_loss(net, batch, k, lam, augment=False):
+    """With augment, each position is seen in a random one of the 12 board symmetries; its score and
+    result don't change, because the rules are the same in every orientation."""
     black, white, stm, score, result = batch
-    own, other = features(black, white, stm)
+    sym = torch.randint(0, NUM_SYM, (len(black),)) if augment else None
+    own, other = features(black, white, stm, sym)
     pred = torch.sigmoid(net(own, other))
     target = lam * torch.sigmoid(score / k) + (1 - lam) * (result + 1) / 2
     return torch.mean((pred - target) ** 2)
@@ -146,6 +187,8 @@ def main():
     ap.add_argument("--init", default=None, help="checkpoint (.pt) to continue training from")
     ap.add_argument("--threads", type=int, default=None, help="PyTorch CPU threads")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--no-augment", dest="augment", action="store_false",
+                    help="train on positions as recorded instead of in random board symmetries")
     args = ap.parse_args()
 
     if args.threads:
@@ -192,7 +235,7 @@ def main():
         total = 0.0
         for i in range(steps_per_epoch):
             idx = perm[i * args.batch:(i + 1) * args.batch]
-            loss = batch_loss(net, [t[idx] for t in train], k, args.lam)
+            loss = batch_loss(net, [t[idx] for t in train], k, args.lam, augment=args.augment)
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -218,7 +261,15 @@ def main():
         pred = net(own, other) * k
         sign = (torch.sign(pred) == torch.sign(score)).float().mean().item()
         corr = torch.corrcoef(torch.stack([pred, score]))[0, 1].item()
+        # Symmetry check: the same position in all 12 orientations should get the same score.
+        n = min(len(black), 8192)
+        preds = torch.stack([net(*features(black[:n], white[:n], stm[:n], torch.full((n,), s))) * k
+                             for s in range(NUM_SYM)])
+        spread = preds.std(dim=0).mean().item()
+        typical = score[:n].abs().mean().item()
     print(f"validation: correlation with search score {corr:.3f}, same sign {sign:.1%}")
+    print(f"symmetry: score spread across the 12 orientations {spread:.0f} "
+          f"(typical |search score| {typical:.0f}; 0 = fully symmetric)")
     print(f"wrote {args.out} and {ckpt_path}")
 
 

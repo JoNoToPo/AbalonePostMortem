@@ -437,12 +437,13 @@ struct Record {
 static_assert(sizeof(Record) == 24, "Record must be 24 bytes");
 
 // abalone gendata (--weights F | --nnue NET) [--out data.bin] [--games N] [--threads T] [--depth D]
-//                 [--random-plies N] [--move-limit L] [--layout L|all] [--seed S] [--score-cap C]
-//                 [--minutes M]  (stop starting new games after M minutes)
+//                 [--random-plies N] [--move-limit L] [--layout L|all] [--starts layout|random]
+//                 [--seed S] [--score-cap C] [--minutes M]  (stop starting new games after M minutes)
 // Plays self-play games at a fixed search depth and appends one record per searched position
-// to --out. Each game starts with 0..random-plies random moves (not recorded). Positions whose
-// best move pushes a marble off, or whose score is a forced result or beyond --score-cap, are
-// skipped: the network learns quiet positions.
+// to --out. Each game starts with 0..random-plies random moves (not recorded). --starts random
+// begins each game from a random Belgian-Daisy-style position (see random_daisy_position) instead
+// of the layout's start. Positions whose best move pushes a marble off, or whose score is a forced
+// result or beyond --score-cap, are skipped: the network learns quiet positions.
 int cmd_gendata(const Args& a) {
     EngineConfig e;
     if (!load_engine(a, e)) return 1;
@@ -452,6 +453,9 @@ int cmd_gendata(const Args& a) {
     const int threads = std::max(1, std::min(games, a.get_int("threads", default_threads())));
     const int random_plies = a.get_int("random-plies", 8);
     const int score_cap = a.get_int("score-cap", 100000);
+    const std::string starts = a.get("starts", "layout");
+    if (starts != "layout" && starts != "random") return die("--starts must be layout or random");
+    const bool random_starts = starts == "random";
     const auto layouts = layouts_arg(a.get("layout", "all"));
     const u64 seed = a.has("seed") ? static_cast<u64>(std::atoll(a.get("seed").c_str()))
                                    : static_cast<u64>(std::chrono::steady_clock::now().time_since_epoch().count());
@@ -489,7 +493,9 @@ int cmd_gendata(const Args& a) {
                 recs.push_back(Record{to_cells(p.bb[BLACK]), to_cells(p.bb[WHITE]), r.score,
                                       static_cast<std::uint16_t>(turn), static_cast<std::uint8_t>(p.side), 0});
             };
-            GameOutcome o = play_game(s, s, start_position(layouts[g % layouts.size()]), lim, nrandom, rng, on_search);
+            const Position start = random_starts ? random_daisy_position(mix_seed(seed ^ 0x5eedULL, g))
+                                                 : start_position(layouts[g % layouts.size()]);
+            GameOutcome o = play_game(s, s, start, lim, nrandom, rng, on_search);
             for (auto& r : recs) r.result = static_cast<std::int8_t>(o.winner < 0 ? 0 : o.winner == r.stm ? 1 : -1);
 
             std::lock_guard<std::mutex> lock(mu);

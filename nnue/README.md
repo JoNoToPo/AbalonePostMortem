@@ -59,9 +59,18 @@ build\abalone gendata --weights weights/standard_heuristic.json --depth 4 --game
   different `--seed`. A record cut off by Ctrl+C is ignored by the trainer.
 
 Options: `--threads T` (default: cores − 2), `--depth D`, `--games N`, `--random-plies N`,
-`--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--seed S`, `--minutes M` (stop
-starting new games after M minutes). `--games` still applies with `--minutes` and defaults to 1000, so for
-a time limit alone give a large `--games` too, e.g. `--minutes 95 --games 1000000`.
+`--move-limit L` (default 150), `--layout standard|belgian|german|all`, `--starts layout|random`, `--seed S`,
+`--minutes M` (stop starting new games after M minutes). `--games` still applies with `--minutes` and
+defaults to 1000, so for a time limit alone give a large `--games` too, e.g. `--minutes 95 --games 1000000`.
+
+**Random starts.** `--starts random` begins every game from a random position instead of a layout's start.
+Each colour's 14 marbles grow as one or two clusters, like the Belgian Daisy: half the time the two colours
+start on opposite sides, and half the time a colour gets a second cluster on the opposite side from its first.
+This shows the network shapes that the three fixed layouts never reach. Round 4 used it:
+
+```powershell
+build\abalone gendata --nnue nets/round3.bin --depth 4 --starts random --random-plies 4 --minutes 240 --games 1000000 --out data/round4.bin
+```
 
 ## 3. Train
 
@@ -80,10 +89,20 @@ What to look for in the output:
 - **Validation loss** should fall for the first few epochs and then flatten. If it rises while the training
   loss keeps falling, the network is memorising: generate more data or use fewer `--epochs`.
 - **`correlation with search score`** at the end: 0.9 or more means the network learned the evaluation well.
+- **`symmetry: score spread`** at the end: how much the score of one position changes across its 12
+  orientations (see below). Lower is better; 0 would be perfectly symmetric.
+
+**Symmetry augmentation.** The board has 12 symmetries (6 rotations, each with or without a mirror flip),
+and a position is exactly as good in any of them. The network doesn't know that by itself, because every
+cell has its own weights, and the training data comes from layouts that always face the same way. So by
+default the trainer shows each position in a random one of its 12 orientations every time it's used, with
+the same score and result. The engine is unchanged. Before this, round 3's scores moved by about 140 on
+average between orientations of the same position (typical scores are about 700); a short test run on
+200,000 positions brought that from 121 without augmentation to 48 with it. `--no-augment` turns it off.
 
 Options: `--hidden H` (default 128, max 512), `--epochs` (12), `--lr` (0.002), `--batch` (8192),
 `--lam` (0.75: how much to trust the search score versus the game result), `--init nets/x.pt` to continue
-training an existing network.
+training an existing network, `--no-augment`.
 
 Check that the engine loads it and that its incremental updates are right:
 

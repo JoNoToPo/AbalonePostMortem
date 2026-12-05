@@ -251,6 +251,72 @@ Position start_position(const std::string& layout) {
     return p;
 }
 
+// Hex distance between two cells (0-8 on this board).
+static int cell_distance(int a, int b) {
+    int dr = row_of(a) - row_of(b), dc = col_of(a) - col_of(b);
+    return (std::abs(dr) + std::abs(dc) + std::abs(dr + dc)) / 2;
+}
+
+Position random_daisy_position(std::uint64_t seed) {
+    std::mt19937_64 rng(seed);
+    std::vector<int> cells;
+    for (int s = 0; s < NUM_SQ; ++s)
+        if ((T.valid >> s) & 1) cells.push_back(s);
+    auto is_free = [](const Position& q, int s) { return ((T.valid >> s) & 1) && !((q.bb[0] | q.bb[1]) >> s & 1); };
+    auto pick_free = [&](const Position& q, int min_dist_from, int far_from) {
+        // A random empty cell; if far_from >= 0, at least min_dist_from away from it when possible.
+        std::vector<int> ok, any;
+        for (int s : cells) {
+            if (!is_free(q, s)) continue;
+            any.push_back(s);
+            if (far_from < 0 || cell_distance(s, far_from) >= min_dist_from) ok.push_back(s);
+        }
+        const auto& pool = ok.empty() ? any : ok;
+        return pool[rng() % pool.size()];
+    };
+
+    for (;;) {  // retry until the start has at least one legal move
+        Position p;
+        std::array<std::vector<int>, 2> marbles;
+        auto place = [&](int colour, int s) {
+            p.bb[colour] |= bit(s);
+            marbles[colour].push_back(s);
+        };
+
+        // One seed per colour, the white seed on the opposite side half the time.
+        const int first = pick_free(p, 0, -1);
+        place(BLACK, first);
+        const bool opposite = rng() % 2 == 0;
+        place(WHITE, pick_free(p, 6, opposite ? first : -1));
+        // Half the time each colour gets a second cluster, opposite its first one.
+        for (int c = 0; c < 2; ++c)
+            if (rng() % 2 == 0) place(c, pick_free(p, 6, marbles[c][0]));
+
+        // Grow the clusters: each new marble is placed next to a marble of its colour.
+        int turn = static_cast<int>(rng() % 2);
+        while (p.count(BLACK) < START_MARBLES || p.count(WHITE) < START_MARBLES) {
+            const int c = turn;
+            turn ^= 1;
+            if (p.count(c) >= START_MARBLES) continue;
+            bool placed = false;
+            for (int t = 0; t < 200 && !placed; ++t) {
+                const int from = marbles[c][rng() % marbles[c].size()];
+                const int n = from + DIR_OFF[rng() % 6];
+                if (is_free(p, n)) {
+                    place(c, n);
+                    placed = true;
+                }
+            }
+            if (!placed) place(c, pick_free(p, 0, -1));
+        }
+
+        p.side = BLACK;
+        p.rehash();
+        Move moves[MAX_MOVES];
+        if (generate_moves(p, moves) > 0) return p;
+    }
+}
+
 void print_board(const Position& p) {
     static const char* indent[9] = {"    ", "   ", "  ", " ", "", " ", "  ", "   ", "    "};
     for (int r = 0; r <= 8; ++r) {

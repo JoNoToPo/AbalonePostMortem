@@ -179,6 +179,10 @@ instructions.**
   0.2 s per move, round 1 beat the heuristic by 419 Elo, round 2 beat round 1 by 487 and round 3 beat round 2 by 168.
 - **Checks:** the C++ output matches PyTorch to within 0.001, and `abalone nnuecheck` confirms the incremental
   updates match full recomputation.
+- **Random starts:** `gendata --starts random` plays from random Belgian-Daisy-style positions (clusters of
+  each colour, sometimes split across opposite sides) so the network sees more than the three layouts.
+- **Symmetry:** the trainer shows each position in a random one of the board's 12 rotations and reflections,
+  so the network learns that they're all worth the same.
 
 The trained networks are in `docs/nets/`, and the browser game uses them; the Python bridge still uses the heuristic.
 
