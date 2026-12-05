@@ -198,7 +198,7 @@ src/search.*    alpha-beta search
 src/main.cpp    command-line interface
 src/wasm.cpp    WebAssembly entry points for the browser game
 docs/           the browser game (index.html, app.js, worker.js, built engine.js/.wasm) and the Elo chart
-docs/nets/      the trained networks, rounds 1 to 3
+docs/nets/      the trained networks, rounds 1 to 4
 elo/            rating games and the versions on the Elo chart
 python/cpp_ai.py           drop-in AI for the Python game
 tools/compare_python.py    correctness checks against the Python project

@@ -897,3 +897,93 @@
 {"black": "py-april", "white": "web1", "seed": 2105070, "winner": "draw", "reason": "repetition", "moves": 120, "black_left": 11, "white_left": 10}
 {"black": "web1", "white": "py-april", "seed": 2105068, "winner": "w", "reason": "six pushed off", "moves": 168, "black_left": 8, "white_left": 9}
 {"black": "web1", "white": "py-april", "seed": 2105072, "winner": "b", "reason": "six pushed off", "moves": 167, "black_left": 9, "white_left": 8}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400013, "winner": "b", "reason": "six pushed off", "moves": 101, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400012, "winner": "b", "reason": "six pushed off", "moves": 163, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400020, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 11}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400015, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 9}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400016, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400014, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400019, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400016, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400021, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400014, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400020, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400015, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400018, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400013, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400012, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400019, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400018, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400017, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400021, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400017, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400023, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400025, "winner": "b", "reason": "six pushed off", "moves": 195, "black_left": 12, "white_left": 8}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400025, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400026, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 10, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400028, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400023, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400024, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400024, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400027, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400028, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400029, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400027, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400026, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400029, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400030, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400031, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400030, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400031, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400032, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400033, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400032, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400033, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400034, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 11}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400037, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 11}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400035, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400034, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400038, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400036, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400038, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400037, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400036, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400039, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400035, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400039, "winner": "w", "reason": "six pushed off", "moves": 198, "black_left": 8, "white_left": 12}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400040, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400040, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue3", "white": "cpp-nnue4", "seed": 400041, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue3", "seed": 400041, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401012, "winner": "w", "reason": "six pushed off", "moves": 150, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401012, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401020, "winner": "b", "reason": "six pushed off", "moves": 105, "black_left": 10, "white_left": 8}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401013, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401014, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 10}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401013, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401014, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401016, "winner": "w", "reason": "six pushed off", "moves": 192, "black_left": 8, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401018, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 9}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401015, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401015, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401018, "winner": "w", "reason": "six pushed off", "moves": 200, "black_left": 8, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401017, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 12}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401016, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401019, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 11, "white_left": 10}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401017, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401019, "winner": "w", "reason": "move limit", "moves": 200, "black_left": 9, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401020, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 13}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401021, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401021, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 12, "white_left": 12}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401023, "winner": "b", "reason": "six pushed off", "moves": 185, "black_left": 13, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401022, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401026, "winner": "b", "reason": "six pushed off", "moves": 153, "black_left": 9, "white_left": 8}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401024, "winner": "w", "reason": "six pushed off", "moves": 196, "black_left": 8, "white_left": 11}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401023, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401024, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 13, "white_left": 9}
+{"black": "cpp-nnue4", "white": "cpp-nnue2", "seed": 401025, "winner": "b", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 12}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401025, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
+{"black": "cpp-nnue2", "white": "cpp-nnue4", "seed": 401026, "winner": "draw", "reason": "move limit", "moves": 200, "black_left": 14, "white_left": 14}
